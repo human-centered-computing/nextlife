@@ -12,3 +12,6 @@ ENV NEXTROLE_API_URL=http://host.docker.internal:8191 NEXTSUPPORT_API_URL=http:/
 COPY --from=build /app/dist/nextlife-angular-template/browser /usr/share/nginx/html
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
+
+LABEL org.opencontainers.image.source="https://github.com/human-centered-computing/nextlife" \
+      org.nextlife.source.kind="independent-product"
