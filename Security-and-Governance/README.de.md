@@ -6,12 +6,13 @@
 
 Unabhängige Prüfung, Governance, Betriebsnachweise und Beobachtbarkeit.
 
-**Total:** 5 Module und Arbeitsbereiche.
+**Total:** 6 Module und Arbeitsbereiche.
 
 | Module | Responsibility | Repository |
 |---|---|---|
 | [NextSecurity](NextSecurity.md) | Unabhängige Qualitäts-, Funktions- und Sicherheitsprüfungen. | [GitHub](https://github.com/human-centered-computing/nextsecurity) |
 | [NextAudit](NextAudit.md) | Unabhängige Prüfung von Nachweisen, Revisionen und Rechenschaftspflicht. | [GitHub](https://github.com/human-centered-computing/nextaudit) |
+| [NextLedger](NextLedger.md) | Kryptografische Nachweise, signierte Belege und unabhängig prüfbare Blockchain-Nachweise für Datensatzrevisionen. | [GitHub](https://github.com/human-centered-computing/nextledger) |
 | [NextCouncil](NextCouncil.md) | Fallmanagement für qualifizierte, unabhängige menschliche Governance-Prüfung. | [GitHub](https://github.com/human-centered-computing/nextcouncil) |
 | [NextLog](NextLog.md) | Geschützte, bereinigte Betriebs- und Ereignisprotokolle. | [GitHub](https://github.com/human-centered-computing/nextlog) |
 | [NextMonitor](NextMonitor.md) | Dienstzustand, Verfügbarkeit, Aktualität und Betriebsmetriken. | [GitHub](https://github.com/human-centered-computing/nextmonitor) |

@@ -18,7 +18,7 @@ Run and validate through the private NextConfig scripts. Existing prototype and 
 
 ## Module Portfolios
 
-The following seven portfolios organize the 44 approved module and specialist workspace references. Each contains one Markdown file per module, with its canonical repository and responsibility. No implementation has been copied.
+The following seven portfolios organize the 45 approved module and specialist workspace references. Each contains one Markdown file per module, with its canonical repository and responsibility. No implementation has been copied.
 
 | Portfolio | Modules / Workspaces | Scope |
 |---|---:|---|
@@ -27,9 +27,9 @@ The following seven portfolios organize the 44 approved module and specialist wo
 | [Workflow & Communication](Workflow-and-Communication/README.md) | 7 | Coordinate authorized work, services and communication. |
 | [Human-Centered Transformation](Human-Centered-Transformation/README.md) | 6 | Human participation, transformation, research, contribution and evidence of actual benefit. |
 | [Artificial Intelligence & Analytics](Artificial-Intelligence-and-Analytics/README.md) | 4 | Responsible AI, human-centered evaluation, dashboards and reporting. |
-| [Security & Governance](Security-and-Governance/README.md) | 5 | Independent verification, governance, operational evidence and observability. |
+| [Security & Governance](Security-and-Governance/README.md) | 6 | Independent verification, governance, operational evidence and observability. |
 | [Software Factory](Software-Factory/README.md) | 8 | Human–AI delivery, planning, technical design, source control, operational readiness and configuration. |
-| **Total** | **44** | |
+| **Total** | **45** | |
 
 [Approved responsibility analysis](https://github.com/human-centered-computing/nextroadmap/blob/main/NextLife-Framework/MODULE-RESPONSIBILITIES.md) · [PR #37](https://github.com/human-centered-computing/nextroadmap/pull/37)
 

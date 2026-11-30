@@ -14,7 +14,7 @@
 
 ## Module Portfolios
 
-تنظم الأقسام السبعة مراجع 44 وحدة ومساحة عمل معتمدة. يحتوي كل قسم على ملف Markdown لكل وحدة مع المستودع المرجعي ومسؤوليتها. لم تُنسخ أي شيفرة تنفيذية.
+تنظم الأقسام السبعة مراجع 45 وحدة ومساحة عمل معتمدة. يحتوي كل قسم على ملف Markdown لكل وحدة مع المستودع المرجعي ومسؤوليتها. لم تُنسخ أي شيفرة تنفيذية.
 
 | Portfolio | Modules / Workspaces | Scope |
 |---|---:|---|
@@ -23,9 +23,9 @@
 | [Workflow & Communication](Workflow-and-Communication/README.ar.md) | 7 | تنسيق العمل والخدمات والاتصالات المصرح بها. |
 | [Human-Centered Transformation](Human-Centered-Transformation/README.ar.md) | 6 | المشاركة البشرية والتحول والبحث والمساهمات وأدلة المنفعة الفعلية. |
 | [Artificial Intelligence & Analytics](Artificial-Intelligence-and-Analytics/README.ar.md) | 4 | الذكاء الاصطناعي المسؤول والتقييم المتمحور حول الإنسان ولوحات المعلومات والتقارير. |
-| [Security & Governance](Security-and-Governance/README.ar.md) | 5 | التحقق المستقل والحوكمة والأدلة التشغيلية وقابلية المراقبة. |
+| [Security & Governance](Security-and-Governance/README.ar.md) | 6 | التحقق المستقل والحوكمة والأدلة التشغيلية وقابلية المراقبة. |
 | [Software Factory](Software-Factory/README.ar.md) | 8 | تسليم البرمجيات بتعاون الإنسان والذكاء الاصطناعي والتخطيط والتصميم التقني وإدارة الإصدارات والجاهزية التشغيلية والإعداد. |
-| **Total** | **44** | |
+| **Total** | **45** | |
 
 [تحليل المسؤوليات المعتمد](https://github.com/human-centered-computing/nextroadmap/blob/main/NextLife-Framework/MODULE-RESPONSIBILITIES.md) · [PR #37](https://github.com/human-centered-computing/nextroadmap/pull/37)
 

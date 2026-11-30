@@ -14,7 +14,7 @@ Bu modül ayrı kurulur ve ortak NextID girişini kullanır. Harran ayarları ve
 
 ## Module Portfolios
 
-Aşağıdaki yedi ana başlık, onaylanmış 44 modül ve uzmanlık çalışma alanını düzenler. Her klasörde modül başına bir Markdown dosyası, bağımsız depo bağlantısı ve sorumluluk bulunur. Uygulama kodu kopyalanmamıştır.
+Aşağıdaki yedi ana başlık, onaylanmış 45 modül ve uzmanlık çalışma alanını düzenler. Her klasörde modül başına bir Markdown dosyası, bağımsız depo bağlantısı ve sorumluluk bulunur. Uygulama kodu kopyalanmamıştır.
 
 | Portfolio | Modules / Workspaces | Scope |
 |---|---:|---|
@@ -23,9 +23,9 @@ Aşağıdaki yedi ana başlık, onaylanmış 44 modül ve uzmanlık çalışma a
 | [Workflow & Communication](Workflow-and-Communication/README.tr.md) | 7 | Yetkili işleri, hizmetleri ve iletişimi koordine etme. |
 | [Human-Centered Transformation](Human-Centered-Transformation/README.tr.md) | 6 | İnsan katılımı, dönüşüm, araştırma, katkı ve gerçekleşen faydanın kanıtı. |
 | [Artificial Intelligence & Analytics](Artificial-Intelligence-and-Analytics/README.tr.md) | 4 | Sorumlu yapay zekâ, insan merkezli değerlendirme, gösterge panelleri ve raporlama. |
-| [Security & Governance](Security-and-Governance/README.tr.md) | 5 | Bağımsız doğrulama, yönetişim, işletim kanıtları ve izlenebilirlik. |
+| [Security & Governance](Security-and-Governance/README.tr.md) | 6 | Bağımsız doğrulama, yönetişim, işletim kanıtları ve izlenebilirlik. |
 | [Software Factory](Software-Factory/README.tr.md) | 8 | İnsan–AI yazılım teslimi, planlama, teknik tasarım, sürüm yönetimi, işletime hazırlık ve yapılandırma. |
-| **Total** | **44** | |
+| **Total** | **45** | |
 
 [Onaylı sorumluluk analizi](https://github.com/human-centered-computing/nextroadmap/blob/main/NextLife-Framework/MODULE-RESPONSIBILITIES.tr.md) · [PR #37](https://github.com/human-centered-computing/nextroadmap/pull/37)
 

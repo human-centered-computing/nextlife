@@ -14,7 +14,7 @@ Dieses Modul wird unabhängig bereitgestellt und verwendet die gemeinsame NextID
 
 ## Module Portfolios
 
-Die sieben Bereiche ordnen die 44 genehmigten Modul- und Arbeitsbereichsreferenzen. Jeder enthält eine Markdown-Datei pro Modul mit dem zuständigen Repository und seiner Aufgabe. Keine Implementierung wurde kopiert.
+Die sieben Bereiche ordnen die 45 genehmigten Modul- und Arbeitsbereichsreferenzen. Jeder enthält eine Markdown-Datei pro Modul mit dem zuständigen Repository und seiner Aufgabe. Keine Implementierung wurde kopiert.
 
 | Portfolio | Modules / Workspaces | Scope |
 |---|---:|---|
@@ -23,9 +23,9 @@ Die sieben Bereiche ordnen die 44 genehmigten Modul- und Arbeitsbereichsreferenz
 | [Workflow & Communication](Workflow-and-Communication/README.de.md) | 7 | Autorisierte Aufgaben, Dienste und Kommunikation koordinieren. |
 | [Human-Centered Transformation](Human-Centered-Transformation/README.de.md) | 6 | Menschliche Teilhabe, Transformation, Forschung, Beiträge und Nachweise tatsächlichen Nutzens. |
 | [Artificial Intelligence & Analytics](Artificial-Intelligence-and-Analytics/README.de.md) | 4 | Verantwortungsvolle KI, menschenzentrierte Bewertung, Dashboards und Berichte. |
-| [Security & Governance](Security-and-Governance/README.de.md) | 5 | Unabhängige Prüfung, Governance, Betriebsnachweise und Beobachtbarkeit. |
+| [Security & Governance](Security-and-Governance/README.de.md) | 6 | Unabhängige Prüfung, Governance, Betriebsnachweise und Beobachtbarkeit. |
 | [Software Factory](Software-Factory/README.de.md) | 8 | Softwarelieferung durch Mensch und KI, Planung, technische Gestaltung, Versionskontrolle, Betriebsbereitschaft und Konfiguration. |
-| **Total** | **44** | |
+| **Total** | **45** | |
 
 [Genehmigte Verantwortlichkeitsanalyse](https://github.com/human-centered-computing/nextroadmap/blob/main/NextLife-Framework/MODULE-RESPONSIBILITIES.md) · [PR #37](https://github.com/human-centered-computing/nextroadmap/pull/37)
 
