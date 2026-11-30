@@ -6,12 +6,13 @@
 
 التحقق المستقل والحوكمة والأدلة التشغيلية وقابلية المراقبة.
 
-**Total:** 5 وحدة ومساحة عمل.
+**Total:** 6 وحدة ومساحة عمل.
 
 | Module | Responsibility | Repository |
 |---|---|---|
 | [NextSecurity](NextSecurity.md) | اختبارات الجودة والوظائف والأمن المستقلة. | [GitHub](https://github.com/human-centered-computing/nextsecurity) |
 | [NextAudit](NextAudit.md) | تدقيق مستقل للأدلة والإصدارات والمساءلة. | [GitHub](https://github.com/human-centered-computing/nextaudit) |
+| [NextLedger](NextLedger.md) | التزامات تشفيرية وإيصالات موقعة وأدلة على سلسلة كتل مأذونة قابلة للتحقق المستقل لإصدارات السجلات. | [GitHub](https://github.com/human-centered-computing/nextledger) |
 | [NextCouncil](NextCouncil.md) | إدارة حالات المراجعة الحوكمية البشرية المؤهلة والمستقلة. | [GitHub](https://github.com/human-centered-computing/nextcouncil) |
 | [NextLog](NextLog.md) | سجلات الأحداث والتشغيل المحمية والمنقحة من البيانات الحساسة. | [GitHub](https://github.com/human-centered-computing/nextlog) |
 | [NextMonitor](NextMonitor.md) | حالة الخدمات وتوافرها وحداثة البيانات ومقاييس التشغيل. | [GitHub](https://github.com/human-centered-computing/nextmonitor) |
