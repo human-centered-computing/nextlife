@@ -3,7 +3,7 @@ import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { catchError, exhaustMap, of, timer } from 'rxjs';
 import { APP_CONFIG } from '../config/app-config';
-import { NEXTLIFE_APPLICATIONS, NextLifeApplication } from './navigation.config';
+import { NextLifeApplication } from './navigation.config';
 
 interface ActiveModule {
   id: string;
@@ -22,10 +22,8 @@ export class ModuleRegistryService {
   // Availability is public metadata and must not trigger the OIDC token interceptor.
   private readonly http = new HttpClient(inject(HttpBackend));
   private readonly snapshot = signal<ActiveModule[]>([]);
+  readonly homeUrl = this.config.portalHomeUrl ?? new URL('/home', window.location.origin).href;
   readonly applications = computed<NextLifeApplication[]>(() => {
-    if (this.config.moduleId) {
-      return NEXTLIFE_APPLICATIONS.filter((app) => app.route === `/${this.config.moduleId}`);
-    }
     return this.snapshot().flatMap((module) => {
       if (!/^next[a-z0-9]+$/.test(module.id)) return [];
       let url: URL;
@@ -37,7 +35,6 @@ export class ModuleRegistryService {
   });
 
   constructor() {
-    if (this.config.moduleId) return;
     timer(0, 15000).pipe(
       exhaustMap(() => this.http.get<RegistrySnapshot>('/api/modules').pipe(catchError(() => of({ modules: [] })))),
       takeUntilDestroyed(inject(DestroyRef))

@@ -1,5 +1,4 @@
 import { Component, computed, inject } from '@angular/core';
-import { APP_CONFIG } from '../../core/config/app-config';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { LayoutStateService } from '../../core/layout/layout-state.service';
@@ -56,16 +55,15 @@ import { I18nService } from '../../core/i18n/i18n.service';
   `
 })
 export class SidebarComponent {
-  private readonly config = inject(APP_CONFIG);
   readonly layout = inject(LayoutStateService);
   readonly auth = inject(AuthService);
   private readonly i18n = inject(I18nService);
   private readonly registry = inject(ModuleRegistryService);
   readonly navigation = computed(() =>
-    navigationForApplications(this.registry.applications()).map((section) => ({
+    navigationForApplications(this.registry.applications(), this.registry.homeUrl).map((section) => ({
       ...section,
       title: this.translateSection(section.title),
-      items: section.items.filter((item) => this.auth.hasPermission(item.permission) && (!this.config.moduleId || item.route === `/${this.config.moduleId}`))
+      items: section.items.filter((item) => this.auth.hasPermission(item.permission))
     })).filter((section) => section.items.length > 0)
   );
 

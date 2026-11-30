@@ -3,6 +3,7 @@ import { environment } from '@env/environment';
 
 export interface NextLifeAppConfig {
   moduleId?: string;
+  portalHomeUrl?: string;
   links?: Record<string, string>;
   appName: string;
   production: boolean;

@@ -5,6 +5,7 @@ import { AuthService } from '../../core/auth/auth.service';
 import { LayoutStateService } from '../../core/layout/layout-state.service';
 import { GlobalSearchScope, GlobalSearchService } from '../../core/search/global-search.service';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { ModuleRegistryService } from '../../core/navigation/module-registry.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { LanguageSwitcherComponent } from '../../shared/ui/language-switcher/language-switcher.component';
 
@@ -24,7 +25,7 @@ import { LanguageSwitcherComponent } from '../../shared/ui/language-switcher/lan
         <span aria-hidden="true">☰</span>
       </button>
 
-      <a class="landing-brand landing-header-logo topbar-brand" routerLink="/" [attr.aria-label]="'landing.homeAria' | translate">
+      <a class="landing-brand landing-header-logo topbar-brand" [href]="portal.homeUrl" [attr.aria-label]="'landing.homeAria' | translate">
         <img src="assets/logos/logo.svg" alt="NextLife" />
       </a>
 
@@ -180,6 +181,7 @@ import { LanguageSwitcherComponent } from '../../shared/ui/language-switcher/lan
   `
 })
 export class TopbarComponent {
+  readonly portal = inject(ModuleRegistryService);
   readonly layout = inject(LayoutStateService);
   readonly auth = inject(AuthService);
   readonly i18n = inject(I18nService);

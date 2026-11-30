@@ -44,11 +44,14 @@ describe('ModuleRegistryService', () => {
     expect(registry.applications().map((a) => a.label)).toEqual(['NextStorage']);
   });
 
-  it('keeps a standalone module scoped to its own navigation', async () => {
-    TestBed.overrideProvider(APP_CONFIG, { useValue: { moduleId: 'nextrole' } });
+  it('uses the same active application menu and central home inside a standalone module', async () => {
+    TestBed.overrideProvider(APP_CONFIG, { useValue: { moduleId: 'nextrole', portalHomeUrl: 'https://nextlife.harran.edu.tr/home' } });
     const registry = TestBed.inject(ModuleRegistryService);
     await vi.advanceTimersByTimeAsync(0);
-    TestBed.inject(HttpTestingController).expectNone('/api/modules');
-    expect(registry.applications().map((a) => a.route)).toEqual(['/nextrole']);
+    TestBed.inject(HttpTestingController).expectOne('/api/modules').flush({ modules: [role, { ...role, id: 'nextsupport', label: 'NextSupport', url: 'https://nextsupport.harran.edu.tr' }] });
+    expect(registry.applications().map((a) => a.route)).toEqual(['/nextrole', '/nextsupport']);
+    const menu = navigationForApplications(registry.applications(), registry.homeUrl);
+    expect(menu[0].items[0].url).toBe('https://nextlife.harran.edu.tr/home');
+    expect(registry.homeUrl).toBe('https://nextlife.harran.edu.tr/home');
   });
 });

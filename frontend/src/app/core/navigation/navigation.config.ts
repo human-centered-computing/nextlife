@@ -48,9 +48,9 @@ export const NEXTLIFE_NAVIGATION: NavigationSection[] = [
   }))
 ];
 
-export function navigationForApplications(applications: NextLifeApplication[]): NavigationSection[] {
+export function navigationForApplications(applications: NextLifeApplication[], homeUrl?: string): NavigationSection[] {
   return [
-    { title: 'Kontrol Merkezi', items: [{ label: 'Dashboard', route: '/home', icon: '⌂' }] },
+    { title: 'Kontrol Merkezi', items: [{ label: 'Dashboard', route: '/home', url: homeUrl, icon: '⌂' }] },
     ...Array.from(new Set(applications.map((app) => app.section))).map((title) => ({
       title, items: applications.filter((app) => app.section === title)
     }))
