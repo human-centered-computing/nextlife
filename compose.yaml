@@ -1,0 +1,43 @@
+{
+  "name": "hcc-nextlife",
+  "services": {
+    "ui": {
+      "build": {
+        "context": ".",
+        "dockerfile": "Dockerfile"
+      },
+      "image": "hcc/nextlife-ui:local",
+      "ports": [
+        "127.0.0.1:${UI_PORT:-8188}:80"
+      ],
+      "volumes": [
+        "${RUNTIME_CONFIG:?Set RUNTIME_CONFIG to the institution runtime JSON}:/usr/share/nginx/html/assets/runtime-config.json:ro",
+        "${BRANDING_ROOT:?Set institution branding root}/logos:/usr/share/nginx/html/assets/logos:ro",
+        "${BRANDING_ROOT:?Set institution branding root}/videos:/usr/share/nginx/html/assets/videos:ro"
+      ],
+      "extra_hosts": [
+        "host.docker.internal:host-gateway"
+      ],
+      "restart": "unless-stopped",
+      "networks": {
+        "default": null,
+        "ingress": {
+          "aliases": [
+            "hcc-nextlife-ui"
+          ]
+        }
+      },
+      "environment": {
+        "NEXTROLE_API_URL": "http://hcc-nextrole-api:8096",
+        "NEXTLOG_API_URL": "http://hcc-nextlog-api:8095",
+        "NEXTSUPPORT_API_URL": "http://hcc-nextsupport-api:8097"
+      }
+    }
+  },
+  "networks": {
+    "ingress": {
+      "external": true,
+      "name": "${HCC_INGRESS_NETWORK:-hcc-harran-ingress}"
+    }
+  }
+}

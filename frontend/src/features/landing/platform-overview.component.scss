@@ -1,0 +1,25 @@
+:host { display: block; background: #fbfcfa; }
+section[id] { scroll-margin-top: 24px; }
+.landing-section { width: min(1180px, calc(100% - 64px)); }
+.platform-overview { padding-block: 72px 42px; border-top: 1px solid #d8e2dc; }
+.platform-overview h2 { max-width: 800px; margin: 22px 0; color: #183846; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.18; letter-spacing: -.035em; }
+.platform-slogan { color: #087c77; font-size: 21px; font-weight: 650; }
+.platform-description { max-width: 800px; color: #526c76; font-size: 16px; line-height: 1.8; }
+.availability-note { max-width: 850px; padding-inline-start: 18px; border-inline-start: 3px solid #98b88a; color: #526c76; font-size: 13px; line-height: 1.8; margin-block: 28px; }
+.platform-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.platform-links a { display: inline-flex; gap: 30px; padding: 13px 20px; border: 1px solid #cddcd2; border-radius: 8px; color: #176b62; font-size: 13px; font-weight: 700; }
+a:focus-visible { outline: 3px solid #d6933a; outline-offset: 5px; }
+.value-card, .developer-benefit-card { border-color: #d4e0d8; border-radius: 12px; box-shadow: none; background: #f2f6f0; }
+.services-section { background: #102e3b; }
+.service-card { grid-template-columns: auto 1fr; align-items: start; border-radius: 12px; }
+.service-card p, .services-heading > p { color: #c0d2d6; }
+.developer-section { background: #f2f6f0; }
+.developer-manifesto, .developer-experience { background: #102e3b; }
+.security-panel { border-radius: 18px; }
+@media (max-width: 820px) {
+  .landing-section { width: calc(100% - 40px); }
+  .platform-overview { padding-block: 48px 32px; }
+  .values-grid, .services-grid { grid-template-columns: 1fr; }
+  .services-heading { align-items: start; flex-direction: column; gap: 20px; }
+  .value-card { min-height: auto; }
+}

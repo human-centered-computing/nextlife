@@ -30,3 +30,26 @@ Aşağıdaki yedi ana başlık, onaylanmış 45 modül ve uzmanlık çalışma a
 [Onaylı sorumluluk analizi](https://github.com/human-centered-computing/nextroadmap/blob/main/NextLife-Framework/MODULE-RESPONSIBILITIES.tr.md) · [PR #37](https://github.com/human-centered-computing/nextroadmap/pull/37)
 
 Yalnız navigasyon ve sorumluluk özeti. Kaynak kod, sürüm ve uygulamalar bağımsız ürün depolarında kalır. Onaylı NLF-A02 analizi sorumluluk ve sınırların esas kaydıdır; bu katalog geliştirme veya dağıtım yetkisi vermez.
+
+## Kaynak ve Docker komutları
+
+Ürün kaynağı bu bağımsız depodadır. Framework tanım ve mimari başvurusudur. Harran ayarları NextConfig altından alınır.
+
+```bash
+docker build -t hcc/nextlife:local .
+cd ../nextconfig/harran.edu.tr/NextLife
+./run.sh up -d --build
+# Hazırlık sonrası eşdeğer Docker komutu:
+docker compose --env-file .runtime/deployment.env -f docker-compose.yml up -d --build
+```
+
+Parolalar ve TLS anahtarları Git'e veya imaja yazılmaz. Her modül ayrı proje/veritabanı yaşam döngüsüne sahiptir; ortak giriş NextID üzerinden yapılır.
+
+## Alan adıyla yerel çalıştırma
+
+```bash
+cd ../nextconfig/harran.edu.tr/NextLife
+./run.sh up -d --build
+```
+
+Tüm kaynaklar sabitlenmiş HCC depo sürümlerinden alınır; eski NETXLIFE klasörü çalışma bağımlılığı değildir. Yerel alan adı ve sertifika kurulumundaki yönetici adımı NextConfig içinde açıklanır. Yeni adresler https://nextlife.harran.edu.tr ve https://nextid.harran.edu.tr olacaktır.
