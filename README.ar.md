@@ -11,3 +11,22 @@
 يبقى التنفيذ ومشروع Compose المحلي حاليًا في إطار العمل؛ ويُعد نقل المصدر والتحقق منه عملاً منفصلاً. لا يدّعي هذا المستودع وجود نشر عامل.
 
 تُنشر هذه الوحدة بشكل مستقل وتستخدم تسجيل الدخول المشترك عبر NextID. تُقرأ إعدادات حران وموارد الهوية حصراً من harran.edu.tr في مستودع NextConfig الخاص. تم إجراء اختبارات الدخول والخدمات محلياً في 30 نوفمبر 2026. لم يتم نقل المستخدمين الحقيقيين أو بيانات الإنتاج، ولم يتم تحويل النظام الحي. راجع README الإنجليزية وmigration-provenance.json للتفاصيل ومصدر الشفرة.
+
+## Module Portfolios
+
+تنظم الأقسام السبعة مراجع 44 وحدة ومساحة عمل معتمدة. يحتوي كل قسم على ملف Markdown لكل وحدة مع المستودع المرجعي ومسؤوليتها. لم تُنسخ أي شيفرة تنفيذية.
+
+| Portfolio | Modules / Workspaces | Scope |
+|---|---:|---|
+| [Identity & Organization](Identity-and-Organization/README.ar.md) | 5 | الوصول المخصص والهوية والتفويض والعلاقات المؤسسية. |
+| [Data & Knowledge](Data-and-Knowledge/README.ar.md) | 9 | جمع المعلومات ودمجها وحوكمتها وتخزينها واكتشافها وتنظيمها. |
+| [Workflow & Communication](Workflow-and-Communication/README.ar.md) | 7 | تنسيق العمل والخدمات والاتصالات المصرح بها. |
+| [Human-Centered Transformation](Human-Centered-Transformation/README.ar.md) | 6 | المشاركة البشرية والتحول والبحث والمساهمات وأدلة المنفعة الفعلية. |
+| [Artificial Intelligence & Analytics](Artificial-Intelligence-and-Analytics/README.ar.md) | 4 | الذكاء الاصطناعي المسؤول والتقييم المتمحور حول الإنسان ولوحات المعلومات والتقارير. |
+| [Security & Governance](Security-and-Governance/README.ar.md) | 5 | التحقق المستقل والحوكمة والأدلة التشغيلية وقابلية المراقبة. |
+| [Software Factory](Software-Factory/README.ar.md) | 8 | تسليم البرمجيات بتعاون الإنسان والذكاء الاصطناعي والتخطيط والتصميم التقني وإدارة الإصدارات والجاهزية التشغيلية والإعداد. |
+| **Total** | **44** | |
+
+[تحليل المسؤوليات المعتمد](https://github.com/human-centered-computing/nextroadmap/blob/main/NextLife-Framework/MODULE-RESPONSIBILITIES.md) · [PR #37](https://github.com/human-centered-computing/nextroadmap/pull/37)
+
+للتنقل وملخصات المسؤوليات فقط. تبقى الشفرة والإصدارات والتنفيذ في مستودعات المنتجات المستقلة. تحليل NLF-A02 المعتمد هو السجل المرجعي للمسؤوليات والحدود؛ لا يجيز هذا الدليل التطوير أو النشر.
