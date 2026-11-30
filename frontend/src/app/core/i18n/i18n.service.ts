@@ -1,7 +1,8 @@
+import { VOICE_TRANSLATIONS } from './nextvoice.translations';
 import { DOCUMENT } from '@angular/common';
 import { Injectable, computed, inject, signal } from '@angular/core';
 
-export type AppLanguage = 'tr' | 'en' | 'ar';
+export type AppLanguage = 'tr' | 'en' | 'de' | 'ar';
 export type TranslationDictionary = Record<string, string>;
 
 export interface LanguageOption {
@@ -16,20 +17,22 @@ const STORAGE_KEY = 'nextlife.language';
 export class I18nService {
   private readonly document = inject(DOCUMENT);
   private readonly dictionaries = signal<Record<AppLanguage, TranslationDictionary>>({
-    tr: TR_TRANSLATIONS,
-    en: EN_TRANSLATIONS,
-    ar: AR_TRANSLATIONS
+    tr: { ...TR_TRANSLATIONS, ...VOICE_TRANSLATIONS.tr },
+    en: { ...EN_TRANSLATIONS, ...VOICE_TRANSLATIONS.en },
+    de: { ...EN_TRANSLATIONS, ...VOICE_TRANSLATIONS.de },
+    ar: { ...AR_TRANSLATIONS, ...VOICE_TRANSLATIONS.ar }
   });
   private readonly languageState = signal<AppLanguage>(this.resolveInitialLanguage());
 
   readonly language = this.languageState.asReadonly();
   readonly locale = computed(() => {
-    const locales: Record<AppLanguage, string> = { tr: 'tr-TR', en: 'en-US', ar: 'ar-SA' };
+    const locales: Record<AppLanguage, string> = { tr: 'tr-TR', en: 'en-US', de: 'de-DE', ar: 'ar-SA' };
     return locales[this.languageState()];
   });
   readonly languages: LanguageOption[] = [
     { code: 'tr', label: 'Türkçe', shortLabel: 'TR' },
     { code: 'en', label: 'English', shortLabel: 'EN' },
+    { code: 'de', label: 'Deutsch', shortLabel: 'DE' },
     { code: 'ar', label: 'العربية', shortLabel: 'AR' }
   ];
 
@@ -39,7 +42,7 @@ export class I18nService {
 
   translate(key: string, params?: Record<string, string | number>): string {
     const language = this.languageState();
-    const template = this.dictionaries()[language][key] ?? this.dictionaries().tr[key] ?? key;
+    const template = this.dictionaries()[language][key] ?? this.dictionaries().en[key] ?? key;
 
     return Object.entries(params ?? {}).reduce(
       (text, [name, value]) => text.replaceAll(`{{${name}}}`, String(value)),
@@ -66,7 +69,7 @@ export class I18nService {
 
   private resolveInitialLanguage(): AppLanguage {
     const savedLanguage = localStorage.getItem(STORAGE_KEY);
-    if (savedLanguage === 'tr' || savedLanguage === 'en' || savedLanguage === 'ar') {
+    if (savedLanguage === 'tr' || savedLanguage === 'en' || savedLanguage === 'ar' || savedLanguage === 'de') {
       return savedLanguage;
     }
 

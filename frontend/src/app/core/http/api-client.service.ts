@@ -6,6 +6,7 @@ import { APP_CONFIG } from '../config/app-config';
 export interface ApiRequestOptions {
   params?: Record<string, string | number | boolean | undefined>;
   context?: HttpContext;
+  headers?: Record<string, string>;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -42,7 +43,7 @@ export class ApiClient {
     return `${baseUrl}/${path.replace(/^\//, '')}`;
   }
 
-  private options(options?: ApiRequestOptions): { params: HttpParams; context?: HttpContext } {
+  private options(options?: ApiRequestOptions): { params: HttpParams; context?: HttpContext; headers?: Record<string, string> } {
     let params = new HttpParams();
 
     for (const [key, value] of Object.entries(options?.params ?? {})) {
@@ -51,6 +52,6 @@ export class ApiClient {
       }
     }
 
-    return { params, context: options?.context };
+    return { params, context: options?.context, headers: options?.headers };
   }
 }

@@ -1,0 +1,70 @@
+import { TestBed, ComponentFixture } from '@angular/core/testing';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { of, Subject, throwError } from 'rxjs';
+import { NextVoicePageComponent } from './nextvoice-page.component';
+import { FeedbackDetail, NextVoiceService } from './nextvoice.service';
+import { I18nService } from '../../core/i18n/i18n.service';
+
+const record: FeedbackDetail={id:'entry-a',trackingNumber:'NV-00000001',kind:'SUGGESTION',title:'A useful suggestion',description:'A synthetic individual feedback description.',status:'RECEIVED',language:'en',createdAt:'2026-11-30T12:00:00Z'};
+describe('NextVoice feedback workflow',()=>{
+ let fixture:ComponentFixture<NextVoicePageComponent>;
+ let api:{list:ReturnType<typeof vi.fn>;submit:ReturnType<typeof vi.fn>;detail:ReturnType<typeof vi.fn>};
+ beforeEach(async()=>{
+  localStorage.clear();
+  api={list:vi.fn(()=>of({items:[],page:0,pageSize:20,total:0,hasNext:false})),submit:vi.fn(()=>of(record)),detail:vi.fn(()=>of(record))};
+  TestBed.configureTestingModule({imports:[NextVoicePageComponent],providers:[{provide:NextVoiceService,useValue:api}]});
+  fixture=TestBed.createComponent(NextVoicePageComponent);fixture.detectChanges();await fixture.whenStable();
+ });
+ afterEach(()=>{TestBed.resetTestingModule();localStorage.clear();document.documentElement.dir='ltr';});
+ async function fill(){
+  const root=fixture.nativeElement as HTMLElement;
+  for(const [selector,value,event] of [['#voice-kind','SUGGESTION','change'],['#voice-title','A useful suggestion','input'],['#voice-description','A synthetic individual feedback description.','input']]){
+   const input=root.querySelector(selector) as HTMLInputElement;input.value=value;input.dispatchEvent(new Event(event,{bubbles:true}));
+  }
+  fixture.detectChanges();await fixture.whenStable();
+ }
+ async function send(){fixture.nativeElement.querySelector('form').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));fixture.detectChanges();await fixture.whenStable();}
+ it('keeps submission disabled until required feedback fields are valid',async()=>{
+  expect(fixture.nativeElement.querySelector('button[type=submit]').disabled).toBe(true);
+  await fill();expect(fixture.nativeElement.querySelector('button[type=submit]').disabled).toBe(false);
+ });
+ it('shows the server tracking number and opens the submitted record',async()=>{
+  await fill();await send();
+  expect(api.submit).toHaveBeenCalledTimes(1);expect(api.submit.mock.calls[0][0].title).toBe(record.title);
+  expect(fixture.nativeElement.textContent).toContain(record.trackingNumber);
+  expect(fixture.nativeElement.querySelector('[role=status]')).not.toBeNull();
+  fixture.nativeElement.querySelector('.voice-confirmation .primary').click();fixture.detectChanges();
+  expect(fixture.nativeElement.querySelector('.voice-detail').textContent).toContain(record.description);
+ });
+ it('preserves text after a failed request and reuses its idempotency key',async()=>{
+  api.submit.mockReturnValueOnce(throwError(()=>new Error('network unavailable')));
+  await fill();await send();
+  expect(fixture.nativeElement.querySelector('[role=alert]')).not.toBeNull();
+  expect(fixture.nativeElement.querySelector('#voice-description').value).toBe(record.description);
+  expect(fixture.nativeElement.querySelector('.voice-confirmation')).toBeNull();
+  await send();expect(api.submit.mock.calls[0][1]).toBe(api.submit.mock.calls[1][1]);
+  expect(fixture.nativeElement.textContent).toContain(record.trackingNumber);
+ });
+ it('does not submit twice while the first request is pending',async()=>{
+  const pending=new Subject<FeedbackDetail>();api.submit.mockReturnValue(pending);
+  await fill();await send();await send();expect(api.submit).toHaveBeenCalledTimes(1);
+  expect(fixture.nativeElement.querySelector('button[type=submit]').disabled).toBe(true);
+  pending.next(record);pending.complete();fixture.detectChanges();
+ });
+ it('shows a distinct error rather than an empty list when tracking fails',()=>{
+  api.list.mockReturnValue(throwError(()=>new Error('unavailable')));fixture.componentInstance.showMine();fixture.detectChanges();
+  expect(fixture.nativeElement.querySelector('[role=alert]')).not.toBeNull();
+  expect(fixture.nativeElement.textContent).not.toContain('Henüz geri bildiriminiz yok');
+ });
+ it('does not reveal a previous detail when a new record is unavailable',()=>{
+  fixture.componentInstance.view.set('mine');fixture.componentInstance.select('entry-a');fixture.detectChanges();
+  expect(fixture.nativeElement.textContent).toContain(record.description);
+  api.detail.mockReturnValue(throwError(()=>new Error('not found')));fixture.componentInstance.select('unavailable');fixture.detectChanges();
+  expect(fixture.nativeElement.textContent).not.toContain(record.description);expect(fixture.nativeElement.querySelector('[role=alert]')).not.toBeNull();
+ });
+ it('provides feedback text in four languages and Arabic direction',()=>{
+  const i18n=TestBed.inject(I18nService);
+  for(const language of ['en','tr','de','ar'] as const){i18n.setLanguage(language);fixture.detectChanges();expect(fixture.nativeElement.querySelector('h1').textContent).not.toContain('voice.heading');}
+  expect(document.documentElement.dir).toBe('rtl');
+ });
+});

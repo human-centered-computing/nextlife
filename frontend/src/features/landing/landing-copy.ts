@@ -57,7 +57,7 @@ export const MODULES = [
   'NextTask', 'NextView', 'NextVoice', 'NextVote'
 ] as const;
 
-export const LANDING_COPY: Record<AppLanguage, LandingCopy> = {
+const BASE_LANDING_COPY: Record<Exclude<AppLanguage, 'de'>, LandingCopy> = {
   tr: {
     nav: ['Vizyon', 'Çalışma alanları', 'Etki modeli', 'Ekosistem'],
     eyebrow: 'İNSAN MERKEZLİ DİJİTAL DÖNÜŞÜM',
@@ -215,3 +215,6 @@ export const LANDING_COPY: Record<AppLanguage, LandingCopy> = {
     contributors: 'سجلات المساهمات والإسناد'
   }
 };
+
+// German uses canonical English for the existing long-form landing content.
+export const LANDING_COPY: Record<AppLanguage, LandingCopy> = { ...BASE_LANDING_COPY, de: BASE_LANDING_COPY.en };
