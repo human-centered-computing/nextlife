@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
-import { NEXTLIFE_APPLICATIONS } from '../../core/navigation/navigation.config';
+import { ModuleRegistryService } from '../../core/navigation/module-registry.service';
 import { NextLogService } from '../nextlog/nextlog.service';
 import { AuditEvent, DeveloperIncident } from '../nextlog/nextlog.models';
 
@@ -51,6 +51,16 @@ interface MetricCard {
         <h2>Hızlı Erişim</h2>
         <div class="module-grid">
           @for (module of modules(); track module.route) {
+            @if (module.url) {
+            <a class="module-card" [href]="module.url">
+              <span class="module-icon">{{ module.icon }}</span>
+              <span>
+                <strong>{{ module.label }}</strong>
+                <small>{{ module.description }}</small>
+              </span>
+              <b>→</b>
+            </a>
+            } @else {
             <a class="module-card" [routerLink]="module.route">
               <span class="module-icon">{{ module.icon }}</span>
               <span>
@@ -59,6 +69,7 @@ interface MetricCard {
               </span>
               <b>→</b>
             </a>
+            }
           } @empty {
             <p>Hesabınıza atanmış bir NextLife uygulaması bulunmuyor.</p>
           }
@@ -69,14 +80,14 @@ interface MetricCard {
         <article class="section-card system-health">
           <header>
             <h2>Sistem Durumu</h2>
-            <span class="status-pill">● Sağlıklı</span>
+            <span class="status-pill">{{ modules().length }} erişilebilir modül</span>
           </header>
           <ul>
-            <li><span>● NextID</span><strong>%100</strong></li>
-            <li><span>● NextLog</span><strong>%99.9</strong></li>
-            <li><span>● NextMessage</span><strong>%99.8</strong></li>
-            <li><span>● Veritabanı</span><strong>%100</strong></li>
-            <li><span>● Dosya Depolama</span><strong>%99.7</strong></li>
+            @for (module of modules(); track module.route) {
+              <li><span>● {{ module.label }}</span><strong>Erişilebilir</strong></li>
+            } @empty {
+              <li>Şu anda erişilebilir modül bulunmuyor.</li>
+            }
           </ul>
           <a routerLink="/nextlog">Tüm sistem durumunu görüntüle →</a>
         </article>
@@ -166,8 +177,9 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
   ]);
   readonly systemEvents = signal<Array<AuditEvent | DeveloperIncident>>([]);
 
+  private readonly registry = inject(ModuleRegistryService);
   readonly modules = computed(() =>
-    NEXTLIFE_APPLICATIONS.filter((application) => this.auth.hasPermission(application.permission))
+    this.registry.applications().filter((application) => this.auth.hasPermission(application.permission))
   );
 
   ngOnInit(): void {

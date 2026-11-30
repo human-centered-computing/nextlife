@@ -3,7 +3,8 @@ import { APP_CONFIG } from '../../core/config/app-config';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { LayoutStateService } from '../../core/layout/layout-state.service';
-import { NEXTLIFE_NAVIGATION } from '../../core/navigation/navigation.config';
+import { navigationForApplications } from '../../core/navigation/navigation.config';
+import { ModuleRegistryService } from '../../core/navigation/module-registry.service';
 import { I18nService } from '../../core/i18n/i18n.service';
 
 @Component({
@@ -23,6 +24,18 @@ import { I18nService } from '../../core/i18n/i18n.service';
           }
 
           @for (item of section.items; track item.route) {
+            @if (item.url) {
+            <a
+              [href]="item.url"
+              [attr.aria-label]="layout.leftSidebarMode() === 'collapsed' ? item.label : null"
+              [attr.title]="layout.leftSidebarMode() === 'collapsed' ? item.label : null"
+            >
+              <span class="nav-icon" aria-hidden="true">{{ item.icon }}</span>
+              @if (layout.leftSidebarMode() !== 'collapsed') {
+                <span>{{ item.label }}</span>
+              }
+            </a>
+            } @else {
             <a
               [routerLink]="item.route"
               routerLinkActive="active"
@@ -35,6 +48,7 @@ import { I18nService } from '../../core/i18n/i18n.service';
                 <span>{{ item.label }}</span>
               }
             </a>
+            }
           }
         </section>
       }
@@ -46,8 +60,9 @@ export class SidebarComponent {
   readonly layout = inject(LayoutStateService);
   readonly auth = inject(AuthService);
   private readonly i18n = inject(I18nService);
+  private readonly registry = inject(ModuleRegistryService);
   readonly navigation = computed(() =>
-    NEXTLIFE_NAVIGATION.map((section) => ({
+    navigationForApplications(this.registry.applications()).map((section) => ({
       ...section,
       title: this.translateSection(section.title),
       items: section.items.filter((item) => this.auth.hasPermission(item.permission) && (!this.config.moduleId || item.route === `/${this.config.moduleId}`))

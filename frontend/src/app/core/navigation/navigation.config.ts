@@ -1,6 +1,7 @@
 export interface NavigationItem {
   label: string;
   route: string;
+  url?: string;
   icon: string;
   permission?: string;
   description?: string;
@@ -46,3 +47,12 @@ export const NEXTLIFE_NAVIGATION: NavigationSection[] = [
     items: NEXTLIFE_APPLICATIONS.filter((application) => application.section === title)
   }))
 ];
+
+export function navigationForApplications(applications: NextLifeApplication[]): NavigationSection[] {
+  return [
+    { title: 'Kontrol Merkezi', items: [{ label: 'Dashboard', route: '/home', icon: '⌂' }] },
+    ...Array.from(new Set(applications.map((app) => app.section))).map((title) => ({
+      title, items: applications.filter((app) => app.section === title)
+    }))
+  ];
+}
