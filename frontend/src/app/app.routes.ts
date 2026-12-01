@@ -6,6 +6,7 @@ import { permissionChildGuard } from './core/auth/permission.guard';
 const moduleId = (window as Window & { nextLifeConfig?: { moduleId?: string } }).nextLifeConfig?.moduleId;
 
 const modules = [
+  { path: 'nextvoicecenter', title: 'NextVoiceCenter', permission: 'nextvoice.center.view' },
   { path: 'nextarchitecture', title: 'NextArchitecture', permission: 'nextarchitecture.view' },
   { path: 'nextconfig', title: 'NextConfig', permission: 'nextconfig.view' },
   { path: 'nextcouncil', title: 'NextCouncil', permission: 'nextcouncil.view' },
@@ -56,7 +57,9 @@ const modules = [
 
 const moduleRoutes: Routes = modules.filter((module) => !moduleId || module.path === moduleId).map((module) => ({
   path: module.path,
-  loadComponent: module.path === 'nextid'
+  loadComponent: module.path === 'nextvoicecenter'
+    ? () => import('./features/nextvoicecenter/nextvoicecenter-page.component').then((m) => m.NextVoiceCenterPageComponent)
+    : module.path === 'nextid'
     ? () => import('./features/nextid/nextid-page.component').then((m) => m.NextIdPageComponent)
     : module.path === 'nextorg'
     ? () => import('./features/nextorg/nextorg-page.component').then((m) => m.NextOrgPageComponent)

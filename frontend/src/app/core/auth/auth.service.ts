@@ -83,7 +83,7 @@ export class AuthService {
       return true;
     }
 
-    if (permission.startsWith('nextorg.')) {
+    if ((permission.startsWith('nextorg.') || permission.startsWith('nextvoice.center.'))) {
       return (this.userState()?.realmRoles ?? []).includes(permission);
     }
     const roles = this.userState()?.roles ?? [];

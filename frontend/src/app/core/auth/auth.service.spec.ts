@@ -74,3 +74,11 @@ describe('NextOrg exact realm permissions',()=>{
   expect(AuthService.prototype.hasPermission.call(context,'nextorg.delete')).toBe(false);
  });
 });
+
+describe('NextVoiceCenter exact permissions',()=>{
+ it('does not infer center authority from a generic administrator alias',()=>{
+  const user=mapNextLifeToken({sub:'administrator',realm_access:{roles:['NEXTID_ADMIN']}});const context={userState:()=>user} as unknown as AuthService;
+  expect(AuthService.prototype.hasPermission.call(context,'nextvoice.center.view')).toBe(false);
+  expect(AuthService.prototype.hasPermission.call(context,'nextvoice.center.create')).toBe(false);
+ });
+});

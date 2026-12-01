@@ -6,10 +6,11 @@ import { Observable } from 'rxjs';
 
 export type FeedbackKind = 'PROBLEM' | 'SUGGESTION' | 'REQUEST' | 'COMPLAINT' | 'OBJECTION' | 'OTHER' | 'APPRECIATION' | 'THANKS';
 export interface FeedbackDraft { kind: FeedbackKind; title: string; description: string; language: string; unitId?:string|null; }
-export interface FeedbackSummary { id: string; trackingNumber: string; kind: FeedbackKind; title: string; status: string; language: string; createdAt: string; destination?:FeedbackDestination; }
-export interface FeedbackDetail extends FeedbackSummary { description: string; }
+export interface FeedbackSummary { id: string; trackingNumber: string; kind: FeedbackKind; title: string; status: string; language: string; createdAt: string; destination?:FeedbackDestination;caseVersion?:number;assignment?:FeedbackDestination|null;createdVia?:string;beneficiaryLabel?:string|null; }
+export interface FeedbackDetail extends FeedbackSummary { description: string; events?:CaseAction[]; }
 export interface FeedbackPage { items: FeedbackSummary[]; page: number; pageSize: number; total: number; hasNext: boolean; }
 
+export interface CaseAction {operation:string;message:string;unitName:string|null;unitKind:string|null;createdAt:string;caseVersion:number;}
 export interface FeedbackDestination {type:'CENTRAL'|'UNIT';id:string;unitId:string|null;unitName:string|null;unitKind:string|null;}
 export interface RoutingUnit {id:string;name:string;parentId:string|null;kind:string;category:string;active:boolean;selectable:boolean;}
 export interface RoutingDirectory {institutionId:string;units:RoutingUnit[];}
