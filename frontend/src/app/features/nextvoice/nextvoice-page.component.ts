@@ -66,7 +66,7 @@ export class NextVoicePageComponent implements OnInit {
       next:record=>{this.submitted.set(record);this.lastPayload='';this.lastKey='';this.load();},error:()=>this.sendError.set(true)
     });
   }
-  trackSubmitted(record: FeedbackDetail) {this.view.set('mine');this.selected.set(record);this.load();}
+  trackSubmitted(record: FeedbackDetail) {this.view.set('mine');this.select(record.id);this.load();}
   load(page=0) {
     const seq=++this.listSequence;const summarySeq=++this.summarySequence;this.page.set(page);this.loading.set(true);this.loadError.set(false);
     this.api.summary().subscribe({next:r=>{if(summarySeq===this.summarySequence)this.counts.set(r);},error:()=>{if(summarySeq===this.summarySequence)this.counts.set(null);}});

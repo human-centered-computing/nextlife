@@ -120,4 +120,8 @@ describe('NextVoice feedback workflow',()=>{
  it('labels a reopened record as open even with a historical confirmed closure',()=>{
   const page=fixture.componentInstance;expect(page.statusKey({...record,status:'RECEIVED',closureState:'CONFIRMED'})).toBe('voice.status.RECEIVED');
  });
+
+ it('clears previous assessment history when tracking a newly submitted record',()=>{
+  const page=fixture.componentInstance;page.closureHistory.set([{id:'old',state:'CONFIRMED',requestedAt:record.createdAt,respondedAt:record.createdAt,ratingStatus:'DECLINED',score:null,comment:null}]);page.trackSubmitted(record);expect(page.closureHistory()).toEqual([]);expect(api.detail).toHaveBeenCalledWith(record.id);
+ });
 });
