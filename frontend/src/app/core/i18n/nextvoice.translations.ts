@@ -1,5 +1,7 @@
 export const VOICE_TRANSLATIONS = {
   "en": {
+    "center.unitMessage": "Message to the responsible unit",
+    "center.unitMessageHelp": "This message is stored for the selected unit; it is not shown to the feedback owner.",
     "voice.unitsEmpty": "No matching unit or program.",
     "voice.heading": "Share your feedback",
     "voice.intro": "Tell us about an experience, a suggestion or a request. Follow your submissions in one place.",
@@ -81,8 +83,8 @@ export const VOICE_TRANSLATIONS = {
     "center.messageHelp": "Use at least 10 characters. This explanation is shared with the feedback owner.",
     "center.assignTarget": "Responsible unit or program",
     "center.chooseUnit": "Choose an active target",
-    "center.respond": "Send response",
-    "center.assign": "Assign to unit",
+    "center.respond": "Reply directly to user",
+    "center.assign": "Forward to unit",
     "center.resolve": "Resolve case",
     "center.history": "Case history",
     "center.saved": "Action recorded.",
@@ -101,6 +103,8 @@ export const VOICE_TRANSLATIONS = {
     "voice.cancel": "Cancel"
   },
   "tr": {
+    "center.unitMessage": "İlgili birime mesaj",
+    "center.unitMessageHelp": "Bu mesaj seçilen birime yönelik kaydedilir; geri bildirim sahibine gösterilmez.",
     "voice.unitsEmpty": "Aramanızla eşleşen birim veya program bulunamadı.",
     "voice.heading": "Geri bildiriminizi iletin",
     "voice.intro": "Deneyiminizi, önerinizi veya talebinizi paylaşın. Başvurularınızı tek yerden takip edin.",
@@ -182,8 +186,8 @@ export const VOICE_TRANSLATIONS = {
     "center.messageHelp": "En az 10 karakter yazın. Bu açıklama geri bildirim sahibiyle paylaşılır.",
     "center.assignTarget": "Sorumlu birim veya program",
     "center.chooseUnit": "Aktif bir hedef seçin",
-    "center.respond": "Yanıt gönder",
-    "center.assign": "Birime ata",
+    "center.respond": "Kullanıcıya doğrudan yanıt gönder",
+    "center.assign": "İlgili birime gönder",
     "center.resolve": "Çözülmüş olarak kapat",
     "center.history": "İşlem geçmişi",
     "center.saved": "İşlem kaydedildi.",
@@ -202,6 +206,8 @@ export const VOICE_TRANSLATIONS = {
     "voice.cancel": "Vazgeç"
   },
   "de": {
+    "center.unitMessage": "Nachricht an die zuständige Einheit",
+    "center.unitMessageHelp": "Diese Nachricht wird für die gewählte Einheit gespeichert und dem Feedbackinhaber nicht angezeigt.",
     "voice.unitsEmpty": "Keine passende Einheit oder Studiengang gefunden.",
     "voice.heading": "Teilen Sie Ihr Feedback",
     "voice.intro": "Beschreiben Sie eine Erfahrung, einen Vorschlag oder eine Bitte. Verfolgen Sie Ihre Meldungen an einem Ort.",
@@ -283,8 +289,8 @@ export const VOICE_TRANSLATIONS = {
     "center.messageHelp": "Mindestens 10 Zeichen; diese Erklärung wird mit dem Feedbackinhaber geteilt.",
     "center.assignTarget": "Zuständige Einheit oder Programm",
     "center.chooseUnit": "Aktives Ziel auswählen",
-    "center.respond": "Antwort senden",
-    "center.assign": "Einheit zuweisen",
+    "center.respond": "Direkt dem Nutzer antworten",
+    "center.assign": "An die Einheit weiterleiten",
     "center.resolve": "Fall lösen",
     "center.history": "Fallverlauf",
     "center.saved": "Aktion gespeichert.",
@@ -303,6 +309,8 @@ export const VOICE_TRANSLATIONS = {
     "voice.cancel": "Abbrechen"
   },
   "ar": {
+    "center.unitMessage": "رسالة إلى الوحدة المسؤولة",
+    "center.unitMessageHelp": "تُحفظ الرسالة للوحدة المحددة ولا تُعرض لصاحب الملاحظة.",
     "voice.unitsEmpty": "لم يتم العثور على وحدة أو برنامج مطابق.",
     "voice.heading": "شارك ملاحظاتك",
     "voice.intro": "شارك تجربتك أو اقتراحك أو طلبك، وتابع مشاركاتك من مكان واحد.",
@@ -384,8 +392,8 @@ export const VOICE_TRANSLATIONS = {
     "center.messageHelp": "اكتب 10 أحرف على الأقل؛ ستُشارك مع الصاحب.",
     "center.assignTarget": "الوحدة المسؤولة",
     "center.chooseUnit": "اختر هدفاً نشطاً",
-    "center.respond": "إرسال رد",
-    "center.assign": "إسناد للوحدة",
+    "center.respond": "الرد مباشرة على المستخدم",
+    "center.assign": "إرسال إلى الوحدة",
     "center.resolve": "حل السجل",
     "center.history": "سجل الإجراءات",
     "center.saved": "تم الحفظ.",

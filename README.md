@@ -62,3 +62,7 @@ The canonical local URLs are `https://nextlife.harran.edu.tr` and `https://nexti
 ## Module URL standard
 
 Module entry URLs use the configured NextLife portal origin plus the lowercase module ID, for example `/nextrole`, `/nextlog`, `/nextsupport`, `/nextvoice` and `/nextorg`. The menu normalizes entries to this pattern. Prepared module routes remain placeholders until implemented and are not automatically advertised as active. NextID has an in-shell identity page; account security and advanced identity administration remain explicit links to the identity service. Operational endpoints are stored separately in `serviceLinks`; module entry links are in `links`. Backend containers remain independently deployed.
+
+### Center message recipients (2026-12-01)
+
+The responsible selector prefers the current assignment, then the original submitted unit/program. Center may change it to an active NextOrg target. Direct response/resolution uses the user-visible message; forwarding uses a separate UNIT-addressed message. Owner history exposes routing status and target but redacts the unit-only body. Existing historical messages remain submitter-visible through migration V5. Unit messages are stored with the case/recipient snapshot; this does not send email or grant unit staff access.

@@ -57,3 +57,7 @@ Tüm kaynaklar sabitlenmiş HCC depo sürümlerinden alınır; eski NETXLIFE kla
 ## Module URL standard
 
 Modül giriş adresi, yapılandırılmış NextLife adresi ve küçük harfli modül kimliğinden oluşur: `/nextrole`, `/nextlog`, `/nextsupport`, `/nextvoice`, `/nextorg`. Menü bu biçimi kullanır. Henüz uygulanmayan modüller hazırlık ekranı olarak kalır ve aktif ilan edilmez. NextID ortak arayüz içindedir; hesap güvenliği ve gelişmiş kimlik yönetimi kimlik servisinde açılır. Modül bağlantıları `links`, servis adresleri `serviceLinks` alanındadır. Servisler bağımsız kurulur.
+
+### Center message recipients (2026-12-01)
+
+The responsible selector prefers the current assignment, then the original submitted unit/program. Center may change it to an active NextOrg target. Direct response/resolution uses the user-visible message; forwarding uses a separate UNIT-addressed message. Owner history exposes routing status and target but redacts the unit-only body. Existing historical messages remain submitter-visible through migration V5. Unit messages are stored with the case/recipient snapshot; this does not send email or grant unit staff access.

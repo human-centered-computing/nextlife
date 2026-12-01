@@ -34,3 +34,7 @@
 ## Module URL standard
 
 تستخدم الوحدات عنوان NextLife مع معرّف الوحدة بحروف صغيرة: `/nextrole`, `/nextlog`, `/nextsupport`, `/nextvoice`, `/nextorg`. تبقى الوحدات غير المكتملة قيد الإعداد. تحتوي `links` على مداخل الوحدات و`serviceLinks` على عناوين الخدمات. تبقى الخدمات مستقلة.
+
+### Center message recipients (2026-12-01)
+
+The responsible selector prefers the current assignment, then the original submitted unit/program. Center may change it to an active NextOrg target. Direct response/resolution uses the user-visible message; forwarding uses a separate UNIT-addressed message. Owner history exposes routing status and target but redacts the unit-only body. Existing historical messages remain submitter-visible through migration V5. Unit messages are stored with the case/recipient snapshot; this does not send email or grant unit staff access.

@@ -10,7 +10,7 @@ export interface FeedbackSummary { id: string; trackingNumber: string; kind: Fee
 export interface FeedbackDetail extends FeedbackSummary { description: string; events?:CaseAction[]; }
 export interface FeedbackPage { items: FeedbackSummary[]; page: number; pageSize: number; total: number; hasNext: boolean; }
 
-export interface CaseAction {operation:string;message:string;unitName:string|null;unitKind:string|null;createdAt:string;caseVersion:number;}
+export interface CaseAction {operation:string;message:string|null;audience?:'SUBMITTER'|'UNIT';unitName:string|null;unitKind:string|null;createdAt:string;caseVersion:number;}
 export interface FeedbackDestination {type:'CENTRAL'|'UNIT';id:string;unitId:string|null;unitName:string|null;unitKind:string|null;}
 export interface RoutingUnit {id:string;name:string;parentId:string|null;kind:string;category:string;active:boolean;selectable:boolean;}
 export interface RoutingDirectory {institutionId:string;units:RoutingUnit[];}
