@@ -64,7 +64,8 @@ export const LIFECYCLE_TRANSLATIONS = {
     "ai.error": "Assistance unavailable. Continue manually or retry.",
     "ai.use": "Use in editable response draft",
     "ai.context": "Context to review",
-    "ai.reviewedDraft": "Selected draft"
+    "ai.reviewedDraft": "Selected draft",
+    "voice.event.CLOSURE_REQUESTED": "Solution proposed; owner closure requested"
   },
   "tr": {
     "voice.status.WAITING_CONFIRMATION": "Onayınız bekleniyor",
@@ -131,7 +132,8 @@ export const LIFECYCLE_TRANSLATIONS = {
     "ai.error": "Öneri desteği kullanılamıyor. Manuel devam edebilir veya tekrar deneyebilirsiniz.",
     "ai.use": "Düzenlenebilir yanıt taslağına al",
     "ai.context": "İncelenecek bağlam",
-    "ai.reviewedDraft": "Seçilen taslak"
+    "ai.reviewedDraft": "Seçilen taslak",
+    "voice.event.CLOSURE_REQUESTED": "Çözüm sunuldu; kullanıcıdan kapatma onayı istendi"
   },
   "de": {
     "voice.status.WAITING_CONFIRMATION": "Ihre Bestätigung steht aus",
@@ -198,7 +200,8 @@ export const LIFECYCLE_TRANSLATIONS = {
     "ai.error": "Unterstützung nicht verfügbar. Manuell fortfahren oder erneut versuchen.",
     "ai.use": "In bearbeitbaren Antwortentwurf übernehmen",
     "ai.context": "Zu prüfender Kontext",
-    "ai.reviewedDraft": "Gewählter Entwurf"
+    "ai.reviewedDraft": "Gewählter Entwurf",
+    "voice.event.CLOSURE_REQUESTED": "Lösung vorgeschlagen; Abschlussbestätigung angefragt"
   },
   "ar": {
     "voice.status.WAITING_CONFIRMATION": "بانتظار تأكيدك",
@@ -265,6 +268,7 @@ export const LIFECYCLE_TRANSLATIONS = {
     "ai.error": "المساعدة غير متاحة. تابع يدوياً أو أعد المحاولة.",
     "ai.use": "استخدام في مسودة رد قابلة للتحرير",
     "ai.context": "السياق المطلوب مراجعته",
-    "ai.reviewedDraft": "المسودة المختارة"
+    "ai.reviewedDraft": "المسودة المختارة",
+    "voice.event.CLOSURE_REQUESTED": "تم اقتراح الحل وطلب تأكيد الإغلاق"
   }
 } as const;
