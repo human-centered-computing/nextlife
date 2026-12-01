@@ -53,3 +53,17 @@ cd ../nextconfig/harran.edu.tr/NextLife
 ```
 
 Tüm kaynaklar sabitlenmiş HCC depo sürümlerinden alınır; eski NETXLIFE klasörü çalışma bağımlılığı değildir. Yerel alan adı ve sertifika kurulumundaki yönetici adımı NextConfig içinde açıklanır. Yeni adresler https://nextlife.harran.edu.tr ve https://nextid.harran.edu.tr olacaktır.
+
+## Module URL standard
+
+Modül giriş adresi, yapılandırılmış NextLife adresi ve küçük harfli modül kimliğinden oluşur: `/nextrole`, `/nextlog`, `/nextsupport`, `/nextvoice`, `/nextorg`. Menü bu biçimi kullanır. Henüz uygulanmayan modüller hazırlık ekranı olarak kalır ve aktif ilan edilmez. NextID ortak arayüz içindedir; hesap güvenliği ve gelişmiş kimlik yönetimi kimlik servisinde açılır. Modül bağlantıları `links`, servis adresleri `serviceLinks` alanındadır. Servisler bağımsız kurulur.
+
+### Center message recipients (2026-12-01)
+
+The responsible selector prefers the current assignment, then the original submitted unit/program. Center may change it to an active NextOrg target. Direct response/resolution uses the user-visible message; forwarding uses a separate UNIT-addressed message. Owner history exposes routing status and target but redacts the unit-only body. Existing historical messages remain submitter-visible through migration V5. Unit messages are stored with the case/recipient snapshot; this does not send email or grant unit staff access.
+
+### NextVoiceResponse / unit representatives
+
+`/nextvoiceresponse` is a representative workspace of the NextVoice domain. Center manages registered NextID users under the exact `nextvoice.center.representatives` permission, plus Center view/institution scope. Active unit membership is a scoped resource authorization: it grants only that unit's currently assigned cases and support notes to Center, never institution-wide Center or identity-administrator access. Deactivation and reassignment are checked on each request. Support notes are CENTER-addressed and omitted from owner APIs. Other units' internal notes are not shown. Center retains user replies, assignment and final closure. V6 preserves membership state/version/audit and earlier case history. No email delivery is implied.
+
+Run the existing NextVoice API/UI and NextLife portal Docker services; this workspace does not require a separate database or identity service. Reproducible local acceptance is provided by NextConfig `scripts/check-nextvoice-response.py`.

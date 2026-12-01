@@ -6,6 +6,40 @@ import { permissionChildGuard } from './core/auth/permission.guard';
 const moduleId = (window as Window & { nextLifeConfig?: { moduleId?: string } }).nextLifeConfig?.moduleId;
 
 const modules = [
+  { path: 'nextvoiceresponse', title: 'NextVoiceResponse', permission: undefined },
+  { path: 'nextvoicecenter', title: 'NextVoiceCenter', permission: 'nextvoice.center.view' },
+  { path: 'nextarchitecture', title: 'NextArchitecture', permission: 'nextarchitecture.view' },
+  { path: 'nextconfig', title: 'NextConfig', permission: 'nextconfig.view' },
+  { path: 'nextcouncil', title: 'NextCouncil', permission: 'nextcouncil.view' },
+  { path: 'nextdesign', title: 'NextDesign', permission: 'nextdesign.view' },
+  { path: 'nextdevops', title: 'NextDevOps', permission: 'nextdevops.view' },
+  { path: 'nexthuman', title: 'NextHuman', permission: 'nexthuman.view' },
+  { path: 'nexthumancenteredtransformationarchitect', title: 'NextHumanCenteredTransformationArchitect', permission: 'nexthumancenteredtransformationarchitect.view' },
+  { path: 'nextledger', title: 'NextLedger', permission: 'nextledger.view' },
+  { path: 'nextopensource', title: 'NextOpenSource', permission: 'nextopensource.view' },
+  { path: 'nextroadmap', title: 'NextRoadmap', permission: 'nextroadmap.view' },
+  { path: 'nextsecurity', title: 'NextSecurity', permission: 'nextsecurity.view' },
+
+  { path: 'nextai', title: 'NextAI', permission: 'nextai.view' },
+  { path: 'nextagora', title: 'NextAgora', permission: 'nextagora.view' },
+  { path: 'nextarchive', title: 'NextArchive', permission: 'nextarchive.view' },
+  { path: 'nextaudit', title: 'NextAudit', permission: 'nextaudit.view' },
+  { path: 'nextcode', title: 'NextCode', permission: 'nextcode.view' },
+  { path: 'nextcontribution', title: 'NextContribution', permission: 'nextcontribution.view' },
+  { path: 'nextdata', title: 'NextData', permission: 'nextdata.view' },
+  { path: 'nextform', title: 'NextForm', permission: 'nextform.view' },
+  { path: 'nextintegration', title: 'NextIntegration', permission: 'nextintegration.view' },
+  { path: 'nextknowledge', title: 'NextKnowledge', permission: 'nextknowledge.view' },
+  { path: 'nextmonitor', title: 'NextMonitor', permission: 'nextmonitor.view' },
+  { path: 'nextnotify', title: 'NextNotify', permission: 'nextnotify.view' },
+  { path: 'nextperson', title: 'NextPerson', permission: 'nextperson.view' },
+  { path: 'nextproject', title: 'NextProject', permission: 'nextproject.view' },
+  { path: 'nextreport', title: 'NextReport', permission: 'nextreport.view' },
+  { path: 'nextresult', title: 'NextResult', permission: 'nextresult.view' },
+  { path: 'nextstorage', title: 'NextStorage', permission: 'nextstorage.view' },
+
+  { path: 'nextorg', title: 'NextOrg', permission: 'nextorg.view' },
+  { path: 'nextvoice', title: 'NextVoice', permission: undefined },
   { path: 'nextid', title: 'NextID', permission: 'nextid.view' },
   { path: 'nextrole', title: 'NextRole', permission: 'nextrole.view' },
   { path: 'nextlog', title: 'NextLog', permission: 'nextlog.view' },
@@ -24,7 +58,23 @@ const modules = [
 
 const moduleRoutes: Routes = modules.filter((module) => !moduleId || module.path === moduleId).map((module) => ({
   path: module.path,
-  loadComponent: module.path === 'nextlog'
+  loadComponent: module.path === 'nextai'
+    ? () => import('./features/nextai/nextai-page.component').then((m) => m.NextAIPageComponent)
+    : module.path === 'nextproject'
+    ? () => import('./features/nextproject/nextproject-page.component').then((m) => m.NextProjectPageComponent)
+    : module.path === 'nextresult'
+    ? () => import('./features/nextresult/nextresult-page.component').then((m) => m.NextResultPageComponent)
+    : module.path === 'nextvoiceresponse'
+    ? () => import('./features/nextvoiceresponse/nextvoiceresponse-page.component').then((m) => m.NextVoiceResponsePageComponent)
+    : module.path === 'nextvoicecenter'
+    ? () => import('./features/nextvoicecenter/nextvoicecenter-page.component').then((m) => m.NextVoiceCenterPageComponent)
+    : module.path === 'nextid'
+    ? () => import('./features/nextid/nextid-page.component').then((m) => m.NextIdPageComponent)
+    : module.path === 'nextorg'
+    ? () => import('./features/nextorg/nextorg-page.component').then((m) => m.NextOrgPageComponent)
+    : module.path === 'nextvoice'
+    ? () => import('./features/nextvoice/nextvoice-page.component').then((m) => m.NextVoicePageComponent)
+    : module.path === 'nextlog'
     ? () => import('./features/nextlog/nextlog-page.component').then((m) => m.NextLogPageComponent)
     : module.path === 'nextrole'
       ? () => import('./features/nextrole/nextrole-page.component').then((m) => m.NextRolePageComponent)

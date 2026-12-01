@@ -1,0 +1,35 @@
+<section class="org-page">
+ <header><div><span class="eyebrow">NextOrg</span><h1>{{t('title')}}</h1><p>{{t('subtitle')}}</p></div><button (click)="load()" [disabled]="busy()">{{t('refresh')}}</button></header>
+ @if(error()){<p role="alert" class="error">{{error()}}</p>}
+ @if(notice()){<p role="status" class="notice">{{notice()}}</p>}
+ @if(busy()){<p role="status">{{t('loading')}}</p>}
+ <div class="toolbar">
+  <label>{{t('institution')}}<select [ngModel]="institution()?.id??''" (ngModelChange)="chooseInstitution($event)" [disabled]="busy()"><option value="" disabled>{{t('select')}}</option>@for(owner of institutions();track owner.id){<option [value]="owner.id">{{owner.name}} · {{owner.active?t('active'):t('inactive')}}</option>}</select></label>
+  @if(can('create')&&can('global')){<button (click)="open('institution')" [disabled]="busy()">{{t('addInstitution')}}</button>}
+ </div>
+ @if(institution();as owner){
+ <section class="institution card"><div><h2>{{owner.name}}</h2><p>{{owner.domain}} · <span>{{owner.active?t('active'):t('inactive')}}</span></p></div><div class="actions">
+ @if(can('update')){<button (click)="open('institution',true)" [disabled]="busy()">{{t('editInstitution')}}</button>}
+ @if(can('deactivate')){<button (click)="state()" [disabled]="busy()">{{owner.active?t('deactivate'):t('activate')}}</button>}
+ @if(can('delete')&&!owner.active){<button class="danger" (click)="confirm('institution')" [disabled]="busy()">{{t('delete')}}</button>}
+ </div></section>
+ <div class="workspace"><section class="card tree"><div class="section-head"><h2>{{t('units')}} <small>{{units().length}}</small></h2>@if(can('create')){<button class="primary" (click)="open('unit')" [disabled]="busy()">{{t('addUnit')}}</button>}</div>
+ <label>{{t('search')}}<input [(ngModel)]="query" type="search" maxlength="200"></label>
+ <label class="check"><input type="checkbox" [(ngModel)]="showInactive">{{t('showInactive')}}</label>
+ <div class="unit-list" role="list">
+ @for(row of rows();track row.unit.id){<div role="listitem"><button class="unit" [class.selected]="selected()?.id===row.unit.id" [class.passive]="!row.unit.active" [attr.aria-pressed]="selected()?.id===row.unit.id" [style.padding-inline-start.px]="12+row.depth*18" (click)="choose(row.unit)" [disabled]="busy()"><span>{{row.unit.kind==='CATEGORY'?'▤':row.unit.kind==='PROGRAM'?'◇':'▧'}}</span><strong>{{row.unit.name}}</strong>@if(!row.unit.active){<small>{{t('inactive')}}</small>}</button></div>}
+ @empty{<p>{{t('empty')}}</p>}
+ </div></section>
+ <aside class="card detail">@if(selected();as unit){<span class="eyebrow">{{t(unit.kind)}}</span><h2>{{unit.name}}</h2><dl><dt>{{t('category')}}</dt><dd>{{t(unit.category)}}</dd><dt>{{t('state')}}</dt><dd>{{unit.active?t('active'):t('inactive')}}</dd><dt>{{t('selectable')}}</dt><dd>{{unit.selectable?t('yes'):t('no')}}</dd></dl><p class="muted">{{t('ancestorNote')}}</p><div class="actions">
+ @if(can('update')){<button (click)="open('unit',true)" [disabled]="busy()">{{t('edit')}}</button>}
+ @if(can('deactivate')){<button (click)="state(unit)" [disabled]="busy()">{{unit.active?t('deactivate'):t('activate')}}</button>}
+ @if(can('delete')&&!unit.active){<button class="danger" (click)="confirm('unit')" [disabled]="busy()">{{t('delete')}}</button>}
+ </div>}@else{<h2>{{t('selectUnit')}}</h2><p>{{t('selectHint')}}</p>}</aside></div>
+ }@else if(!busy()){<p>{{t('noInstitution')}}</p>}
+ @if(editor){<section class="card editor" aria-labelledby="org-editor-title"><h2 id="org-editor-title">{{editor==='institution'?(editing?t('editInstitution'):t('addInstitution')):(editing?t('edit'):t('addUnit'))}}</h2>
+ <form #form="ngForm" (ngSubmit)="save()"><fieldset [disabled]="busy()"><label>{{t('name')}}<input name="name" [(ngModel)]="draft.name" required maxlength="200" pattern=".*\S.*"></label>
+ @if(editor==='institution'){<label>{{t('key')}}<input name="key" [(ngModel)]="draft.key" required maxlength="100"></label><label>{{t('domain')}}<input name="domain" [(ngModel)]="draft.domain" required maxlength="253"></label><label>{{t('website')}}<input name="website" [(ngModel)]="draft.website" type="url" maxlength="1000"></label>}
+ @else{<label>{{t('parent')}}<select name="parent" [(ngModel)]="draft.parentId"><option value="">{{t('root')}}</option>@for(parent of parentChoices();track parent.id){<option [value]="parent.id">{{parent.name}}</option>}</select></label><label>{{t('category')}}<select name="category" [(ngModel)]="draft.category"><option value="ACADEMIC">{{t('ACADEMIC')}}</option><option value="ADMINISTRATIVE">{{t('ADMINISTRATIVE')}}</option><option value="PROGRAMS">{{t('PROGRAMS')}}</option></select></label><label>{{t('kind')}}<select name="kind" [(ngModel)]="draft.kind"><option value="UNIT">{{t('UNIT')}}</option><option value="PROGRAM">{{t('PROGRAM')}}</option><option value="CATEGORY">{{t('CATEGORY')}}</option></select></label>@if(draft.kind!=='CATEGORY'){<label class="check"><input name="selectable" type="checkbox" [(ngModel)]="draft.selectable">{{t('selectable')}}</label>}<label>{{t('source')}}<input name="source" [(ngModel)]="draft.sourceUrl" type="url" maxlength="1000"></label>}
+ <div class="actions"><button class="primary" type="submit" [disabled]="form.invalid||busy()">{{t('save')}}</button><button type="button" (click)="cancel()">{{t('cancel')}}</button></div></fieldset></form></section>}
+ @if(confirming){<section class="card deletion" aria-labelledby="org-delete-title"><h2 id="org-delete-title">{{t('delete')}}</h2><p>{{t('deleteWarning')}}</p><p><strong>{{deletionName()}}</strong></p><label>{{t('typeName')}}<input [(ngModel)]="confirmation" [disabled]="busy()"></label><div class="actions"><button class="danger" (click)="remove()" [disabled]="busy()||confirmation!==deletionName()">{{t('delete')}}</button><button (click)="cancel()" [disabled]="busy()">{{t('cancel')}}</button></div></section>}
+</section>

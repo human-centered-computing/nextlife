@@ -29,7 +29,7 @@ export class ModuleRegistryService {
       let url: URL;
       try { url = new URL(module.url); } catch { return []; }
       if (url.protocol !== 'https:' || url.username || url.password) return [];
-      return [{ section: module.section, label: module.label, route: `/${module.id}`, url: url.href,
+      return [{ section: module.section, label: module.label, route: `/${module.id}`, url: new URL(`/${module.id}`, this.homeUrl).href,
         icon: module.icon, permission: module.permission, description: module.description }];
     });
   });

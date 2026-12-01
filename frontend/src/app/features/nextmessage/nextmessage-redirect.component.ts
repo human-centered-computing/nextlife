@@ -10,8 +10,8 @@ import { APP_CONFIG } from '../../core/config/app-config';
       <div>
         <span>MSG</span>
         <h1>NextMessage</h1>
-        <p>Kurumsal mesajlaşma servisi açılıyor.</p>
-        <a [href]="nextMessageUrl">Mesajlaşmayı aç</a>
+        <p>Kurumsal mesajlaşma erişimi.</p>
+        @if (nextMessageUrl) {<a [href]="nextMessageUrl" target="_blank" rel="noopener noreferrer">Mesajlaşma servisini aç</a>}
       </div>
     </section>
   `,
@@ -60,9 +60,6 @@ import { APP_CONFIG } from '../../core/config/app-config';
   `]
 })
 export class NextMessageRedirectComponent {
-  readonly nextMessageUrl = inject(APP_CONFIG).links?.['nextmessage'] ?? '';
+  readonly nextMessageUrl = inject(APP_CONFIG).serviceLinks?.['nextmessage'] ?? '';
 
-  constructor() {
-    if (this.nextMessageUrl) window.setTimeout(() => window.location.assign(this.nextMessageUrl), 400);
-  }
 }

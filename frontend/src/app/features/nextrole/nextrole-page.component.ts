@@ -111,14 +111,14 @@ type Tab = 'users' | 'groups' | 'assign' | 'audit';
           <article class="panel form"><h2>Görsel Yetki Ver</h2>
             <label>Hedef tipi<select [(ngModel)]="assignmentTargetType" (change)="resetTarget()"><option value="USER">Kullanıcı</option><option value="GROUP">Grup</option></select></label>
             <label>Hedef@if (assignmentTargetType === 'USER') {<select [(ngModel)]="assignmentTargetId" (change)="loadAssignmentTarget()">@for (user of users(); track user.id) {<option [value]="user.id">{{ user.displayName }} · {{ user.username }}</option>}</select>} @else {<select [(ngModel)]="assignmentTargetId" (change)="loadAssignmentTarget()">@for (group of groups(); track group.id) {<option [value]="group.id">{{ group.path }} · {{ group.memberCount }} üye</option>}</select>}</label>
-            <label>Uygulama<select [(ngModel)]="assignmentApplication" (change)="syncAssignmentRole()">@for (app of assignmentApplicationOptions(); track app.code) {<option [value]="app.code">{{ app.name }}</option>}</select></label>
-            <label>Rol / Yetki<select [(ngModel)]="assignmentRoleCode">@for (role of assignmentRoleOptions(); track role.code) {<option [value]="role.code">{{ role.code }} · {{ role.name }}</option>}</select></label>
+            <label>Uygulama<select [(ngModel)]="assignmentApplication" (change)="syncAssignmentRole()">@for (app of assignmentApplicationOptions(); track app.code) {<option [value]="app.code">{{ app.name }}{{ app.readiness === 'PLANNED' ? ' · Planlandı' : '' }}</option>}</select></label>
+            <label>Rol / Yetki<select [(ngModel)]="assignmentRoleCode">@for (role of assignmentRoleOptions(); track role.code) {<option [value]="role.code">{{ role.code }} · {{ role.name }}{{ role.enforcement === 'PLANNED' ? ' · İşlem henüz uygulanmadı' : '' }}</option>}</select></label>
             <label>Süre<select [(ngModel)]="assignmentDuration"><option value="PERMANENT">Süresiz (NextID)</option></select></label>
             <label>Gerekçe <span class="required">zorunlu</span><textarea [(ngModel)]="assignmentReason" rows="4" required placeholder="Bu yetki neden veriliyor?"></textarea></label>
             @if (assignmentTargetType === 'GROUP') {<div class="group-impact"><b>Dikkat: Bu işlem tüm grup üyelerini etkiler.</b><span>{{ selectedAssignmentGroupMemberCount() }} kullanıcı bu yetkiden etkilenebilir.</span></div>}
-            <button type="button" class="primary" [disabled]="!assignmentReason.trim()" (click)="assign()">Yetkiyi Uygula</button>
+            <button type="button" class="primary" [disabled]="!assignmentReason.trim() || !assignmentRoleCode" (click)="assign()">Yetkiyi Uygula</button>
           </article>
-          <aside class="panel"><h2>İşlem Önizleme</h2><div class="preview"><small>Hedef</small><b>{{ targetLabel() }}</b><span>{{ assignmentTargetType === 'GROUP' ? 'Gruba verilecek; tüm üyeleri etkiler.' : 'Kullanıcıya doğrudan verilecek.' }}</span></div><div class="preview" [class.danger]="isSelectedRoleRisky()"><small>Rol</small><b>{{ assignmentRoleCode }}</b><span>{{ selectedRole()?.approvalRequired ? 'Bu rol onay gerektirir.' : isSelectedRoleRisky() ? 'Riskli/admin yetki.' : 'Standart erişim seviyesi.' }}</span></div><div class="preview"><small>NextLog Audit</small><b>ROLE_ASSIGNED</b><span>İşlem gerekçesiyle birlikte audit kaydı oluşturulacak.</span></div>
+          <aside class="panel"><h2>İşlem Önizleme</h2><div class="preview"><small>Hedef</small><b>{{ targetLabel() }}</b><span>{{ assignmentTargetType === 'GROUP' ? 'Gruba verilecek; tüm üyeleri etkiler.' : 'Kullanıcıya doğrudan verilecek.' }}</span></div><div class="preview" [class.danger]="isSelectedRoleRisky()"><small>Rol</small><b>{{ assignmentRoleCode }}</b><span>{{ selectedRole()?.approvalRequired ? 'Yüksek riskli rol; kurumun onay sürecini izleyin.' : isSelectedRoleRisky() ? 'Riskli/admin yetki.' : 'Standart erişim seviyesi.' }}</span></div><div class="preview"><small>NextLog Audit</small><b>ROLE_ASSIGNED</b><span>İşlem gerekçesiyle birlikte audit kaydı oluşturulacak.</span></div>
             <h2 class="revoke-title">Mevcut Doğrudan Atamalar</h2>
             @for (role of assignmentMap()?.directRoles ?? []; track role.id) {<div class="revoke-row" [class.risky]="isRisky(role)"><span><b>{{ role.roleCode }}</b><small>{{ role.sourceLabel }} · {{ role.riskLevel }}</small></span><button type="button" (click)="revoke(role)">Kaldır</button></div>} @empty {<p class="empty">Kaldırılabilir doğrudan atama yok.</p>}
           </aside>
@@ -164,7 +164,7 @@ export class NextRolePageComponent implements OnInit {
     forkJoin({ summary: this.nextrole.summary(), users: this.nextrole.searchUsers(this.userQuery), groups: this.nextrole.groups(), roles: this.nextrole.roles(), applications: this.nextrole.applications(), auditEvents: this.nextrole.auditEvents() })
       .subscribe(({ summary, users, groups, roles, applications, auditEvents }) => {
         this.summary.set(summary); this.users.set(users); this.groups.set(groups); this.roles.set(roles); this.applications.set(applications); this.auditEvents.set(auditEvents);
-        if (!roles.some((role) => role.applicationCode === this.assignmentApplication || role.applicationCode === 'nextlife')) {
+        if (!roles.some((role) => role.applicationCode === this.assignmentApplication)) {
           this.assignmentApplication = roles[0]?.applicationCode ?? applications[0]?.code ?? '';
         }
         this.syncAssignmentRole();
@@ -247,11 +247,11 @@ export class NextRolePageComponent implements OnInit {
   selectedRole(): NextRoleRole | undefined { return this.roles().find((item) => item.code === this.assignmentRoleCode); }
   assignmentApplicationOptions(): NextRoleApplication[] {
     return this.applications().filter((app) =>
-      this.roles().some((role) => role.applicationCode === app.code || role.applicationCode === 'nextlife')
+      this.roles().some((role) => role.applicationCode === app.code)
     );
   }
   assignmentRoleOptions(): NextRoleRole[] {
-    return this.roles().filter((role) => role.applicationCode === this.assignmentApplication || role.applicationCode === 'nextlife');
+    return this.roles().filter((role) => role.applicationCode === this.assignmentApplication);
   }
   syncAssignmentRole(): void {
     const options = this.assignmentRoleOptions();

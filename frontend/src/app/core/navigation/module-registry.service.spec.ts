@@ -54,4 +54,10 @@ describe('ModuleRegistryService', () => {
     expect(menu[0].items[0].url).toBe('https://nextlife.harran.edu.tr/home');
     expect(registry.homeUrl).toBe('https://nextlife.harran.edu.tr/home');
   });
+  it('normalizes old subdomain and deep URLs to the central module path',async()=>{
+    TestBed.overrideProvider(APP_CONFIG,{useValue:{portalHomeUrl:'https://nextlife.harran.edu.tr/home'}});
+    const registry=TestBed.inject(ModuleRegistryService);await vi.advanceTimersByTimeAsync(0);
+    TestBed.inject(HttpTestingController).expectOne('/api/modules').flush({modules:[role,{...role,id:'nextid',label:'NextID',url:'https://nextid.harran.edu.tr/admin/master/console/#/harranuniversity'}]});
+    expect(registry.applications().map(a=>a.url)).toEqual(['https://nextlife.harran.edu.tr/nextrole','https://nextlife.harran.edu.tr/nextid']);
+  });
 });

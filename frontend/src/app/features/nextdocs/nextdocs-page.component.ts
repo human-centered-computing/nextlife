@@ -106,21 +106,21 @@ export class NextDocsPageComponent {
     {
       title: 'NextDocs',
       description: 'Belge yönetimi, OCR, arama ve arşivleme',
-      href: this.config.links?.['nextdocs'] ?? '',
+      href: this.config.serviceLinks?.['nextdocs'] ?? '',
       icon: 'DC',
       permissions: nextDocsRoles
     },
     {
       title: 'NextStorage API',
       description: 'Uygulamaların dosya saklama API adresi',
-      href: this.config.links?.['nextstorage'] ?? '',
+      href: this.config.serviceLinks?.['nextstorage'] ?? '',
       icon: 'ST',
       permissions: nextStorageApiRoles
     },
     {
       title: 'NextStorage Console',
       description: 'Storage yönetim paneli',
-      href: this.config.links?.['nextstorageConsole'] ?? '',
+      href: this.config.serviceLinks?.['nextstorageConsole'] ?? '',
       icon: 'SC',
       permissions: nextStorageConsoleRoles,
       groups: ['/system/superadmins', '/apps/appsuperadmins']

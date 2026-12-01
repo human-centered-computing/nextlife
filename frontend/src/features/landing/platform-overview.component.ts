@@ -174,6 +174,7 @@ export class PlatformOverviewComponent {
   private readonly i18n = inject(I18nService);
   readonly availabilityNote = computed(() => ({
     tr: 'Aşağıdaki açıklamalar NextLife’ın servis ve mimari kapsamını anlatır. Kurumunuzda etkin olan uygulamalar, entegrasyonlar ve güvenlik özellikleri kurulumunuza ve erişim yetkinize göre değişir.',
+    de: 'Die folgenden Beschreibungen erläutern den Funktionsumfang und die Architektur von NextLife. Verfügbare Anwendungen, Integrationen und Sicherheitsfunktionen hängen von der Installation und Ihren Zugriffsrechten ab.',
     en: 'The descriptions below explain NextLife’s service and architectural scope. Applications, integrations and security features enabled at your institution depend on your deployment and access permissions.',
     ar: 'توضح الأوصاف التالية نطاق خدمات NextLife وبنيتها. تعتمد التطبيقات والتكاملات وميزات الأمان المفعلة في مؤسستك على الإعداد وصلاحيات الوصول.'
   })[this.i18n.language()]);

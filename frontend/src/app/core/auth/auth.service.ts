@@ -8,6 +8,7 @@ export interface NextLifeUser {
   displayName: string;
   email?: string;
   roles: string[];
+  realmRoles?: string[];
   groups: string[];
 }
 
@@ -82,6 +83,9 @@ export class AuthService {
       return true;
     }
 
+    if ((permission.startsWith('nextorg.') || permission.startsWith('nextvoice.center.') || permission.startsWith('nextproject.') || permission.startsWith('nextresult.') || permission.startsWith('nextai.'))) {
+      return (this.userState()?.realmRoles ?? []).includes(permission);
+    }
     const roles = this.userState()?.roles ?? [];
     return roles.includes('nextlife.admin') || roles.includes(permission) || roles.includes(permission.toUpperCase());
   }
@@ -217,6 +221,7 @@ export function mapNextLifeToken(token: NextLifeToken): NextLifeUser {
     username: token.preferred_username ?? token.sub ?? '',
     displayName: token.name ?? token.preferred_username ?? 'NextLife Kullanıcısı',
     email: token.email,
+    realmRoles: [...realmRoles],
     roles: [...new Set([...realmRoles, ...clientRoles, ...groupApplications, ...aliases])],
     groups: token.groups ?? []
   };

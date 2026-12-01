@@ -5,6 +5,7 @@ export interface NextLifeAppConfig {
   moduleId?: string;
   portalHomeUrl?: string;
   links?: Record<string, string>;
+  serviceLinks?: Record<string, string>;
   appName: string;
   production: boolean;
   apiBaseUrl: string;
