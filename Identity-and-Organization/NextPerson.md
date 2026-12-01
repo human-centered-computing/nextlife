@@ -10,7 +10,7 @@
 
 ### Responsibility
 
-Permission-aware integrated person view from authorized personnel, student and other services; minimal profile, correction and relationships.
+All person-related information brought together in a unified, permission-aware view from authorized institutional, module and service sources; self-access, provenance and correction.
 
 ### Boundary / non-goal
 
@@ -18,7 +18,7 @@ No duplicate identity, passwords or uncontrolled universal personal database; so
 
 ## Deutsch
 
-Berechtigungsabhängige Zusammenführung von Personeninformationen aus autorisierten Quellen.
+Alle Personeninformationen aus autorisierten Institutionen, Modulen und Diensten in einer berechtigungsabhängigen Gesamtsicht; Eigenzugriff, Herkunft und Berichtigung.
 
 [Deutsch — Portfolio](README.de.md) · [Produkt-Repository](https://github.com/human-centered-computing/next-person)
 
@@ -26,7 +26,7 @@ Berechtigungsabhängige Zusammenführung von Personeninformationen aus autorisie
 
 ### Responsibility
 
-Personel, öğrenci ve diğer yetkili sistemlerden kişiyle ilgili bilgileri yetkiye göre birleştirir; asıl kaynağa bağlantı ve düzeltme sağlar.
+Yetkili kurum, modül ve servis kaynaklarındaki insanla ilgili tüm bilgileri tek noktada, yetkiye göre bir araya getirir; kişinin kendi bilgilerine erişimi, veri kaynağı ve düzeltme.
 
 ### Boundary / non-goal
 
@@ -36,7 +36,7 @@ Personel, öğrenci ve diğer yetkili sistemlerden kişiyle ilgili bilgileri yet
 
 ## العربية
 
-عرض موحد لمعلومات الأشخاص من مصادر مصرح بها وفق الصلاحيات.
+جمع جميع معلومات الشخص من المؤسسات والوحدات والخدمات المصرح بها ضمن عرض موحد وفق الصلاحيات؛ الوصول الذاتي والمنشأ والتصحيح.
 
 [العربية — Portfolio](README.ar.md) · [مستودع المنتج](https://github.com/human-centered-computing/next-person)
 

@@ -14,6 +14,6 @@ Personalized access, identity, authorization and institutional relationships.
 | [NextID](NextID.md) | Authenticate people and workloads; stable identity, SSO, account/session lifecycle, technical users/groups and approved mappings. | [GitHub](https://github.com/human-centered-computing/nextid) |
 | [NextRole](NextRole.md) | Define assignable roles, scoped permissions, delegations, approval, expiry and revocation; authorization decisions. | [GitHub](https://github.com/human-centered-computing/nextrole) |
 | [NextOrg](NextOrg.md) | Institution/unit/department hierarchy and institutional membership/relationship history. | [GitHub](https://github.com/human-centered-computing/nextorg) |
-| [NextPerson](NextPerson.md) | Permission-aware integrated person view from authorized personnel, student and other services; minimal profile, correction and relationships. | [GitHub](https://github.com/human-centered-computing/next-person) |
+| [NextPerson](NextPerson.md) | All person-related information brought together in a unified, permission-aware view from authorized institutional, module and service sources; self-access, provenance and correction. | [GitHub](https://github.com/human-centered-computing/next-person) |
 
 Navigation and responsibility summaries only. The independently owned product repositories retain their source, releases and implementation. The approved NLF-A02 analysis is the canonical responsibility and boundary record; this catalog does not authorize development or deployment.

@@ -14,6 +14,6 @@ Kişiselleştirilmiş erişim, kimlik, yetki ve kurumsal ilişkiler.
 | [NextID](NextID.md) | Kim, hangi hesap/grup? Kimlik, oturum, SSO ve teknik kullanıcı/grup kayıtları; onaylanan eşlemeleri uygular. | [GitHub](https://github.com/human-centered-computing/nextid) |
 | [NextRole](NextRole.md) | Kişi ve grup hangi işlemi hangi kapsamda yapabilir? Rol, izin, atama, vekâlet, süre ve iptal yönetimi. | [GitHub](https://github.com/human-centered-computing/nextrole) |
 | [NextOrg](NextOrg.md) | Kurum, birim, bölüm, kurumlar arası ilişki ve üyelik geçmişini yönetir. | [GitHub](https://github.com/human-centered-computing/nextorg) |
-| [NextPerson](NextPerson.md) | Personel, öğrenci ve diğer yetkili sistemlerden kişiyle ilgili bilgileri yetkiye göre birleştirir; asıl kaynağa bağlantı ve düzeltme sağlar. | [GitHub](https://github.com/human-centered-computing/next-person) |
+| [NextPerson](NextPerson.md) | Yetkili kurum, modül ve servis kaynaklarındaki insanla ilgili tüm bilgileri tek noktada, yetkiye göre bir araya getirir; kişinin kendi bilgilerine erişimi, veri kaynağı ve düzeltme. | [GitHub](https://github.com/human-centered-computing/next-person) |
 
 Yalnız navigasyon ve sorumluluk özeti. Kaynak kod, sürüm ve uygulamalar bağımsız ürün depolarında kalır. Onaylı NLF-A02 analizi sorumluluk ve sınırların esas kaydıdır; bu katalog geliştirme veya dağıtım yetkisi vermez.

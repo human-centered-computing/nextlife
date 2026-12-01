@@ -14,6 +14,6 @@
 | [NextID](NextID.md) | الهوية والمصادقة والدخول الموحد والحسابات والمجموعات التقنية. | [GitHub](https://github.com/human-centered-computing/nextid) |
 | [NextRole](NextRole.md) | الأدوار والصلاحيات محددة النطاق والتفويضات. | [GitHub](https://github.com/human-centered-computing/nextrole) |
 | [NextOrg](NextOrg.md) | المؤسسات والوحدات التنظيمية والعضويات. | [GitHub](https://github.com/human-centered-computing/nextorg) |
-| [NextPerson](NextPerson.md) | عرض موحد لمعلومات الأشخاص من مصادر مصرح بها وفق الصلاحيات. | [GitHub](https://github.com/human-centered-computing/next-person) |
+| [NextPerson](NextPerson.md) | جمع جميع معلومات الشخص من المؤسسات والوحدات والخدمات المصرح بها ضمن عرض موحد وفق الصلاحيات؛ الوصول الذاتي والمنشأ والتصحيح. | [GitHub](https://github.com/human-centered-computing/next-person) |
 
 للتنقل وملخصات المسؤوليات فقط. تبقى الشفرة والإصدارات والتنفيذ في مستودعات المنتجات المستقلة. تحليل NLF-A02 المعتمد هو السجل المرجعي للمسؤوليات والحدود؛ لا يجيز هذا الدليل التطوير أو النشر.
