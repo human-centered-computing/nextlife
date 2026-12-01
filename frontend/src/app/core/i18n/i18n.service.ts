@@ -1,3 +1,4 @@
+import { LIFECYCLE_TRANSLATIONS } from './lifecycle.translations';
 import { ORG_TRANSLATIONS } from './nextorg.translations';
 import { VOICE_TRANSLATIONS } from './nextvoice.translations';
 import { DOCUMENT } from '@angular/common';
@@ -18,10 +19,10 @@ const STORAGE_KEY = 'nextlife.language';
 export class I18nService {
   private readonly document = inject(DOCUMENT);
   private readonly dictionaries = signal<Record<AppLanguage, TranslationDictionary>>({
-    tr: { ...TR_TRANSLATIONS, ...VOICE_TRANSLATIONS.tr, ...ORG_TRANSLATIONS.tr },
-    en: { ...EN_TRANSLATIONS, ...VOICE_TRANSLATIONS.en, ...ORG_TRANSLATIONS.en },
-    de: { ...EN_TRANSLATIONS, ...VOICE_TRANSLATIONS.de, ...ORG_TRANSLATIONS.de },
-    ar: { ...AR_TRANSLATIONS, ...VOICE_TRANSLATIONS.ar, ...ORG_TRANSLATIONS.ar }
+    tr: { ...TR_TRANSLATIONS, ...VOICE_TRANSLATIONS.tr, ...ORG_TRANSLATIONS.tr, ...LIFECYCLE_TRANSLATIONS.tr },
+    en: { ...EN_TRANSLATIONS, ...VOICE_TRANSLATIONS.en, ...ORG_TRANSLATIONS.en, ...LIFECYCLE_TRANSLATIONS.en },
+    de: { ...EN_TRANSLATIONS, ...VOICE_TRANSLATIONS.de, ...ORG_TRANSLATIONS.de, ...LIFECYCLE_TRANSLATIONS.de },
+    ar: { ...AR_TRANSLATIONS, ...VOICE_TRANSLATIONS.ar, ...ORG_TRANSLATIONS.ar, ...LIFECYCLE_TRANSLATIONS.ar }
   });
   private readonly languageState = signal<AppLanguage>(this.resolveInitialLanguage());
 

@@ -58,7 +58,13 @@ const modules = [
 
 const moduleRoutes: Routes = modules.filter((module) => !moduleId || module.path === moduleId).map((module) => ({
   path: module.path,
-  loadComponent: module.path === 'nextvoiceresponse'
+  loadComponent: module.path === 'nextai'
+    ? () => import('./features/nextai/nextai-page.component').then((m) => m.NextAIPageComponent)
+    : module.path === 'nextproject'
+    ? () => import('./features/nextproject/nextproject-page.component').then((m) => m.NextProjectPageComponent)
+    : module.path === 'nextresult'
+    ? () => import('./features/nextresult/nextresult-page.component').then((m) => m.NextResultPageComponent)
+    : module.path === 'nextvoiceresponse'
     ? () => import('./features/nextvoiceresponse/nextvoiceresponse-page.component').then((m) => m.NextVoiceResponsePageComponent)
     : module.path === 'nextvoicecenter'
     ? () => import('./features/nextvoicecenter/nextvoicecenter-page.component').then((m) => m.NextVoiceCenterPageComponent)

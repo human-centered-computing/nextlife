@@ -1,3 +1,5 @@
+import { VoiceAIComponent } from '../nextai/voice-ai.component';
+import { VoiceProjectsComponent } from '../nextproject/voice-projects.component';
 import { RepresentativeManagerComponent } from '../nextvoiceresponse/representative-manager.component';
 import { unitMatches,routingPath } from '../nextvoice/unit-search';
 import { Component,inject,signal } from '@angular/core';
@@ -8,7 +10,7 @@ import { AuthService } from '../../core/auth/auth.service';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { FeedbackDetail,FeedbackKind,FeedbackSummary,NextVoiceService,RoutingUnit } from '../nextvoice/nextvoice.service';
 import { Beneficiary,NextVoiceCenterService } from './nextvoicecenter.service';
-@Component({selector:'app-nextvoicecenter',standalone:true,imports:[FormsModule,RepresentativeManagerComponent],templateUrl:'./nextvoicecenter-page.component.html',styleUrl:'./nextvoicecenter-page.component.css'})
+@Component({selector:'app-nextvoicecenter',standalone:true,imports:[FormsModule,RepresentativeManagerComponent,VoiceProjectsComponent,VoiceAIComponent],templateUrl:'./nextvoicecenter-page.component.html',styleUrl:'./nextvoicecenter-page.component.css'})
 export class NextVoiceCenterPageComponent {
  readonly auth=inject(AuthService);readonly i18n=inject(I18nService);private readonly api=inject(NextVoiceCenterService);private readonly voice=inject(NextVoiceService);
  readonly records=signal<FeedbackSummary[]>([]);readonly selected=signal<FeedbackDetail|null>(null);readonly units=signal<RoutingUnit[]>([]);readonly people=signal<Beneficiary[]>([]);
@@ -18,6 +20,7 @@ export class NextVoiceCenterPageComponent {
  private selection=0;private actionFingerprint='';private actionKey='';private createFingerprint='';private createKey='';
  constructor(){this.load();this.loadUnits();}
  t(key:string){return this.i18n.translate('center.'+key);}v(key:string){return this.i18n.translate('voice.'+key);}can(action:string){return this.auth.hasPermission('nextvoice.center.'+action);}
+ caseStatus(record:FeedbackSummary){const state=(record as FeedbackDetail).closure?.state??record.closureState;return this.v(state==='REQUESTED'?'status.WAITING_CONFIRMATION':state==='CONFIRMED'?'status.CLOSED':'status.'+record.status);}
  load(page=0){if(this.loading())return;this.loading.set(true);this.error.set('');this.api.list(this.status,page).pipe(finalize(()=>this.loading.set(false))).subscribe({next:result=>{this.records.set(result.items);this.page.set(result.page);this.hasNext.set(result.hasNext);},error:error=>this.fail(error)});}
  loadUnits(){this.unitError.set(false);this.voice.units().subscribe({next:result=>this.units.set(result.units),error:()=>this.unitError.set(true)});}
  path(unit:RoutingUnit){return routingPath(unit,this.units());}

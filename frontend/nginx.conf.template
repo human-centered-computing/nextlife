@@ -9,6 +9,9 @@ server {
  add_header X-Content-Type-Options nosniff always;
  location = /health { return 200 'ok'; add_header Content-Type text/plain; }
  location = /assets/runtime-config.json { add_header Cache-Control no-store; }
+ location /api/nextproject/ { set $upstream http://hcc-nextproject-api:8103; proxy_pass $upstream; }
+ location /api/nextresult/ { set $upstream http://hcc-nextresult-api:8105; proxy_pass $upstream; }
+ location /api/nextai/ { set $upstream http://hcc-nextai-api:8107; proxy_pass $upstream; }
  location /api/nextorg/ { set $upstream ${NEXTORG_API_URL}; proxy_pass $upstream; }
  location /api/nextvoice/ { set $upstream ${NEXTVOICE_API_URL}; proxy_pass $upstream; }
  location /api/nextrole/ { set $upstream ${NEXTROLE_API_URL}; proxy_pass $upstream; }

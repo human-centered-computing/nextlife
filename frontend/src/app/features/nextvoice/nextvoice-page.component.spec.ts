@@ -8,10 +8,10 @@ import { I18nService } from '../../core/i18n/i18n.service';
 const record: FeedbackDetail={id:'entry-a',trackingNumber:'NV-00000001',kind:'SUGGESTION',title:'A useful suggestion',description:'A synthetic individual feedback description.',status:'RECEIVED',language:'en',createdAt:'2026-11-30T12:00:00Z'};
 describe('NextVoice feedback workflow',()=>{
  let fixture:ComponentFixture<NextVoicePageComponent>;
- let api:{units:ReturnType<typeof vi.fn>;list:ReturnType<typeof vi.fn>;submit:ReturnType<typeof vi.fn>;detail:ReturnType<typeof vi.fn>};
+ let api:{answerClosure:ReturnType<typeof vi.fn>;units:ReturnType<typeof vi.fn>;list:ReturnType<typeof vi.fn>;submit:ReturnType<typeof vi.fn>;detail:ReturnType<typeof vi.fn>};
  beforeEach(async()=>{
   localStorage.clear();
-  api={units:vi.fn(()=>of({institutionId:'synthetic',units:[]})),list:vi.fn(()=>of({items:[],page:0,pageSize:20,total:0,hasNext:false})),submit:vi.fn(()=>of(record)),detail:vi.fn(()=>of(record))};
+  api={answerClosure:vi.fn(()=>of(record)),units:vi.fn(()=>of({institutionId:'synthetic',units:[]})),list:vi.fn(()=>of({items:[],page:0,pageSize:20,total:0,hasNext:false})),submit:vi.fn(()=>of(record)),detail:vi.fn(()=>of(record))};
   TestBed.configureTestingModule({imports:[NextVoicePageComponent],providers:[{provide:NextVoiceService,useValue:api}]});
   fixture=TestBed.createComponent(NextVoicePageComponent);fixture.detectChanges();await fixture.whenStable();
  });
@@ -79,6 +79,11 @@ describe('NextVoice feedback workflow',()=>{
   const result=fixture.nativeElement.querySelector('.unit-results button') as HTMLButtonElement;expect(result.textContent).toContain('İktisadi');result.click();fixture.detectChanges();await fixture.whenStable();expect(page.draft.unitId).toBe('faculty');expect(page.unitQuery).toBe('');
   input.value='missing xyz';input.dispatchEvent(new Event('input',{bubbles:true}));fixture.detectChanges();await fixture.whenStable();fixture.detectChanges();expect(fixture.nativeElement.querySelector('.unit-results button')).toBeNull();expect(fixture.nativeElement.querySelector('.unit-results p')).not.toBeNull();expect(page.draft.unitId).toBe('faculty');
  });
+ it('requires a score or explicit nonrating choice and preserves failed closure response for retry',()=>{
+  const page=fixture.componentInstance;const closure={id:'closure-a',state:'REQUESTED',requestedAt:record.createdAt,respondedAt:null,ratingStatus:null,score:null,comment:null};page.selected.set({...record,status:'RESOLVED',caseVersion:1,closure});
+  page.answerClosure('CONFIRM');expect(api.answerClosure).not.toHaveBeenCalled();page.benefitKind='DECLINED';page.closureComment='A preserved explanation for closure.';api.answerClosure.mockReturnValueOnce(throwError(()=>new Error('network')));page.answerClosure('CONFIRM');const key=api.answerClosure.mock.calls[0][2];expect(page.answerError()).toBe(true);expect(page.closureComment).toContain('preserved');page.answerClosure('CONFIRM');expect(api.answerClosure.mock.calls[1][2]).toBe(key);expect(api.answerClosure.mock.calls[1][1].score).toBeNull();
+ });
+ it('requires a reason to request review and distinguishes confirmation from legacy resolution',()=>{const page=fixture.componentInstance;const pending={...record,status:'RESOLVED',caseVersion:1,closure:{id:'closure-a',state:'REQUESTED',requestedAt:record.createdAt,respondedAt:null,ratingStatus:null,score:null,comment:null}};page.selected.set(pending);page.benefitKind='NOT_APPLICABLE';page.answerClosure('REVIEW');expect(api.answerClosure).not.toHaveBeenCalled();page.closureComment='The issue still occurs after the remedy.';page.answerClosure('REVIEW');expect(api.answerClosure.mock.calls[0][1].decision).toBe('REVIEW');expect(page.statusKey(pending)).toBe('voice.status.WAITING_CONFIRMATION');expect(page.statusKey({...record,status:'RESOLVED'})).toBe('voice.status.RESOLVED');});
  it('searches hierarchy paths while preserving the currently selected target',()=>{
   const page=fixture.componentInstance;page.units.set([{id:'group',name:'Academic',parentId:null,active:true,selectable:false,kind:'CATEGORY',category:'ACADEMIC'},{id:'faculty',name:'Faculty',parentId:'group',active:true,selectable:true,kind:'UNIT',category:'ACADEMIC'},{id:'program',name:'Program',parentId:'group',active:true,selectable:true,kind:'PROGRAM',category:'PROGRAMS'},{id:'inactive',name:'Inactive',parentId:null,active:false,selectable:true,kind:'UNIT',category:'ACADEMIC'}]);
   expect(page.targets().map(unit=>unit.id)).toEqual(['faculty','program']);page.unitQuery='Academic';expect(page.targets().length).toBe(2);
