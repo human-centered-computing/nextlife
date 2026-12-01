@@ -58,3 +58,7 @@ cd ../nextconfig/harran.edu.tr/NextLife
 ```
 
 The canonical local URLs are `https://nextlife.harran.edu.tr` and `https://nextid.harran.edu.tr`. Initial local hostname and certificate installation requires the operating-system administrator step documented in NextConfig. Existing databases are preserved; changing a realm image does not overwrite an existing realm automatically.
+
+## Module URL standard
+
+Module entry URLs use the configured NextLife portal origin plus the lowercase module ID, for example `/nextrole`, `/nextlog`, `/nextsupport`, `/nextvoice` and `/nextorg`. The menu normalizes entries to this pattern. Prepared module routes remain placeholders until implemented and are not automatically advertised as active. NextID has an in-shell identity page; account security and advanced identity administration remain explicit links to the identity service. Operational endpoints are stored separately in `serviceLinks`; module entry links are in `links`. Backend containers remain independently deployed.

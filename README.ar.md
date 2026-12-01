@@ -30,3 +30,7 @@
 [تحليل المسؤوليات المعتمد](https://github.com/human-centered-computing/nextroadmap/blob/main/NextLife-Framework/MODULE-RESPONSIBILITIES.md) · [PR #37](https://github.com/human-centered-computing/nextroadmap/pull/37)
 
 للتنقل وملخصات المسؤوليات فقط. تبقى الشفرة والإصدارات والتنفيذ في مستودعات المنتجات المستقلة. تحليل NLF-A02 المعتمد هو السجل المرجعي للمسؤوليات والحدود؛ لا يجيز هذا الدليل التطوير أو النشر.
+
+## Module URL standard
+
+تستخدم الوحدات عنوان NextLife مع معرّف الوحدة بحروف صغيرة: `/nextrole`, `/nextlog`, `/nextsupport`, `/nextvoice`, `/nextorg`. تبقى الوحدات غير المكتملة قيد الإعداد. تحتوي `links` على مداخل الوحدات و`serviceLinks` على عناوين الخدمات. تبقى الخدمات مستقلة.

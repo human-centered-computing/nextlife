@@ -6,6 +6,24 @@ import { permissionChildGuard } from './core/auth/permission.guard';
 const moduleId = (window as Window & { nextLifeConfig?: { moduleId?: string } }).nextLifeConfig?.moduleId;
 
 const modules = [
+  { path: 'nextai', title: 'NextAI', permission: 'nextai.view' },
+  { path: 'nextagora', title: 'NextAgora', permission: 'nextagora.view' },
+  { path: 'nextarchive', title: 'NextArchive', permission: 'nextarchive.view' },
+  { path: 'nextaudit', title: 'NextAudit', permission: 'nextaudit.view' },
+  { path: 'nextcode', title: 'NextCode', permission: 'nextcode.view' },
+  { path: 'nextcontribution', title: 'NextContribution', permission: 'nextcontribution.view' },
+  { path: 'nextdata', title: 'NextData', permission: 'nextdata.view' },
+  { path: 'nextform', title: 'NextForm', permission: 'nextform.view' },
+  { path: 'nextintegration', title: 'NextIntegration', permission: 'nextintegration.view' },
+  { path: 'nextknowledge', title: 'NextKnowledge', permission: 'nextknowledge.view' },
+  { path: 'nextmonitor', title: 'NextMonitor', permission: 'nextmonitor.view' },
+  { path: 'nextnotify', title: 'NextNotify', permission: 'nextnotify.view' },
+  { path: 'nextperson', title: 'NextPerson', permission: 'nextperson.view' },
+  { path: 'nextproject', title: 'NextProject', permission: 'nextproject.view' },
+  { path: 'nextreport', title: 'NextReport', permission: 'nextreport.view' },
+  { path: 'nextresult', title: 'NextResult', permission: 'nextresult.view' },
+  { path: 'nextstorage', title: 'NextStorage', permission: 'nextstorage.view' },
+
   { path: 'nextorg', title: 'NextOrg', permission: 'nextorg.view' },
   { path: 'nextvoice', title: 'NextVoice', permission: undefined },
   { path: 'nextid', title: 'NextID', permission: 'nextid.view' },
@@ -26,7 +44,9 @@ const modules = [
 
 const moduleRoutes: Routes = modules.filter((module) => !moduleId || module.path === moduleId).map((module) => ({
   path: module.path,
-  loadComponent: module.path === 'nextorg'
+  loadComponent: module.path === 'nextid'
+    ? () => import('./features/nextid/nextid-page.component').then((m) => m.NextIdPageComponent)
+    : module.path === 'nextorg'
     ? () => import('./features/nextorg/nextorg-page.component').then((m) => m.NextOrgPageComponent)
     : module.path === 'nextvoice'
     ? () => import('./features/nextvoice/nextvoice-page.component').then((m) => m.NextVoicePageComponent)

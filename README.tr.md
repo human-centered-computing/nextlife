@@ -53,3 +53,7 @@ cd ../nextconfig/harran.edu.tr/NextLife
 ```
 
 Tüm kaynaklar sabitlenmiş HCC depo sürümlerinden alınır; eski NETXLIFE klasörü çalışma bağımlılığı değildir. Yerel alan adı ve sertifika kurulumundaki yönetici adımı NextConfig içinde açıklanır. Yeni adresler https://nextlife.harran.edu.tr ve https://nextid.harran.edu.tr olacaktır.
+
+## Module URL standard
+
+Modül giriş adresi, yapılandırılmış NextLife adresi ve küçük harfli modül kimliğinden oluşur: `/nextrole`, `/nextlog`, `/nextsupport`, `/nextvoice`, `/nextorg`. Menü bu biçimi kullanır. Henüz uygulanmayan modüller hazırlık ekranı olarak kalır ve aktif ilan edilmez. NextID ortak arayüz içindedir; hesap güvenliği ve gelişmiş kimlik yönetimi kimlik servisinde açılır. Modül bağlantıları `links`, servis adresleri `serviceLinks` alanındadır. Servisler bağımsız kurulur.

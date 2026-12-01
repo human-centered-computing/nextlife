@@ -30,3 +30,7 @@ Die sieben Bereiche ordnen die 45 genehmigten Modul- und Arbeitsbereichsreferenz
 [Genehmigte Verantwortlichkeitsanalyse](https://github.com/human-centered-computing/nextroadmap/blob/main/NextLife-Framework/MODULE-RESPONSIBILITIES.md) · [PR #37](https://github.com/human-centered-computing/nextroadmap/pull/37)
 
 Nur Navigation und Kurzbeschreibungen. Quellcode, Releases und Implementierung verbleiben in den eigenständigen Produkt-Repositories. Die genehmigte NLF-A02-Analyse ist maßgeblich für Verantwortlichkeiten und Grenzen; der Katalog autorisiert weder Entwicklung noch Bereitstellung.
+
+## Module URL standard
+
+Module verwenden die konfigurierte NextLife-Adresse mit kleingeschriebener Modulkennung, etwa `/nextrole`, `/nextlog`, `/nextsupport`, `/nextvoice` und `/nextorg`. Das Menü vereinheitlicht diese URLs. Noch nicht implementierte Module bleiben als vorbereitet gekennzeichnet und werden nicht automatisch aktiv. NextID hat eine gemeinsame Identitätsseite; Kontosicherheit und erweiterte Verwaltung bleiben explizite Links zum Identitätsdienst. `links` enthält Moduleinstiege, `serviceLinks` operative Endpunkte. Backends bleiben unabhängig.
