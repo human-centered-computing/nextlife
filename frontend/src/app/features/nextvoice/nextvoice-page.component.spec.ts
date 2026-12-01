@@ -73,6 +73,12 @@ describe('NextVoice feedback workflow',()=>{
   await fill();const kind=root.querySelector('#voice-kind') as HTMLSelectElement;kind.value='THANKS';kind.dispatchEvent(new Event('change',{bubbles:true}));fixture.detectChanges();await fixture.whenStable();await send();
   expect(api.submit.mock.calls[0][0]).toMatchObject({kind:'THANKS',unitId:null});
  });
+ it('filters visible results from actual search input with Turkish accents and selects a destination',async()=>{
+  const page=fixture.componentInstance;page.units.set([{id:'faculty',name:'İktisadi ve İdari Bilimler Fakültesi',parentId:null,active:true,selectable:true,kind:'UNIT',category:'ACADEMIC'}]);fixture.detectChanges();await fixture.whenStable();
+  const input=fixture.nativeElement.querySelector('#voice-unit-search') as HTMLInputElement;input.value='iktisadi idari';input.dispatchEvent(new Event('input',{bubbles:true}));fixture.detectChanges();await fixture.whenStable();fixture.detectChanges();
+  const result=fixture.nativeElement.querySelector('.unit-results button') as HTMLButtonElement;expect(result.textContent).toContain('İktisadi');result.click();fixture.detectChanges();await fixture.whenStable();expect(page.draft.unitId).toBe('faculty');expect(page.unitQuery).toBe('');
+  input.value='missing xyz';input.dispatchEvent(new Event('input',{bubbles:true}));fixture.detectChanges();await fixture.whenStable();fixture.detectChanges();expect(fixture.nativeElement.querySelector('.unit-results button')).toBeNull();expect(fixture.nativeElement.querySelector('.unit-results p')).not.toBeNull();expect(page.draft.unitId).toBe('faculty');
+ });
  it('searches hierarchy paths while preserving the currently selected target',()=>{
   const page=fixture.componentInstance;page.units.set([{id:'group',name:'Academic',parentId:null,active:true,selectable:false,kind:'CATEGORY',category:'ACADEMIC'},{id:'faculty',name:'Faculty',parentId:'group',active:true,selectable:true,kind:'UNIT',category:'ACADEMIC'},{id:'program',name:'Program',parentId:'group',active:true,selectable:true,kind:'PROGRAM',category:'PROGRAMS'},{id:'inactive',name:'Inactive',parentId:null,active:false,selectable:true,kind:'UNIT',category:'ACADEMIC'}]);
   expect(page.targets().map(unit=>unit.id)).toEqual(['faculty','program']);page.unitQuery='Academic';expect(page.targets().length).toBe(2);

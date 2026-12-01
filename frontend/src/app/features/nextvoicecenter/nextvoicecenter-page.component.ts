@@ -1,3 +1,4 @@
+import { unitMatches,routingPath } from '../nextvoice/unit-search';
 import { Component,inject,signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs';
@@ -18,7 +19,10 @@ export class NextVoiceCenterPageComponent {
  t(key:string){return this.i18n.translate('center.'+key);}v(key:string){return this.i18n.translate('voice.'+key);}can(action:string){return this.auth.hasPermission('nextvoice.center.'+action);}
  load(page=0){if(this.loading())return;this.loading.set(true);this.error.set('');this.api.list(this.status,page).pipe(finalize(()=>this.loading.set(false))).subscribe({next:result=>{this.records.set(result.items);this.page.set(result.page);this.hasNext.set(result.hasNext);},error:error=>this.fail(error)});}
  loadUnits(){this.unitError.set(false);this.voice.units().subscribe({next:result=>this.units.set(result.units),error:()=>this.unitError.set(true)});}
- targets(){const query=this.unitQuery.trim().toLocaleLowerCase(this.i18n.locale());return this.units().filter(unit=>unit.active&&unit.selectable&&['UNIT','PROGRAM'].includes(unit.kind)&&(unit.id===this.unitId||!query||unit.name.toLocaleLowerCase(this.i18n.locale()).includes(query)));}
+ path(unit:RoutingUnit){return routingPath(unit,this.units());}
+ matches(){return this.targets().filter(unit=>unitMatches(this.path(unit),this.unitQuery));}
+ pickUnit(id:string,create=false){if(create)this.draft.unitId=id;else this.unitId=id;this.unitQuery='';}
+ targets(){const query=this.unitQuery.trim();return this.units().filter(unit=>unit.active&&unit.selectable&&['UNIT','PROGRAM'].includes(unit.kind)&&(unit.id===this.unitId||!query||unitMatches(routingPath(unit,this.units()),query)));}
  select(id:string,preserve=false){if(this.pending())return;const sequence=++this.selection;this.error.set('');if(!preserve){this.selected.set(null);this.message='';this.unitId='';}this.api.detail(id).subscribe({next:record=>{if(sequence!==this.selection)return;this.selected.set(record);if(!preserve)this.unitId=record.assignment?.unitId??'';},error:error=>{if(sequence===this.selection){this.selected.set(null);this.fail(error);}}});}
  act(operation:'assign'|'respond'|'resolve'){
   const record=this.selected();if(!record||this.pending()||record.status==='RESOLVED'||!this.can(operation)||this.message.trim().length<10||(operation==='assign'&&!this.unitId))return;

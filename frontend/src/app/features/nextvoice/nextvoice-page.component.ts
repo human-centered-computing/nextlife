@@ -1,3 +1,4 @@
+import { unitMatches } from './unit-search';
 import { Component, computed, ElementRef, OnInit, inject, signal, viewChild } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { finalize } from 'rxjs';
@@ -23,6 +24,7 @@ import { FeedbackDetail, FeedbackKind, FeedbackSummary, RoutingUnit, NextVoiceSe
             <article class="voice-card"><h2>{{ 'voice.formHeading' | translate }}</h2><form #form="ngForm" (ngSubmit)="submit(form)" [attr.aria-busy]="sending()">
               <label for="voice-kind">{{ 'voice.kind' | translate }} <span aria-hidden="true">*</span></label><select id="voice-kind" name="kind" [(ngModel)]="draft.kind" required [disabled]="sending()"><option value="" disabled>{{ 'voice.chooseKind' | translate }}</option>@for (kind of kinds; track kind) { <option [value]="kind">{{ 'voice.kind.' + kind | translate }}</option> }</select>
               <label for="voice-unit-search">{{ 'voice.unitSearch' | translate }}</label><input id="voice-unit-search" type="search" name="unitSearch" [(ngModel)]="unitQuery" [disabled]="sending()" [placeholder]="'voice.unitSearchHint' | translate" />
+              @if(unitQuery.trim()&&!unitLoading()&&!unitError()){<div class="unit-results" aria-live="polite">@for(unit of targets();track unit.id){@if(matchesSearch(unit)){<button type="button" class="secondary" [disabled]="sending()" (click)="draft.unitId=unit.id;unitQuery=''">{{unitPath(unit)}}</button>}}@if(!searchMatches()){<p>{{ 'voice.unitsEmpty' | translate }}</p>}</div>}
               <label for="voice-unit">{{ 'voice.unit' | translate }}</label><select id="voice-unit" name="unitId" [(ngModel)]="draft.unitId" [disabled]="sending()" aria-describedby="voice-unit-help"><option value="">{{ 'voice.centralPool' | translate }}</option>@if(draft.unitId&&!hasSelectedTarget()){<option [value]="draft.unitId">{{ 'voice.unitUnavailable' | translate }}</option>}@for(unit of targets();track unit.id){<option [value]="unit.id">{{ unitPath(unit) }} · {{ 'voice.targetKind.'+unit.kind | translate }}</option>}</select>
               <p class="field-help" id="voice-unit-help">{{ 'voice.unitHelp' | translate }}</p>
               @if(unitLoading()){<p role="status">{{ 'voice.unitsLoading' | translate }}</p>}
@@ -80,9 +82,11 @@ export class NextVoicePageComponent implements OnInit {
   }
   hasSelectedTarget(){return this.units().some(unit=>unit.id===this.draft.unitId&&unit.active&&unit.selectable);}
   targets(){
-    const query=this.unitQuery.trim().toLocaleLowerCase(this.i18n.locale());
-    return this.units().filter(unit=>unit.active&&unit.selectable&&['UNIT','PROGRAM'].includes(unit.kind)&&(unit.id===this.draft.unitId||!query||this.unitPath(unit).toLocaleLowerCase(this.i18n.locale()).includes(query)));
+    const query=this.unitQuery.trim();
+    return this.units().filter(unit=>unit.active&&unit.selectable&&['UNIT','PROGRAM'].includes(unit.kind)&&(unit.id===this.draft.unitId||!query||unitMatches(this.unitPath(unit),query)));
   }
+  matchesSearch(unit:RoutingUnit){return unitMatches(this.unitPath(unit),this.unitQuery);}
+  searchMatches(){return this.targets().some(unit=>this.matchesSearch(unit));}
   unitPath(unit:RoutingUnit){
     const byId=this.unitIndex();const parts=[unit.name];const seen=new Set([unit.id]);let parent=unit.parentId;
     while(parent&&parts.length<32&&!seen.has(parent)){seen.add(parent);const row=byId.get(parent);if(!row)break;parts.unshift(row.name);parent=row.parentId;}return parts.join(' / ');

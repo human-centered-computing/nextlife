@@ -1,5 +1,6 @@
 export const VOICE_TRANSLATIONS = {
   "en": {
+    "voice.unitsEmpty": "No matching unit or program.",
     "voice.heading": "Share your feedback",
     "voice.intro": "Tell us about an experience, a suggestion or a request. Follow your submissions in one place.",
     "voice.private": "Your personal feedback",
@@ -100,6 +101,7 @@ export const VOICE_TRANSLATIONS = {
     "voice.cancel": "Cancel"
   },
   "tr": {
+    "voice.unitsEmpty": "Aramanızla eşleşen birim veya program bulunamadı.",
     "voice.heading": "Geri bildiriminizi iletin",
     "voice.intro": "Deneyiminizi, önerinizi veya talebinizi paylaşın. Başvurularınızı tek yerden takip edin.",
     "voice.private": "Kişisel geri bildirimleriniz",
@@ -200,6 +202,7 @@ export const VOICE_TRANSLATIONS = {
     "voice.cancel": "Vazgeç"
   },
   "de": {
+    "voice.unitsEmpty": "Keine passende Einheit oder Studiengang gefunden.",
     "voice.heading": "Teilen Sie Ihr Feedback",
     "voice.intro": "Beschreiben Sie eine Erfahrung, einen Vorschlag oder eine Bitte. Verfolgen Sie Ihre Meldungen an einem Ort.",
     "voice.private": "Ihr persönliches Feedback",
@@ -300,6 +303,7 @@ export const VOICE_TRANSLATIONS = {
     "voice.cancel": "Abbrechen"
   },
   "ar": {
+    "voice.unitsEmpty": "لم يتم العثور على وحدة أو برنامج مطابق.",
     "voice.heading": "شارك ملاحظاتك",
     "voice.intro": "شارك تجربتك أو اقتراحك أو طلبك، وتابع مشاركاتك من مكان واحد.",
     "voice.private": "ملاحظاتك الشخصية",
