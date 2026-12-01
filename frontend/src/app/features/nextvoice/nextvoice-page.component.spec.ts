@@ -126,7 +126,14 @@ describe('NextVoice feedback workflow',()=>{
  });
 
  it('offers all ten usefulness scores and preserves a benefit explanation',async()=>{
-  const page=fixture.componentInstance;const request={id:'closure-a',state:'CONFIRMED',requestedAt:record.createdAt,respondedAt:record.createdAt,ratingStatus:'RESPONDED',score:8,comment:'Original benefit explanation',assessmentRevision:1};api.detail.mockReturnValue(of({...record,status:'RESOLVED',closure:request}));api.closures.mockReturnValue(of([request]));page.view.set('mine');page.select(record.id);page.editAssessment(request);fixture.detectChanges();await fixture.whenStable();
+  const page=fixture.componentInstance;const request={id:'closure-a',state:'CONFIRMED',requestedAt:record.createdAt,respondedAt:record.createdAt,ratingStatus:'RESPONDED',score:8,comment:'Original benefit explanation',assessmentRevision:1};api.detail.mockReturnValue(of({...record,status:'RESOLVED',closure:request}));api.closures.mockReturnValue(of([request]));page.view.set('mine');page.select(record.id);fixture.detectChanges();await fixture.whenStable();
   const radios=Array.from(fixture.nativeElement.querySelectorAll('input[name="voice-amend-score"]')) as HTMLInputElement[];expect(radios.map(r=>Number(r.value))).toEqual([1,2,3,4,5,6,7,8,9,10]);radios[9].click();fixture.detectChanges();await fixture.whenStable();page.amendComment='The solution saved time and improved access.';page.saveAssessment();expect(api.amendAssessment.mock.calls[0][2]).toMatchObject({score:10,comment:'The solution saved time and improved access.'});
+ });
+
+ it('shows pending rating and explanation inside My usefulness assessments',()=>{
+  const page=fixture.componentInstance;api.detail.mockReturnValue(of({...record,status:'RESOLVED',closure:{id:'pending',state:'REQUESTED',requestedAt:record.createdAt,respondedAt:null,ratingStatus:null,score:null,comment:null}}));page.view.set('mine');page.select(record.id);fixture.detectChanges();const input=fixture.nativeElement.querySelector('#voice-closure-comment');expect(input).not.toBeNull();const panel=input.closest('section');expect(panel.querySelector('h3').textContent).toBe(TestBed.inject(I18nService).translate('vc.assessments'));expect(panel.querySelectorAll('input[name="voice-benefit-score"]').length).toBe(10);
+ });
+ it('explains pre-solution eligibility without fabricating a rating',()=>{
+  const page=fixture.componentInstance;page.view.set('mine');page.select(record.id);fixture.detectChanges();const preview=fixture.nativeElement.querySelector('#voice-preview-comment');expect(preview.disabled).toBe(true);expect(preview.closest('section').textContent).toContain(TestBed.inject(I18nService).translate('vc.awaitSolution'));expect(api.answerClosure).not.toHaveBeenCalled();
  });
 });
