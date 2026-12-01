@@ -124,4 +124,9 @@ describe('NextVoice feedback workflow',()=>{
  it('clears previous assessment history when tracking a newly submitted record',()=>{
   const page=fixture.componentInstance;page.closureHistory.set([{id:'old',state:'CONFIRMED',requestedAt:record.createdAt,respondedAt:record.createdAt,ratingStatus:'DECLINED',score:null,comment:null}]);page.trackSubmitted(record);expect(page.closureHistory()).toEqual([]);expect(api.detail).toHaveBeenCalledWith(record.id);
  });
+
+ it('offers all ten usefulness scores and preserves a benefit explanation',async()=>{
+  const page=fixture.componentInstance;const request={id:'closure-a',state:'CONFIRMED',requestedAt:record.createdAt,respondedAt:record.createdAt,ratingStatus:'RESPONDED',score:8,comment:'Original benefit explanation',assessmentRevision:1};api.detail.mockReturnValue(of({...record,status:'RESOLVED',closure:request}));api.closures.mockReturnValue(of([request]));page.view.set('mine');page.select(record.id);page.editAssessment(request);fixture.detectChanges();await fixture.whenStable();
+  const radios=Array.from(fixture.nativeElement.querySelectorAll('input[name="voice-amend-score"]')) as HTMLInputElement[];expect(radios.map(r=>Number(r.value))).toEqual([1,2,3,4,5,6,7,8,9,10]);radios[9].click();fixture.detectChanges();await fixture.whenStable();page.amendComment='The solution saved time and improved access.';page.saveAssessment();expect(api.amendAssessment.mock.calls[0][2]).toMatchObject({score:10,comment:'The solution saved time and improved access.'});
+ });
 });
