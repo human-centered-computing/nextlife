@@ -2,66 +2,20 @@ import { unitMatches } from './unit-search';
 import { Component, computed, ElementRef, OnInit, inject, signal, viewChild } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { finalize } from 'rxjs';
+import { ActivatedRoute } from '@angular/router';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
-import { FeedbackDetail, FeedbackKind, FeedbackSummary, RoutingUnit, NextVoiceService } from './nextvoice.service';
+import { ClosureRequest, FeedbackDetail, FeedbackKind, FeedbackSummary, RoutingUnit, NextVoiceService } from './nextvoice.service';
 
 @Component({
   selector: 'nl-nextvoice-page', standalone: true, imports: [FormsModule, TranslatePipe],
   styleUrl: './nextvoice-page.component.css',
-  template: `
-    <section class="voice-page">
-      <header class="voice-header"><div><span class="eyebrow">NextVoice</span><h1>{{ 'voice.heading' | translate }}</h1><p>{{ 'voice.intro' | translate }}</p></div><span class="privacy-tag">{{ 'voice.private' | translate }}</span></header>
-      <nav class="voice-tabs" [attr.aria-label]="'voice.navigation' | translate">
-        <button type="button" [class.selected]="view() === 'new'" [attr.aria-pressed]="view() === 'new'" (click)="view.set('new')">{{ 'voice.new' | translate }}</button>
-        <button type="button" [class.selected]="view() === 'mine'" [attr.aria-pressed]="view() === 'mine'" (click)="showMine()">{{ 'voice.mine' | translate }} @if (total() > 0) { <span class="count">{{ total() }}</span> }</button>
-      </nav>
-      @if (view() === 'new') {
-        @if (submitted(); as record) {
-          <article class="voice-confirmation" role="status"><span class="received-mark" aria-hidden="true">✓</span><h2>{{ 'voice.sent' | translate }}</h2><p>{{ 'voice.sentHelp' | translate }}</p><strong class="tracking">{{ record.trackingNumber }}</strong><p>{{ 'voice.destination' | translate }}: <strong>{{ destination(record) }}</strong></p><div class="voice-actions"><button type="button" class="primary" (click)="trackSubmitted(record)">{{ 'voice.track' | translate }}</button><button type="button" class="secondary" (click)="newFeedback()">{{ 'voice.another' | translate }}</button></div></article>
-        } @else {
-          <div class="voice-compose">
-            <article class="voice-card"><h2>{{ 'voice.formHeading' | translate }}</h2><form #form="ngForm" (ngSubmit)="submit(form)" [attr.aria-busy]="sending()">
-              <label for="voice-kind">{{ 'voice.kind' | translate }} <span aria-hidden="true">*</span></label><select id="voice-kind" name="kind" [(ngModel)]="draft.kind" required [disabled]="sending()"><option value="" disabled>{{ 'voice.chooseKind' | translate }}</option>@for (kind of kinds; track kind) { <option [value]="kind">{{ 'voice.kind.' + kind | translate }}</option> }</select>
-              <label for="voice-unit-search">{{ 'voice.unitSearch' | translate }}</label><input id="voice-unit-search" type="search" name="unitSearch" [(ngModel)]="unitQuery" [disabled]="sending()" [placeholder]="'voice.unitSearchHint' | translate" />
-              @if(unitQuery.trim()&&!unitLoading()&&!unitError()){<div class="unit-results" aria-live="polite">@for(unit of targets();track unit.id){@if(matchesSearch(unit)){<button type="button" class="secondary" [disabled]="sending()" (click)="draft.unitId=unit.id;unitQuery=''">{{unitPath(unit)}}</button>}}@if(!searchMatches()){<p>{{ 'voice.unitsEmpty' | translate }}</p>}</div>}
-              <label for="voice-unit">{{ 'voice.unit' | translate }}</label><select id="voice-unit" name="unitId" [(ngModel)]="draft.unitId" [disabled]="sending()" aria-describedby="voice-unit-help"><option value="">{{ 'voice.centralPool' | translate }}</option>@if(draft.unitId&&!hasSelectedTarget()){<option [value]="draft.unitId">{{ 'voice.unitUnavailable' | translate }}</option>}@for(unit of targets();track unit.id){<option [value]="unit.id">{{ unitPath(unit) }} · {{ 'voice.targetKind.'+unit.kind | translate }}</option>}</select>
-              <p class="field-help" id="voice-unit-help">{{ 'voice.unitHelp' | translate }}</p>
-              @if(unitLoading()){<p role="status">{{ 'voice.unitsLoading' | translate }}</p>}
-              @if(unitError()){<div class="voice-error" role="status"><p>{{ 'voice.unitsError' | translate }}</p><button type="button" class="secondary" (click)="loadUnits()" [disabled]="unitLoading()||sending()">{{ 'voice.refresh' | translate }}</button></div>}
-              <label for="voice-title">{{ 'voice.title' | translate }} <span aria-hidden="true">*</span></label><input id="voice-title" name="title" [(ngModel)]="draft.title" required maxlength="160" [disabled]="sending()" [placeholder]="'voice.titleHint' | translate" />
-              <label for="voice-description">{{ 'voice.description' | translate }} <span aria-hidden="true">*</span></label><textarea id="voice-description" name="description" [(ngModel)]="draft.description" required minlength="10" maxlength="10000" rows="8" [disabled]="sending()" aria-describedby="voice-description-help" [placeholder]="'voice.descriptionHint' | translate"></textarea>
-              <div class="field-help" id="voice-description-help"><span>{{ 'voice.minimum' | translate }}</span><span>{{ draft.description.length }} / 10000</span></div>
-              @if (sendError()) { <p class="voice-error" role="alert">{{ 'voice.sendError' | translate }}</p> }
-              <footer class="form-footer"><p>{{ 'voice.accountNote' | translate }}</p><button type="submit" class="primary" [disabled]="form.invalid || sending() || !draft.title.trim() || draft.description.trim().length < 10">{{ (sending() ? 'voice.sending' : 'voice.send') | translate }} <span aria-hidden="true">→</span></button></footer>
-            </form></article>
-            <aside class="voice-guide"><span class="guide-icon" aria-hidden="true">↗</span><h2>{{ 'voice.guideTitle' | translate }}</h2><p>{{ 'voice.guideText' | translate }}</p><ol><li>{{ 'voice.guideOne' | translate }}</li><li>{{ 'voice.guideTwo' | translate }}</li><li>{{ 'voice.guideThree' | translate }}</li></ol><div class="guide-note">{{ 'voice.sensitiveNote' | translate }}</div></aside>
-          </div>
-        }
-      } @else {
-        <div class="voice-tracking">
-          <section class="voice-card voice-list" [attr.aria-busy]="loading()"><header class="list-header"><div><h2>{{ 'voice.mine' | translate }}</h2><p>{{ 'voice.listHelp' | translate }}</p></div><button type="button" class="secondary" (click)="load(page())" [disabled]="loading()">{{ 'voice.refresh' | translate }}</button></header>
-            @if (loadError()) { <p class="voice-error" role="alert">{{ 'voice.loadError' | translate }}</p> }
-            @if (loading()) { <p role="status" class="empty-message">{{ 'voice.loading' | translate }}</p> }
-            @else { @for (record of records(); track record.id) {
-              <button type="button" class="feedback-row" [class.active]="selected()?.id === record.id" (click)="select(record.id)"><div class="record-meta"><span>{{ record.trackingNumber }}</span><span class="status-chip">{{ statusKey(record) | translate }}</span></div><strong>{{ record.title }}</strong>@if(record.createdVia==='NEXTVOICE_CENTER'){<small>{{ 'voice.createdViaCenter' | translate }}</small>}<div class="record-meta"><span>{{ 'voice.kind.' + record.kind | translate }}</span><time [attr.datetime]="record.createdAt">{{ date(record.createdAt) }}</time></div></button>
-            } @empty { @if (!loadError()) { <div class="empty-message"><h3>{{ 'voice.emptyTitle' | translate }}</h3><p>{{ 'voice.emptyText' | translate }}</p><button type="button" class="primary" (click)="newFeedback()">{{ 'voice.new' | translate }}</button></div> } } }
-            @if (total() > 20) { <footer class="pagination"><button type="button" class="secondary" (click)="load(page() - 1)" [disabled]="page() === 0 || loading()">{{ 'voice.previous' | translate }}</button><span>{{ page() + 1 }}</span><button type="button" class="secondary" (click)="load(page() + 1)" [disabled]="!hasNext() || loading()">{{ 'voice.next' | translate }}</button></footer> }
-          </section>
-          <aside class="voice-card voice-detail" [attr.aria-busy]="detailLoading()">
-            @if (detailLoading()) { <p role="status">{{ 'voice.loading' | translate }}</p> }
-            @if (detailError()) { <p class="voice-error" role="alert">{{ 'voice.detailError' | translate }}</p> }
-            @if (selected(); as record) { <span class="eyebrow">{{ record.trackingNumber }}</span><h2 #detailHeading tabindex="-1">{{ record.title }}</h2><span class="status-chip">{{ statusKey(record) | translate }}</span><dl><div><dt>{{ 'voice.kind' | translate }}</dt><dd>{{ 'voice.kind.' + record.kind | translate }}</dd></div><div><dt>{{ 'voice.created' | translate }}</dt><dd>{{ date(record.createdAt) }}</dd></div><div><dt>{{ 'voice.destination' | translate }}</dt><dd>{{ destination(record) }}</dd></div>@if(record.assignment){<div><dt>{{ 'voice.assignment' | translate }}</dt><dd>{{record.assignment.unitName}}</dd></div>}</dl>@if(record.createdVia==='NEXTVOICE_CENTER'){<p class="status-chip">{{ 'voice.createdViaCenter' | translate }}</p>}<h3>{{ 'voice.description' | translate }}</h3><p class="description">{{ record.description }}</p><div class="timeline"><span aria-hidden="true">●</span><div><strong>{{ 'voice.received' | translate }}</strong><p>{{ 'voice.receivedHelp' | translate }}</p><time [attr.datetime]="record.createdAt">{{ date(record.createdAt) }}</time></div></div>@if(record.closure;as closure){<section class="closure-panel"><h3>{{ 'voice.closureTitle' | translate }}</h3>@if(closure.state==='REQUESTED'){<p>{{ 'voice.closureQuestion' | translate }}</p><label for="voice-benefit-kind">{{ 'voice.benefitQuestion' | translate }}</label><select id="voice-benefit-kind" [(ngModel)]="benefitKind" (ngModelChange)="benefitScore=null" [disabled]="answering()"><option value="RESPONDED">{{ 'voice.rateBenefit' | translate }}</option><option value="DECLINED">{{ 'voice.declineRating' | translate }}</option><option value="NOT_APPLICABLE">{{ 'voice.cannotRate' | translate }}</option></select>@if(benefitKind==='RESPONDED'){<label for="voice-benefit-score">{{ 'voice.scoreLabel' | translate }}</label><select id="voice-benefit-score" [(ngModel)]="benefitScore" [disabled]="answering()"><option [ngValue]="null">{{ 'voice.chooseScore' | translate }}</option>@for(score of scores;track score){<option [ngValue]="score">{{score}} / 10</option>}</select>}<p>{{ 'voice.benefitHelp' | translate }}</p><label for="voice-closure-comment">{{ 'voice.closureComment' | translate }}</label><textarea id="voice-closure-comment" [(ngModel)]="closureComment" maxlength="5000" rows="3" [disabled]="answering()"></textarea><div class="actions"><button type="button" class="primary" (click)="answerClosure('CONFIRM')" [disabled]="answering()||(benefitKind==='RESPONDED'&&benefitScore===null)">{{ 'voice.confirmClosure' | translate }}</button><button type="button" class="secondary" (click)="answerClosure('REVIEW')" [disabled]="answering()||closureComment.trim().length<10||(benefitKind==='RESPONDED'&&benefitScore===null)">{{ 'voice.requestReview' | translate }}</button></div>}@else{<p>{{ (closure.state==='CONFIRMED'?'voice.closureConfirmed':'voice.closureRejected') | translate }}</p>@if(closure.score!==null){<p>{{ 'voice.scoreLabel' | translate }}: {{closure.score}} / 10</p>}}@if(answerError()){<p role="alert">{{ 'voice.closureError' | translate }}</p>}</section>}@for(event of record.events??[];track event.caseVersion){<div class="timeline"><span aria-hidden="true">●</span><div><strong>{{ (event.operation==='RESOLVED'&&record.closure?'voice.event.CLOSURE_REQUESTED':'voice.event.'+event.operation) | translate }}@if(event.unitName){ · {{event.unitName}}}</strong><p class="description">{{event.message}}</p><time [attr.datetime]="event.createdAt">{{date(event.createdAt)}}</time></div></div>} }
-            @else if (!detailLoading() && !detailError()) { <div class="detail-placeholder"><span aria-hidden="true">↖</span><h2>{{ 'voice.select' | translate }}</h2><p>{{ 'voice.selectHelp' | translate }}</p></div> }
-          </aside>
-        </div>
-      }
-    </section>
-  `
+  templateUrl: './nextvoice-page.component.html'
 })
 export class NextVoicePageComponent implements OnInit {
   private readonly api = inject(NextVoiceService);
   readonly i18n = inject(I18nService);
+  private readonly route=inject(ActivatedRoute,{optional:true});
   readonly view = signal<'new'|'mine'>('new');
   readonly kinds: FeedbackKind[] = ['PROBLEM','SUGGESTION','REQUEST','COMPLAINT','OBJECTION','APPRECIATION','THANKS','OTHER'];
   draft: { kind: FeedbackKind|''; title: string; description: string; unitId:string } = { kind: '', title: '', description: '',unitId:'' };
@@ -73,10 +27,17 @@ export class NextVoicePageComponent implements OnInit {
   readonly detailLoading = signal(false); readonly detailError = signal(false);
   private readonly detailHeading = viewChild<ElementRef<HTMLElement>>('detailHeading');
   readonly scores=[1,2,3,4,5,6,7,8,9,10];readonly answering=signal(false);readonly answerError=signal(false);benefitKind='RESPONDED';benefitScore:number|null=null;closureComment='';private answerFingerprint='';private answerKey='';
+  readonly counts=signal<{total:number;open:number;waiting:number;closed:number;legacyResolved:number}|null>(null);trackingQuery='';trackingKind='';trackingState='';
+  readonly noting=signal(false);readonly noteError=signal(false);note='';readonly amending=signal(false);readonly amendmentError=signal(false);readonly closureHistory=signal<ClosureRequest[]>([]);readonly historyError=signal(false);readonly historyLoading=signal(false);readonly revisionHistory=signal<{revision:number;ratingStatus:string;score:number|null;comment:string|null;createdAt:string}[]>([]);
+  editingAssessment:ClosureRequest|null=null;amendKind='RESPONDED';amendScore:number|null=null;amendComment='';readonly copied=signal(false);readonly copyError=signal(false);
+  readonly busy=computed(()=>this.sending()||this.answering()||this.noting()||this.amending());
+  private revisionSequence=0;private listSequence=0;private historySequence=0;private summarySequence=0;private noteFingerprint='';private noteKey='';private amendmentFingerprint='';private amendmentKey='';
   private lastPayload = ''; private lastKey = ''; private selection = 0;
-  ngOnInit() { this.load();this.loadUnits(); }
-  newFeedback() { this.submitted.set(null); this.draft={ kind:'', title:'', description:'',unitId:'' };this.unitQuery='';this.lastPayload='';this.lastKey='';this.sendError.set(false);this.view.set('new'); }
-  showMine() {this.view.set('mine');this.load();}
+  ngOnInit() {this.load();this.loadUnits();const id=this.route?.snapshot.queryParamMap.get('feedback');if(id&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)){this.view.set('mine');this.select(id);}else if(this.route?.snapshot.queryParamMap.get('view')==='mine')this.view.set('mine');}
+  newFeedback() {if(this.busy())return; this.submitted.set(null); this.draft={ kind:'', title:'', description:'',unitId:'' };this.unitQuery='';this.lastPayload='';this.lastKey='';this.sendError.set(false);this.view.set('new'); }
+  showMine() {if(this.busy())return;this.view.set('mine');this.load();}
+  applyFilters(){if(!this.busy())this.load(0);}
+  showWaiting(){if(this.busy())return;this.trackingQuery='';this.trackingKind='';this.trackingState='WAITING_CONFIRMATION';this.showMine();}
   loadUnits(){
     if(this.unitLoading())return;this.unitLoading.set(true);this.unitError.set(false);
     this.api.units().pipe(finalize(()=>this.unitLoading.set(false))).subscribe({next:directory=>this.units.set(directory.units),error:()=>this.unitError.set(true)});
@@ -95,7 +56,7 @@ export class NextVoicePageComponent implements OnInit {
   destination(record:FeedbackSummary){return record.destination?.type==='UNIT'?record.destination.unitName??this.i18n.translate('voice.unit'):this.i18n.translate('voice.centralPool');}
 
   submit(form: NgForm) {
-    if (this.sending() || form.invalid || !this.draft.kind) return;
+    if (this.busy() || form.invalid || !this.draft.kind) return;
     const payload={ kind:this.draft.kind, title:this.draft.title.trim(), description:this.draft.description.trim(), language:this.i18n.language(),unitId:this.draft.unitId||null };
     if (!payload.title || payload.description.length < 10) return;
     const fingerprint=JSON.stringify(payload);
@@ -107,19 +68,33 @@ export class NextVoicePageComponent implements OnInit {
   }
   trackSubmitted(record: FeedbackDetail) {this.view.set('mine');this.selected.set(record);this.load();}
   load(page=0) {
-    this.page.set(page);this.loading.set(true);this.loadError.set(false);
-    this.api.list(page).pipe(finalize(()=>this.loading.set(false))).subscribe({next:data=>{this.records.set(data.items);this.total.set(data.total);this.hasNext.set(data.hasNext);},error:()=>this.loadError.set(true)});
+    const seq=++this.listSequence;const summarySeq=++this.summarySequence;this.page.set(page);this.loading.set(true);this.loadError.set(false);
+    this.api.summary().subscribe({next:r=>{if(summarySeq===this.summarySequence)this.counts.set(r);},error:()=>{if(summarySeq===this.summarySequence)this.counts.set(null);}});
+    this.api.list(page,{query:this.trackingQuery.trim(),kind:this.trackingKind,state:this.trackingState}).subscribe({next:data=>{if(seq!==this.listSequence)return;this.records.set(data.items);this.total.set(data.total);this.hasNext.set(data.hasNext);this.loading.set(false);},error:()=>{if(seq===this.listSequence){this.records.set([]);this.total.set(0);this.hasNext.set(false);this.loadError.set(true);this.loading.set(false);}}});
   }
-  statusKey(record:FeedbackSummary){const state=(record as FeedbackDetail).closure?.state??record.closureState;return state==='REQUESTED'?'voice.status.WAITING_CONFIRMATION':state==='CONFIRMED'?'voice.status.CLOSED':'voice.status.'+record.status;}
+  statusKey(record:FeedbackSummary){const state=(record as FeedbackDetail).closure?.state??record.closureState;return state==='REQUESTED'&&record.status==='RESOLVED'?'voice.status.WAITING_CONFIRMATION':state==='CONFIRMED'&&record.status==='RESOLVED'?'voice.status.CLOSED':'voice.status.'+record.status;}
   answerClosure(decision:'CONFIRM'|'REVIEW'){
-    const record=this.selected();if(!record?.closure||record.closure.state!=='REQUESTED'||this.answering()||(this.benefitKind==='RESPONDED'&&this.benefitScore===null)||(decision==='REVIEW'&&this.closureComment.trim().length<10))return;
+    const record=this.selected();if(!record?.closure||record.closure.state!=='REQUESTED'||this.busy()||(this.benefitKind==='RESPONDED'&&this.benefitScore===null)||(decision==='REVIEW'&&this.closureComment.trim().length<10))return;
     const answer={version:record.caseVersion??0,decision,ratingStatus:this.benefitKind,score:this.benefitKind==='RESPONDED'?this.benefitScore:null,comment:this.closureComment.trim()};const fingerprint=JSON.stringify([record.id,record.closure.id,answer]);if(fingerprint!==this.answerFingerprint){this.answerFingerprint=fingerprint;this.answerKey=crypto.randomUUID();}this.answering.set(true);this.answerError.set(false);
-    this.api.answerClosure(record,answer,this.answerKey).pipe(finalize(()=>this.answering.set(false))).subscribe({next:updated=>{this.selected.set(updated);this.load(this.page());},error:()=>this.answerError.set(true)});
+    this.api.answerClosure(record,answer,this.answerKey).pipe(finalize(()=>this.answering.set(false))).subscribe({next:updated=>{this.selected.set(updated);this.load(this.page());this.loadHistory(updated.id);},error:()=>this.answerError.set(true)});
   }
-  select(id: string) {
-    if(this.answering())return;this.benefitKind='RESPONDED';this.benefitScore=null;this.closureComment='';this.answerError.set(false);
+  select(id: string,preserve=false) {
+    if(this.busy())return;
+    ++this.historySequence;++this.revisionSequence;this.closureHistory.set([]);this.revisionHistory.set([]);this.historyError.set(false);this.copied.set(false);this.copyError.set(false);
+    if(!preserve){this.note='';this.editingAssessment=null;this.revisionHistory.set([]);this.closureHistory.set([]);this.noteError.set(false);this.amendmentError.set(false);}
+    if(!preserve){this.benefitKind='RESPONDED';this.benefitScore=null;this.closureComment='';this.answerError.set(false);}
     const attempt=++this.selection;this.selected.set(null);this.detailLoading.set(true);this.detailError.set(false);
-    this.api.detail(id).subscribe({next:record=>{if(attempt!==this.selection)return;this.selected.set(record);this.detailLoading.set(false);setTimeout(()=>this.detailHeading()?.nativeElement.focus());},error:()=>{if(attempt!==this.selection)return;this.detailError.set(true);this.detailLoading.set(false);}});
+    this.api.detail(id).subscribe({next:record=>{if(attempt!==this.selection)return;this.selected.set(record);this.loadHistory(record.id);this.detailLoading.set(false);setTimeout(()=>this.detailHeading()?.nativeElement.focus());},error:()=>{if(attempt!==this.selection)return;this.detailError.set(true);this.detailLoading.set(false);}});
   }
+  refreshSelected(){const record=this.selected();if(record&&!this.busy())this.select(record.id,true);}
+  loadHistory(id:string){const seq=++this.historySequence;this.historyLoading.set(true);this.historyError.set(false);this.api.closures(id).subscribe({next:r=>{if(seq===this.historySequence){this.closureHistory.set(r);this.historyLoading.set(false);if(this.editingAssessment)this.editingAssessment=r.find(c=>c.id===this.editingAssessment?.id)??null;}},error:()=>{if(seq===this.historySequence){this.closureHistory.set([]);this.historyLoading.set(false);this.historyError.set(true);}}});}
+  sendNote(reopen=false){const record=this.selected();if(!record||this.busy()||this.note.trim().length<10)return;const text=this.note.trim();const fingerprint=JSON.stringify([record.id,record.caseVersion,reopen,text]);if(fingerprint!==this.noteFingerprint){this.noteFingerprint=fingerprint;this.noteKey=crypto.randomUUID();}this.noting.set(true);this.noteError.set(false);this.api.ownerNote(record,text,reopen,this.noteKey).pipe(finalize(()=>this.noting.set(false))).subscribe({next:r=>{this.selected.set(r);this.note='';this.load(this.page());this.loadHistory(r.id);},error:()=>this.noteError.set(true)});}
+  editAssessment(request:ClosureRequest){if(this.busy())return;this.editingAssessment=request;this.amendKind=request.ratingStatus==='WITHDRAWN'?'RESPONDED':request.ratingStatus??'DECLINED';this.amendScore=request.score;this.amendComment=request.comment??'';this.amendmentError.set(false);this.revisionHistory.set([]);}
+  saveAssessment(withdraw:ClosureRequest|null=null){const record=this.selected();const request=withdraw??this.editingAssessment;if(!record||!request||!request.respondedAt||this.busy()||(!withdraw&&this.amendKind==='RESPONDED'&&this.amendScore===null))return;
+    const body={revision:request.assessmentRevision??1,ratingStatus:withdraw?'WITHDRAWN':this.amendKind,score:withdraw||this.amendKind!=='RESPONDED'?null:this.amendScore,comment:withdraw?'':this.amendComment.trim()};const fingerprint=JSON.stringify([record.id,request.id,body]);if(fingerprint!==this.amendmentFingerprint){this.amendmentFingerprint=fingerprint;this.amendmentKey=crypto.randomUUID();}
+    this.amending.set(true);this.amendmentError.set(false);this.api.amendAssessment(record.id,request,body,this.amendmentKey).pipe(finalize(()=>this.amending.set(false))).subscribe({next:r=>{this.selected.set(r);this.editingAssessment=null;this.loadHistory(r.id);this.load(this.page());},error:()=>this.amendmentError.set(true)});
+  }
+  viewRevisions(request:ClosureRequest){const record=this.selected();if(!record||this.busy())return;const seq=++this.revisionSequence;this.revisionHistory.set([]);this.api.assessmentHistory(record.id,request.id).subscribe({next:r=>{if(seq===this.revisionSequence&&this.selected()?.id===record.id)this.revisionHistory.set(r);},error:()=>{if(seq===this.revisionSequence)this.historyError.set(true);}});}
+  async copyLink(){const record=this.selected();if(!record)return;this.copied.set(false);this.copyError.set(false);try{const url=new URL('/nextvoice',window.location.origin);url.searchParams.set('view','mine');url.searchParams.set('feedback',record.id);await navigator.clipboard.writeText(url.href);this.copied.set(true);}catch{this.copyError.set(true);}}
   date(value: string) {return new Intl.DateTimeFormat(this.i18n.locale(),{dateStyle:'medium',timeStyle:'short'}).format(new Date(value));}
 }

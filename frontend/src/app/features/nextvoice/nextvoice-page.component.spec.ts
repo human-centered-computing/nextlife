@@ -8,10 +8,10 @@ import { I18nService } from '../../core/i18n/i18n.service';
 const record: FeedbackDetail={id:'entry-a',trackingNumber:'NV-00000001',kind:'SUGGESTION',title:'A useful suggestion',description:'A synthetic individual feedback description.',status:'RECEIVED',language:'en',createdAt:'2026-11-30T12:00:00Z'};
 describe('NextVoice feedback workflow',()=>{
  let fixture:ComponentFixture<NextVoicePageComponent>;
- let api:{answerClosure:ReturnType<typeof vi.fn>;units:ReturnType<typeof vi.fn>;list:ReturnType<typeof vi.fn>;submit:ReturnType<typeof vi.fn>;detail:ReturnType<typeof vi.fn>};
+ let api:any;
  beforeEach(async()=>{
   localStorage.clear();
-  api={answerClosure:vi.fn(()=>of(record)),units:vi.fn(()=>of({institutionId:'synthetic',units:[]})),list:vi.fn(()=>of({items:[],page:0,pageSize:20,total:0,hasNext:false})),submit:vi.fn(()=>of(record)),detail:vi.fn(()=>of(record))};
+  api={summary:vi.fn(()=>of({total:0,open:0,waiting:0,closed:0,legacyResolved:0})),closures:vi.fn(()=>of([])),assessmentHistory:vi.fn(()=>of([])),amendAssessment:vi.fn(()=>of(record)),ownerNote:vi.fn(()=>of(record)),answerClosure:vi.fn(()=>of(record)),units:vi.fn(()=>of({institutionId:'synthetic',units:[]})),list:vi.fn(()=>of({items:[],page:0,pageSize:20,total:0,hasNext:false})),submit:vi.fn(()=>of(record)),detail:vi.fn(()=>of(record))};
   TestBed.configureTestingModule({imports:[NextVoicePageComponent],providers:[{provide:NextVoiceService,useValue:api}]});
   fixture=TestBed.createComponent(NextVoicePageComponent);fixture.detectChanges();await fixture.whenStable();
  });
@@ -106,5 +106,18 @@ describe('NextVoice feedback workflow',()=>{
  it('translates positive kinds and routing labels in all four languages',()=>{
   const i18n=TestBed.inject(I18nService);
   for(const language of ['en','tr','de','ar'] as const){i18n.setLanguage(language);for(const key of ['voice.kind.APPRECIATION','voice.kind.THANKS','voice.unit','voice.centralPool','voice.unitsError'])expect(i18n.translate(key)).not.toBe(key);}
+ });
+
+ it('filters tracking and ignores an older list response',()=>{
+  const page=fixture.componentInstance;const old=new Subject<any>();const latest=new Subject<any>();api.list.mockReturnValueOnce(old).mockReturnValueOnce(latest);page.trackingQuery='NV-00000001';page.trackingState='OPEN';page.applyFilters();page.trackingQuery='updated';page.applyFilters();latest.next({items:[record],total:1,hasNext:false});old.next({items:[],total:0,hasNext:false});expect(page.records()).toEqual([record]);expect(api.list.mock.calls.at(-1)[1].query).toBe('updated');
+ });
+ it('preserves an additional note after failure and reuses its request key',()=>{
+  const page=fixture.componentInstance;page.select(record.id);page.note='More information for the resolution center.';api.ownerNote.mockReturnValueOnce(throwError(()=>new Error('offline')));page.sendNote();expect(page.note).toContain('More information');page.sendNote();expect(api.ownerNote.mock.calls[0][3]).toBe(api.ownerNote.mock.calls[1][3]);expect(page.note).toBe('');
+ });
+ it('withdraws an assessment without rewriting closure consent and preserves drafts on refresh',()=>{
+  const page=fixture.componentInstance;const request={id:'closure-a',state:'CONFIRMED',requestedAt:record.createdAt,respondedAt:record.createdAt,ratingStatus:'RESPONDED',score:8,comment:'Private',assessmentRevision:2};api.detail.mockReturnValue(of({...record,status:'RESOLVED',closure:request}));api.closures.mockReturnValue(of([request]));page.select(record.id);page.editAssessment(request);page.amendComment='An unsaved correction';page.refreshSelected();expect(page.amendComment).toBe('An unsaved correction');page.saveAssessment(request);expect(api.amendAssessment.mock.calls[0][2]).toEqual({revision:2,ratingStatus:'WITHDRAWN',score:null,comment:''});
+ });
+ it('labels a reopened record as open even with a historical confirmed closure',()=>{
+  const page=fixture.componentInstance;expect(page.statusKey({...record,status:'RECEIVED',closureState:'CONFIRMED'})).toBe('voice.status.RECEIVED');
  });
 });
