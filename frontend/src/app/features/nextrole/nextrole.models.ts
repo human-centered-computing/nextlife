@@ -33,6 +33,7 @@ export interface NextRoleRoleAssignment {
   expiresAt?: string;
   riskLevel: NextRoleRiskLevel;
   approvalRequired: boolean;
+  enforcement?: 'IMPLEMENTED' | 'PLANNED' | 'EXISTING';
 }
 
 export interface NextRoleRole {
@@ -43,9 +44,13 @@ export interface NextRoleRole {
   applicationName: string;
   riskLevel: NextRoleRiskLevel;
   approvalRequired: boolean;
+  enforcement?: 'IMPLEMENTED' | 'PLANNED' | 'EXISTING';
 }
 
 export interface NextRoleApplication {
+  readiness?: string;
+  entryPath?: string;
+  permissionDefinitions?: {code:string;name:string;description:string;riskLevel:NextRoleRiskLevel;enforcement:string}[];
   code: string;
   name: string;
   icon: string;

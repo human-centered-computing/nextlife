@@ -254,7 +254,7 @@ export class NextRoleService {
     const roles = [...input.directRoles, ...input.inheritedRoles];
     const effectivePermissions = this.permissionsForRoles(roles);
     const appAccess: NextRoleApplicationAccess[] = applications.map((application) => {
-      const appRoles = roles.filter((role) => role.applicationCode === application.code || role.applicationCode === 'nextlife');
+      const appRoles = roles.filter((role) => role.applicationCode === application.code);
       const appPermissions = effectivePermissions.filter((permission) => permission.applicationCode === application.code);
       const status = appRoles.length || appPermissions.length ? 'ACTIVE' : 'NO_ACCESS';
       return {
@@ -302,7 +302,7 @@ export class NextRoleService {
 
   private permissionsForRoles(roles: NextRoleRoleAssignment[]): NextRolePermissionItem[] {
     return permissionCatalog.filter((permission) =>
-      roles.some((role) => role.applicationCode === permission.applicationCode || role.applicationCode === 'nextlife')
+      roles.some((role) => role.applicationCode === permission.applicationCode)
     );
   }
 

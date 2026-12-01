@@ -6,6 +6,18 @@ import { permissionChildGuard } from './core/auth/permission.guard';
 const moduleId = (window as Window & { nextLifeConfig?: { moduleId?: string } }).nextLifeConfig?.moduleId;
 
 const modules = [
+  { path: 'nextarchitecture', title: 'NextArchitecture', permission: 'nextarchitecture.view' },
+  { path: 'nextconfig', title: 'NextConfig', permission: 'nextconfig.view' },
+  { path: 'nextcouncil', title: 'NextCouncil', permission: 'nextcouncil.view' },
+  { path: 'nextdesign', title: 'NextDesign', permission: 'nextdesign.view' },
+  { path: 'nextdevops', title: 'NextDevOps', permission: 'nextdevops.view' },
+  { path: 'nexthuman', title: 'NextHuman', permission: 'nexthuman.view' },
+  { path: 'nexthumancenteredtransformationarchitect', title: 'NextHumanCenteredTransformationArchitect', permission: 'nexthumancenteredtransformationarchitect.view' },
+  { path: 'nextledger', title: 'NextLedger', permission: 'nextledger.view' },
+  { path: 'nextopensource', title: 'NextOpenSource', permission: 'nextopensource.view' },
+  { path: 'nextroadmap', title: 'NextRoadmap', permission: 'nextroadmap.view' },
+  { path: 'nextsecurity', title: 'NextSecurity', permission: 'nextsecurity.view' },
+
   { path: 'nextai', title: 'NextAI', permission: 'nextai.view' },
   { path: 'nextagora', title: 'NextAgora', permission: 'nextagora.view' },
   { path: 'nextarchive', title: 'NextArchive', permission: 'nextarchive.view' },
