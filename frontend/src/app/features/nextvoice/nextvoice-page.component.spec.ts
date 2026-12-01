@@ -8,10 +8,10 @@ import { I18nService } from '../../core/i18n/i18n.service';
 const record: FeedbackDetail={id:'entry-a',trackingNumber:'NV-00000001',kind:'SUGGESTION',title:'A useful suggestion',description:'A synthetic individual feedback description.',status:'RECEIVED',language:'en',createdAt:'2026-11-30T12:00:00Z'};
 describe('NextVoice feedback workflow',()=>{
  let fixture:ComponentFixture<NextVoicePageComponent>;
- let api:{list:ReturnType<typeof vi.fn>;submit:ReturnType<typeof vi.fn>;detail:ReturnType<typeof vi.fn>};
+ let api:{units:ReturnType<typeof vi.fn>;list:ReturnType<typeof vi.fn>;submit:ReturnType<typeof vi.fn>;detail:ReturnType<typeof vi.fn>};
  beforeEach(async()=>{
   localStorage.clear();
-  api={list:vi.fn(()=>of({items:[],page:0,pageSize:20,total:0,hasNext:false})),submit:vi.fn(()=>of(record)),detail:vi.fn(()=>of(record))};
+  api={units:vi.fn(()=>of({institutionId:'synthetic',units:[]})),list:vi.fn(()=>of({items:[],page:0,pageSize:20,total:0,hasNext:false})),submit:vi.fn(()=>of(record)),detail:vi.fn(()=>of(record))};
   TestBed.configureTestingModule({imports:[NextVoicePageComponent],providers:[{provide:NextVoiceService,useValue:api}]});
   fixture=TestBed.createComponent(NextVoicePageComponent);fixture.detectChanges();await fixture.whenStable();
  });
@@ -66,5 +66,34 @@ describe('NextVoice feedback workflow',()=>{
   const i18n=TestBed.inject(I18nService);
   for(const language of ['en','tr','de','ar'] as const){i18n.setLanguage(language);fixture.detectChanges();expect(fixture.nativeElement.querySelector('h1').textContent).not.toContain('voice.heading');}
   expect(document.documentElement.dir).toBe('rtl');
+ });
+ it('offers appreciation and thanks with the explicit central default',async()=>{
+  const root=fixture.nativeElement as HTMLElement;
+  expect(root.querySelector('option[value="APPRECIATION"]')).not.toBeNull();expect(root.querySelector('option[value="THANKS"]')).not.toBeNull();
+  await fill();const kind=root.querySelector('#voice-kind') as HTMLSelectElement;kind.value='THANKS';kind.dispatchEvent(new Event('change',{bubbles:true}));fixture.detectChanges();await fixture.whenStable();await send();
+  expect(api.submit.mock.calls[0][0]).toMatchObject({kind:'THANKS',unitId:null});
+ });
+ it('searches hierarchy paths while preserving the currently selected target',()=>{
+  const page=fixture.componentInstance;page.units.set([{id:'group',name:'Academic',parentId:null,active:true,selectable:false,kind:'CATEGORY',category:'ACADEMIC'},{id:'faculty',name:'Faculty',parentId:'group',active:true,selectable:true,kind:'UNIT',category:'ACADEMIC'},{id:'program',name:'Program',parentId:'group',active:true,selectable:true,kind:'PROGRAM',category:'PROGRAMS'},{id:'inactive',name:'Inactive',parentId:null,active:false,selectable:true,kind:'UNIT',category:'ACADEMIC'}]);
+  expect(page.targets().map(unit=>unit.id)).toEqual(['faculty','program']);page.unitQuery='Academic';expect(page.targets().length).toBe(2);
+  page.draft.unitId='faculty';page.unitQuery='Program';expect(page.targets().map(unit=>unit.id)).toEqual(['faculty','program']);expect(page.unitPath(page.units()[1])).toBe('Academic / Faculty');
+ });
+ it('submits the chosen unit and displays the saved destination snapshot',async()=>{
+  const saved={...record,destination:{type:'UNIT',id:'faculty',unitId:'faculty',unitName:'Original faculty name',unitKind:'UNIT'}};
+  api.submit.mockReturnValue(of(saved));fixture.componentInstance.units.set([{id:'faculty',name:'Faculty',parentId:null,active:true,selectable:true,kind:'UNIT',category:'ACADEMIC'}]);await fill();const unit=fixture.nativeElement.querySelector('#voice-unit') as HTMLSelectElement;unit.value='faculty';unit.dispatchEvent(new Event('change',{bubbles:true}));fixture.detectChanges();await fixture.whenStable();await send();
+  expect(api.submit.mock.calls[0][0].unitId).toBe('faculty');expect(fixture.nativeElement.textContent).toContain('Original faculty name');
+  fixture.componentInstance.units.set([{id:'faculty',name:'Renamed unit',parentId:null,active:true,selectable:true,kind:'UNIT',category:'ACADEMIC'}]);fixture.detectChanges();expect(fixture.nativeElement.textContent).toContain('Original faculty name');
+ });
+ it('keeps an existing selection and draft when directory refresh fails',async()=>{
+  await fill();const page=fixture.componentInstance;page.draft.unitId='faculty';api.units.mockReturnValue(throwError(()=>new Error('directory unavailable')));page.loadUnits();fixture.detectChanges();
+  expect(page.unitError()).toBe(true);expect(page.draft.unitId).toBe('faculty');expect(page.draft.description).toBe(record.description);
+  page.newFeedback();await fill();await send();expect(api.submit.mock.calls[0][0].unitId).toBeNull();
+ });
+ it('uses a fresh key for a deliberate new identical submission',async()=>{
+  await fill();await send();const first=api.submit.mock.calls[0][1];fixture.componentInstance.newFeedback();fixture.detectChanges();await fixture.whenStable();await fill();await send();expect(api.submit.mock.calls[1][1]).not.toBe(first);
+ });
+ it('translates positive kinds and routing labels in all four languages',()=>{
+  const i18n=TestBed.inject(I18nService);
+  for(const language of ['en','tr','de','ar'] as const){i18n.setLanguage(language);for(const key of ['voice.kind.APPRECIATION','voice.kind.THANKS','voice.unit','voice.centralPool','voice.unitsError'])expect(i18n.translate(key)).not.toBe(key);}
  });
 });

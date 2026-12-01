@@ -47,7 +47,20 @@ export const VOICE_TRANSLATIONS = {
     "voice.kind.REQUEST": "Request",
     "voice.kind.COMPLAINT": "Complaint",
     "voice.kind.OBJECTION": "Objection",
-    "voice.kind.OTHER": "Other"
+    "voice.kind.OTHER": "Other",
+    "voice.kind.APPRECIATION": "Appreciation",
+    "voice.kind.THANKS": "Thanks",
+    "voice.unitSearch": "Find an institution unit or program",
+    "voice.unitSearchHint": "Search by unit, program or parent name",
+    "voice.unit": "Unit or program (optional)",
+    "voice.centralPool": "Institution central feedback pool",
+    "voice.unitHelp": "Leave unselected to send to the central institutional pool. Positive feedback is welcome too.",
+    "voice.unitUnavailable": "The selected unit is no longer available; choose another target or the central pool.",
+    "voice.unitsLoading": "Loading institution units…",
+    "voice.unitsError": "The unit list is unavailable. You can still send to the central pool; a selected target will never be silently changed.",
+    "voice.destination": "Destination",
+    "voice.targetKind.UNIT": "Unit",
+    "voice.targetKind.PROGRAM": "Program"
   },
   "tr": {
     "voice.heading": "Geri bildiriminizi iletin",
@@ -97,7 +110,20 @@ export const VOICE_TRANSLATIONS = {
     "voice.kind.REQUEST": "Talep",
     "voice.kind.COMPLAINT": "Şikâyet",
     "voice.kind.OBJECTION": "İtiraz",
-    "voice.kind.OTHER": "Diğer"
+    "voice.kind.OTHER": "Diğer",
+    "voice.kind.APPRECIATION": "Takdir",
+    "voice.kind.THANKS": "Teşekkür",
+    "voice.unitSearch": "Kurum birimi veya program ara",
+    "voice.unitSearchHint": "Birim, program ya da üst birim adıyla ara",
+    "voice.unit": "Birim veya program (isteğe bağlı)",
+    "voice.centralPool": "Kurumun merkezi geri bildirim havuzu",
+    "voice.unitHelp": "Seçim yapmazsanız kurumun merkezi havuzuna gönderilir. Olumlu deneyimlerinizi de paylaşabilirsiniz.",
+    "voice.unitUnavailable": "Seçili birim artık kullanılamıyor; başka bir hedef veya merkezi havuzu seçin.",
+    "voice.unitsLoading": "Kurum birimleri yükleniyor…",
+    "voice.unitsError": "Birim listesine ulaşılamıyor. Merkezi havuza gönderebilirsiniz; seçili hedefiniz kendiliğinden değiştirilmeyecek.",
+    "voice.destination": "Gönderildiği yer",
+    "voice.targetKind.UNIT": "Birim",
+    "voice.targetKind.PROGRAM": "Program"
   },
   "de": {
     "voice.heading": "Teilen Sie Ihr Feedback",
@@ -147,7 +173,20 @@ export const VOICE_TRANSLATIONS = {
     "voice.kind.REQUEST": "Bitte",
     "voice.kind.COMPLAINT": "Beschwerde",
     "voice.kind.OBJECTION": "Einwand",
-    "voice.kind.OTHER": "Sonstiges"
+    "voice.kind.OTHER": "Sonstiges",
+    "voice.kind.APPRECIATION": "Anerkennung",
+    "voice.kind.THANKS": "Dank",
+    "voice.unitSearch": "Institutionseinheit oder Programm suchen",
+    "voice.unitSearchHint": "Nach Einheit, Programm oder übergeordnetem Namen suchen",
+    "voice.unit": "Einheit oder Programm (optional)",
+    "voice.centralPool": "Zentraler Feedbackpool der Institution",
+    "voice.unitHelp": "Ohne Auswahl wird an den zentralen Institutionspool gesendet. Positive Erfahrungen sind ebenfalls willkommen.",
+    "voice.unitUnavailable": "Die gewählte Einheit ist nicht mehr verfügbar; anderes Ziel oder zentralen Pool wählen.",
+    "voice.unitsLoading": "Institutionseinheiten werden geladen…",
+    "voice.unitsError": "Einheitenliste nicht verfügbar. Zentraler Versand bleibt möglich; ein gewähltes Ziel wird niemals stillschweigend geändert.",
+    "voice.destination": "Ziel",
+    "voice.targetKind.UNIT": "Einheit",
+    "voice.targetKind.PROGRAM": "Programm"
   },
   "ar": {
     "voice.heading": "شارك ملاحظاتك",
@@ -197,6 +236,19 @@ export const VOICE_TRANSLATIONS = {
     "voice.kind.REQUEST": "طلب",
     "voice.kind.COMPLAINT": "شكوى",
     "voice.kind.OBJECTION": "اعتراض",
-    "voice.kind.OTHER": "أخرى"
+    "voice.kind.OTHER": "أخرى",
+    "voice.kind.APPRECIATION": "تقدير",
+    "voice.kind.THANKS": "شكر",
+    "voice.unitSearch": "ابحث عن وحدة أو برنامج",
+    "voice.unitSearchHint": "ابحث بالاسم",
+    "voice.unit": "الوحدة أو البرنامج (اختياري)",
+    "voice.centralPool": "حوض الملاحظات المركزي للمؤسسة",
+    "voice.unitHelp": "بدون اختيار ترسل إلى الحوض المركزي. التجارب الإيجابية مرحب بها.",
+    "voice.unitUnavailable": "الوحدة المحددة غير متاحة. اختر هدفاً آخر.",
+    "voice.unitsLoading": "جار تحميل الوحدات…",
+    "voice.unitsError": "تعذر تحميل القائمة. يمكن الإرسال للحوض المركزي ولن يتغير الهدف المحدد تلقائياً.",
+    "voice.destination": "الوجهة",
+    "voice.targetKind.UNIT": "وحدة",
+    "voice.targetKind.PROGRAM": "برنامج"
   }
 } as const;

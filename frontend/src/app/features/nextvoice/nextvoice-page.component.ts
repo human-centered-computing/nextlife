@@ -1,9 +1,9 @@
-import { Component, ElementRef, OnInit, inject, signal, viewChild } from '@angular/core';
+import { Component, computed, ElementRef, OnInit, inject, signal, viewChild } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { finalize } from 'rxjs';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
-import { FeedbackDetail, FeedbackKind, FeedbackSummary, NextVoiceService } from './nextvoice.service';
+import { FeedbackDetail, FeedbackKind, FeedbackSummary, RoutingUnit, NextVoiceService } from './nextvoice.service';
 
 @Component({
   selector: 'nl-nextvoice-page', standalone: true, imports: [FormsModule, TranslatePipe],
@@ -17,11 +17,16 @@ import { FeedbackDetail, FeedbackKind, FeedbackSummary, NextVoiceService } from 
       </nav>
       @if (view() === 'new') {
         @if (submitted(); as record) {
-          <article class="voice-confirmation" role="status"><span class="received-mark" aria-hidden="true">✓</span><h2>{{ 'voice.sent' | translate }}</h2><p>{{ 'voice.sentHelp' | translate }}</p><strong class="tracking">{{ record.trackingNumber }}</strong><div class="voice-actions"><button type="button" class="primary" (click)="trackSubmitted(record)">{{ 'voice.track' | translate }}</button><button type="button" class="secondary" (click)="newFeedback()">{{ 'voice.another' | translate }}</button></div></article>
+          <article class="voice-confirmation" role="status"><span class="received-mark" aria-hidden="true">✓</span><h2>{{ 'voice.sent' | translate }}</h2><p>{{ 'voice.sentHelp' | translate }}</p><strong class="tracking">{{ record.trackingNumber }}</strong><p>{{ 'voice.destination' | translate }}: <strong>{{ destination(record) }}</strong></p><div class="voice-actions"><button type="button" class="primary" (click)="trackSubmitted(record)">{{ 'voice.track' | translate }}</button><button type="button" class="secondary" (click)="newFeedback()">{{ 'voice.another' | translate }}</button></div></article>
         } @else {
           <div class="voice-compose">
             <article class="voice-card"><h2>{{ 'voice.formHeading' | translate }}</h2><form #form="ngForm" (ngSubmit)="submit(form)" [attr.aria-busy]="sending()">
               <label for="voice-kind">{{ 'voice.kind' | translate }} <span aria-hidden="true">*</span></label><select id="voice-kind" name="kind" [(ngModel)]="draft.kind" required [disabled]="sending()"><option value="" disabled>{{ 'voice.chooseKind' | translate }}</option>@for (kind of kinds; track kind) { <option [value]="kind">{{ 'voice.kind.' + kind | translate }}</option> }</select>
+              <label for="voice-unit-search">{{ 'voice.unitSearch' | translate }}</label><input id="voice-unit-search" type="search" name="unitSearch" [(ngModel)]="unitQuery" [disabled]="sending()" [placeholder]="'voice.unitSearchHint' | translate" />
+              <label for="voice-unit">{{ 'voice.unit' | translate }}</label><select id="voice-unit" name="unitId" [(ngModel)]="draft.unitId" [disabled]="sending()" aria-describedby="voice-unit-help"><option value="">{{ 'voice.centralPool' | translate }}</option>@if(draft.unitId&&!hasSelectedTarget()){<option [value]="draft.unitId">{{ 'voice.unitUnavailable' | translate }}</option>}@for(unit of targets();track unit.id){<option [value]="unit.id">{{ unitPath(unit) }} · {{ 'voice.targetKind.'+unit.kind | translate }}</option>}</select>
+              <p class="field-help" id="voice-unit-help">{{ 'voice.unitHelp' | translate }}</p>
+              @if(unitLoading()){<p role="status">{{ 'voice.unitsLoading' | translate }}</p>}
+              @if(unitError()){<div class="voice-error" role="status"><p>{{ 'voice.unitsError' | translate }}</p><button type="button" class="secondary" (click)="loadUnits()" [disabled]="unitLoading()||sending()">{{ 'voice.refresh' | translate }}</button></div>}
               <label for="voice-title">{{ 'voice.title' | translate }} <span aria-hidden="true">*</span></label><input id="voice-title" name="title" [(ngModel)]="draft.title" required maxlength="160" [disabled]="sending()" [placeholder]="'voice.titleHint' | translate" />
               <label for="voice-description">{{ 'voice.description' | translate }} <span aria-hidden="true">*</span></label><textarea id="voice-description" name="description" [(ngModel)]="draft.description" required minlength="10" maxlength="10000" rows="8" [disabled]="sending()" aria-describedby="voice-description-help" [placeholder]="'voice.descriptionHint' | translate"></textarea>
               <div class="field-help" id="voice-description-help"><span>{{ 'voice.minimum' | translate }}</span><span>{{ draft.description.length }} / 10000</span></div>
@@ -44,7 +49,7 @@ import { FeedbackDetail, FeedbackKind, FeedbackSummary, NextVoiceService } from 
           <aside class="voice-card voice-detail" [attr.aria-busy]="detailLoading()">
             @if (detailLoading()) { <p role="status">{{ 'voice.loading' | translate }}</p> }
             @if (detailError()) { <p class="voice-error" role="alert">{{ 'voice.detailError' | translate }}</p> }
-            @if (selected(); as record) { <span class="eyebrow">{{ record.trackingNumber }}</span><h2 #detailHeading tabindex="-1">{{ record.title }}</h2><span class="status-chip">{{ 'voice.received' | translate }}</span><dl><div><dt>{{ 'voice.kind' | translate }}</dt><dd>{{ 'voice.kind.' + record.kind | translate }}</dd></div><div><dt>{{ 'voice.created' | translate }}</dt><dd>{{ date(record.createdAt) }}</dd></div></dl><h3>{{ 'voice.description' | translate }}</h3><p class="description">{{ record.description }}</p><div class="timeline"><span aria-hidden="true">●</span><div><strong>{{ 'voice.received' | translate }}</strong><p>{{ 'voice.receivedHelp' | translate }}</p><time [attr.datetime]="record.createdAt">{{ date(record.createdAt) }}</time></div></div> }
+            @if (selected(); as record) { <span class="eyebrow">{{ record.trackingNumber }}</span><h2 #detailHeading tabindex="-1">{{ record.title }}</h2><span class="status-chip">{{ 'voice.received' | translate }}</span><dl><div><dt>{{ 'voice.kind' | translate }}</dt><dd>{{ 'voice.kind.' + record.kind | translate }}</dd></div><div><dt>{{ 'voice.created' | translate }}</dt><dd>{{ date(record.createdAt) }}</dd></div><div><dt>{{ 'voice.destination' | translate }}</dt><dd>{{ destination(record) }}</dd></div></dl><h3>{{ 'voice.description' | translate }}</h3><p class="description">{{ record.description }}</p><div class="timeline"><span aria-hidden="true">●</span><div><strong>{{ 'voice.received' | translate }}</strong><p>{{ 'voice.receivedHelp' | translate }}</p><time [attr.datetime]="record.createdAt">{{ date(record.createdAt) }}</time></div></div> }
             @else if (!detailLoading() && !detailError()) { <div class="detail-placeholder"><span aria-hidden="true">↖</span><h2>{{ 'voice.select' | translate }}</h2><p>{{ 'voice.selectHelp' | translate }}</p></div> }
           </aside>
         </div>
@@ -56,20 +61,37 @@ export class NextVoicePageComponent implements OnInit {
   private readonly api = inject(NextVoiceService);
   readonly i18n = inject(I18nService);
   readonly view = signal<'new'|'mine'>('new');
-  readonly kinds: FeedbackKind[] = ['PROBLEM','SUGGESTION','REQUEST','COMPLAINT','OBJECTION','OTHER'];
-  draft: { kind: FeedbackKind|''; title: string; description: string } = { kind: '', title: '', description: '' };
+  readonly kinds: FeedbackKind[] = ['PROBLEM','SUGGESTION','REQUEST','COMPLAINT','OBJECTION','APPRECIATION','THANKS','OTHER'];
+  draft: { kind: FeedbackKind|''; title: string; description: string; unitId:string } = { kind: '', title: '', description: '',unitId:'' };
+  readonly units=signal<RoutingUnit[]>([]);readonly unitLoading=signal(false);readonly unitError=signal(false);unitQuery='';
+  private readonly unitIndex=computed(()=>new Map(this.units().map(unit=>[unit.id,unit])));
   readonly sending = signal(false); readonly sendError = signal(false); readonly submitted = signal<FeedbackDetail|null>(null);
   readonly records = signal<FeedbackSummary[]>([]); readonly total = signal(0); readonly page = signal(0); readonly hasNext = signal(false);
   readonly loading = signal(false); readonly loadError = signal(false); readonly selected = signal<FeedbackDetail|null>(null);
   readonly detailLoading = signal(false); readonly detailError = signal(false);
   private readonly detailHeading = viewChild<ElementRef<HTMLElement>>('detailHeading');
   private lastPayload = ''; private lastKey = ''; private selection = 0;
-  ngOnInit() { this.load(); }
-  newFeedback() { this.submitted.set(null); this.draft={ kind:'', title:'', description:'' };this.sendError.set(false);this.view.set('new'); }
+  ngOnInit() { this.load();this.loadUnits(); }
+  newFeedback() { this.submitted.set(null); this.draft={ kind:'', title:'', description:'',unitId:'' };this.unitQuery='';this.lastPayload='';this.lastKey='';this.sendError.set(false);this.view.set('new'); }
   showMine() {this.view.set('mine');this.load();}
+  loadUnits(){
+    if(this.unitLoading())return;this.unitLoading.set(true);this.unitError.set(false);
+    this.api.units().pipe(finalize(()=>this.unitLoading.set(false))).subscribe({next:directory=>this.units.set(directory.units),error:()=>this.unitError.set(true)});
+  }
+  hasSelectedTarget(){return this.units().some(unit=>unit.id===this.draft.unitId&&unit.active&&unit.selectable);}
+  targets(){
+    const query=this.unitQuery.trim().toLocaleLowerCase(this.i18n.locale());
+    return this.units().filter(unit=>unit.active&&unit.selectable&&['UNIT','PROGRAM'].includes(unit.kind)&&(unit.id===this.draft.unitId||!query||this.unitPath(unit).toLocaleLowerCase(this.i18n.locale()).includes(query)));
+  }
+  unitPath(unit:RoutingUnit){
+    const byId=this.unitIndex();const parts=[unit.name];const seen=new Set([unit.id]);let parent=unit.parentId;
+    while(parent&&parts.length<32&&!seen.has(parent)){seen.add(parent);const row=byId.get(parent);if(!row)break;parts.unshift(row.name);parent=row.parentId;}return parts.join(' / ');
+  }
+  destination(record:FeedbackSummary){return record.destination?.type==='UNIT'?record.destination.unitName??this.i18n.translate('voice.unit'):this.i18n.translate('voice.centralPool');}
+
   submit(form: NgForm) {
     if (this.sending() || form.invalid || !this.draft.kind) return;
-    const payload={ kind:this.draft.kind, title:this.draft.title.trim(), description:this.draft.description.trim(), language:this.i18n.language() };
+    const payload={ kind:this.draft.kind, title:this.draft.title.trim(), description:this.draft.description.trim(), language:this.i18n.language(),unitId:this.draft.unitId||null };
     if (!payload.title || payload.description.length < 10) return;
     const fingerprint=JSON.stringify(payload);
     if (fingerprint!==this.lastPayload) {this.lastPayload=fingerprint;this.lastKey=crypto.randomUUID();}

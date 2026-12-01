@@ -4,15 +4,19 @@ import { ApiClient } from '../../core/http/api-client.service';
 import { SKIP_GLOBAL_ERROR_TOAST } from '../../core/http/api-error.interceptor';
 import { Observable } from 'rxjs';
 
-export type FeedbackKind = 'PROBLEM' | 'SUGGESTION' | 'REQUEST' | 'COMPLAINT' | 'OBJECTION' | 'OTHER';
-export interface FeedbackDraft { kind: FeedbackKind; title: string; description: string; language: string; }
-export interface FeedbackSummary { id: string; trackingNumber: string; kind: FeedbackKind; title: string; status: string; language: string; createdAt: string; }
+export type FeedbackKind = 'PROBLEM' | 'SUGGESTION' | 'REQUEST' | 'COMPLAINT' | 'OBJECTION' | 'OTHER' | 'APPRECIATION' | 'THANKS';
+export interface FeedbackDraft { kind: FeedbackKind; title: string; description: string; language: string; unitId?:string|null; }
+export interface FeedbackSummary { id: string; trackingNumber: string; kind: FeedbackKind; title: string; status: string; language: string; createdAt: string; destination?:FeedbackDestination; }
 export interface FeedbackDetail extends FeedbackSummary { description: string; }
 export interface FeedbackPage { items: FeedbackSummary[]; page: number; pageSize: number; total: number; hasNext: boolean; }
 
+export interface FeedbackDestination {type:'CENTRAL'|'UNIT';id:string;unitId:string|null;unitName:string|null;unitKind:string|null;}
+export interface RoutingUnit {id:string;name:string;parentId:string|null;kind:string;category:string;active:boolean;selectable:boolean;}
+export interface RoutingDirectory {institutionId:string;units:RoutingUnit[];}
 @Injectable({ providedIn: 'root' })
 export class NextVoiceService {
   private readonly api = inject(ApiClient);
+  units():Observable<RoutingDirectory> {return this.api.get<RoutingDirectory>('nextvoice/units',{context:this.context()});}
   list(page = 0): Observable<FeedbackPage> {
     return this.api.get<FeedbackPage>('nextvoice/feedback', { params: { page, size: 20 }, context: this.context() });
   }
