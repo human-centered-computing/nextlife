@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mapNextLifeToken } from './auth.service';
+import { AuthService, mapNextLifeToken } from './auth.service';
 
 describe('mapNextLifeToken', () => {
   it('maps NextID profile, groups and administrative roles', () => {
@@ -57,4 +57,20 @@ describe('mapNextLifeToken', () => {
     expect(user.roles).toContain('nextlog.security.view');
     expect(user.roles).toContain('nextlog.admin');
   });
+});
+
+describe('NextOrg exact realm permissions',()=>{
+ it('does not derive NextOrg privileges from administrator aliases, client roles or groups',()=>{
+  const user=mapNextLifeToken({sub:'reader',realm_access:{roles:['NEXTID_ADMIN']},groups:['/apps/nextorg/viewers'],resource_access:{nextorg:{roles:['delete']}}});
+  const context={userState:()=>user} as unknown as import('./auth.service').AuthService;
+  expect(AuthService.prototype.hasPermission.call(context,'nextorg.view')).toBe(false);
+  expect(AuthService.prototype.hasPermission.call(context,'nextorg.delete')).toBe(false);
+ });
+ it('requires each exact signed realm role separately',()=>{
+  const user=mapNextLifeToken({sub:'reader',realm_access:{roles:['nextorg.view','nextorg.deactivate']}});
+  const context={userState:()=>user} as unknown as import('./auth.service').AuthService;
+  expect(AuthService.prototype.hasPermission.call(context,'nextorg.view')).toBe(true);
+  expect(AuthService.prototype.hasPermission.call(context,'nextorg.deactivate')).toBe(true);
+  expect(AuthService.prototype.hasPermission.call(context,'nextorg.delete')).toBe(false);
+ });
 });
