@@ -2,6 +2,8 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
+**[Installation von GitHub](docs/DEPLOYMENT.de.md)** - NextCode central source / NextConfig institution configuration.
+
 > Implementierung und lokales Compose-Projekt verbleiben derzeit im Framework; Quellcodeübertragung und Validierung sind gesonderte Arbeiten. Dieses Repository belegt keine lauffähige Bereitstellung.
 >
 > [Quellspezifikation](https://github.com/human-centered-computing/nextlife-framework/blob/main/NextLife/README.de.md)
@@ -44,3 +46,7 @@ The responsible selector prefers the current assignment, then the original submi
 `/nextvoiceresponse` is a representative workspace of the NextVoice domain. Center manages registered NextID users under the exact `nextvoice.center.representatives` permission, plus Center view/institution scope. Active unit membership is a scoped resource authorization: it grants only that unit's currently assigned cases and support notes to Center, never institution-wide Center or identity-administrator access. Deactivation and reassignment are checked on each request. Support notes are CENTER-addressed and omitted from owner APIs. Other units' internal notes are not shown. Center retains user replies, assignment and final closure. V6 preserves membership state/version/audit and earlier case history. No email delivery is implied.
 
 Run the existing NextVoice API/UI and NextLife portal Docker services; this workspace does not require a separate database or identity service. Reproducible local acceptance is provided by NextConfig `scripts/check-nextvoice-response.py`.
+
+## NextAI-Verwaltungsintegration
+
+Die Seite `/nextai` verwaltet Providers, Models und Connections über die eigenständige NextAI-API. Lesen erfordert `nextai.view`, Änderungen und Tests `nextai.manage`, jeweils mit Institutionsbereich. Englisch, Türkisch, Deutsch und Arabisch nutzen die gemeinsame Sprachauswahl und arabisches RTL. Die bisherige Antwortassistenz bleibt erhalten. Betrieb und Gateway-Vertrag sind in der NextAI-Architektur dokumentiert.
