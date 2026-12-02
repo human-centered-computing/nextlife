@@ -2,6 +2,8 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
+**[Installation von GitHub](docs/DEPLOYMENT.de.md)** - NextCode central source / NextConfig institution configuration.
+
 > Implementierung und lokales Compose-Projekt verbleiben derzeit im Framework; Quellcodeübertragung und Validierung sind gesonderte Arbeiten. Dieses Repository belegt keine lauffähige Bereitstellung.
 >
 > [Quellspezifikation](https://github.com/human-centered-computing/nextlife-framework/blob/main/NextLife/README.de.md)

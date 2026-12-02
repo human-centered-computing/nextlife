@@ -2,6 +2,8 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
+**[Deployment guide](docs/DEPLOYMENT.ar.md)** - NextCode central source / NextConfig institution configuration.
+
 > يبقى التنفيذ ومشروع Compose المحلي حاليًا في إطار العمل؛ ويُعد نقل المصدر والتحقق منه عملاً منفصلاً. لا يدّعي هذا المستودع وجود نشر عامل.
 >
 > [المواصفات المصدرية](https://github.com/human-centered-computing/nextlife-framework/blob/main/NextLife/README.ar.md)
