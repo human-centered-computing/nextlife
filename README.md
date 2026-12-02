@@ -2,6 +2,8 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
+**[Deployment from GitHub](docs/DEPLOYMENT.md)** - NextCode central source / NextConfig institution configuration.
+
 > Product source and Docker packaging now live in this repository. Harran deployment configuration is loaded from NextConfig; Framework owns the specification. Local domain validation is recorded in the deployment runbook.
 >
 > [Source specification](https://github.com/human-centered-computing/nextlife-framework/blob/main/NextLife/README.md)
