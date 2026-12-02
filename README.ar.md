@@ -44,3 +44,7 @@ The responsible selector prefers the current assignment, then the original submi
 `/nextvoiceresponse` is a representative workspace of the NextVoice domain. Center manages registered NextID users under the exact `nextvoice.center.representatives` permission, plus Center view/institution scope. Active unit membership is a scoped resource authorization: it grants only that unit's currently assigned cases and support notes to Center, never institution-wide Center or identity-administrator access. Deactivation and reassignment are checked on each request. Support notes are CENTER-addressed and omitted from owner APIs. Other units' internal notes are not shown. Center retains user replies, assignment and final closure. V6 preserves membership state/version/audit and earlier case history. No email delivery is implied.
 
 Run the existing NextVoice API/UI and NextLife portal Docker services; this workspace does not require a separate database or identity service. Reproducible local acceptance is provided by NextConfig `scripts/check-nextvoice-response.py`.
+
+## تكامل إدارة NextAI
+
+تدير صفحة `/nextai` أقسام Providers وModels وConnections عبر واجهة NextAI المستقلة. تتطلب القراءة `nextai.view` والتعديلات والاختبارات `nextai.manage` مع نطاق المؤسسة. تستخدم اللغات الإنجليزية والتركية والألمانية والعربية محدد اللغة المشترك واتجاه RTL للعربية. حُفظت مساعدة الرد الحالية. توجد تعليمات التشغيل وعقد البوابة في وثيقة معمارية NextAI.
