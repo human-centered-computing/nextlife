@@ -1,3 +1,4 @@
+import { APP_CONFIG } from '../../core/config/app-config';
 import { Component, ElementRef, HostListener, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -122,25 +123,25 @@ import { LanguageSwitcherComponent } from '../../shared/ui/language-switcher/lan
           type="button"
           class="action-button notification-action"
           [class.active]="layout.rightPanelMode() === 'notifications'"
-          aria-label="12 bildirim"
+          [attr.aria-label]="'topbar.notifications' | translate"
           [attr.title]="'topbar.notifications' | translate"
           (click)="layout.openRightPanel('notifications')"
         >
           <span class="action-icon" aria-hidden="true">!</span>
           <span class="action-label">{{ 'topbar.notifications' | translate }}</span>
-          <span class="action-badge">12</span>
+          @if(demo){<span class="action-badge">12</span>}
         </button>
         <button
           type="button"
           class="action-button message-action"
           [class.active]="layout.rightPanelMode() === 'messages'"
-          aria-label="5 mesaj"
+          [attr.aria-label]="'topbar.messages' | translate"
           [attr.title]="'topbar.messages' | translate"
           (click)="layout.openRightPanel('messages')"
         >
           <span class="action-icon" aria-hidden="true">✉</span>
           <span class="action-label">{{ 'topbar.messages' | translate }}</span>
-          <span class="action-badge">5</span>
+          @if(demo){<span class="action-badge">5</span>}
         </button>
         <div class="profile-menu">
           <button
@@ -181,6 +182,7 @@ import { LanguageSwitcherComponent } from '../../shared/ui/language-switcher/lan
   `
 })
 export class TopbarComponent {
+  readonly demo = inject(APP_CONFIG).features.localUser;
   readonly portal = inject(ModuleRegistryService);
   readonly layout = inject(LayoutStateService);
   readonly auth = inject(AuthService);

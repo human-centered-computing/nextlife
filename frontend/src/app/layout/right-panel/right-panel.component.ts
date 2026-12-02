@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { I18nService } from '../../core/i18n/i18n.service';
 import { APP_CONFIG } from '../../core/config/app-config';
 import { RouterLink } from '@angular/router';
 import { LayoutStateService } from '../../core/layout/layout-state.service';
@@ -12,9 +13,9 @@ import { LayoutStateService } from '../../core/layout/layout-state.service';
       <section class="side-card notification-card">
         <header>
           <nav>
-            <button type="button" [class.active]="layout.rightPanelMode() === 'notifications'" (click)="layout.openRightPanel('notifications')">Bildirimler <span>12</span></button>
+            <button type="button" [class.active]="layout.rightPanelMode() === 'notifications'" (click)="layout.openRightPanel('notifications')">Bildirimler @if(demo){<span>12</span>}</button>
             <button type="button" [class.active]="layout.rightPanelMode() === 'messages'" (click)="layout.openRightPanel('messages')">Mesajlar <span>Aktif</span></button>
-            <button type="button" [class.active]="layout.rightPanelMode() === 'tasks'" (click)="layout.openRightPanel('tasks')">Görevler <span>3</span></button>
+            <button type="button" [class.active]="layout.rightPanelMode() === 'tasks'" (click)="layout.openRightPanel('tasks')">Görevler @if(demo){<span>3</span>}</button>
           </nav>
         </header>
 
@@ -43,11 +44,11 @@ import { LayoutStateService } from '../../core/layout/layout-state.service';
             </section>
           }
           @case ('tasks') {
-            <ul class="compact-list">
+            @if(demo){<ul class="compact-list">
               <li><i class="dot teal"></i><b>NextLog ekranını incele</b><small>Bugün</small></li>
               <li><i class="dot amber"></i><b>Yetki matrisini tamamla</b><small>Bekleyen</small></li>
               <li><i class="dot blue"></i><b>Dashboard testini yap</b><small>Yeni</small></li>
-            </ul>
+            </ul>}@else{<p class="help-box">{{ taskMessage() }}</p>}
           }
           @case ('help') {
             <div class="help-box">
@@ -58,12 +59,12 @@ import { LayoutStateService } from '../../core/layout/layout-state.service';
             </div>
           }
           @default {
-            <ul class="compact-list">
+            @if(demo){<ul class="compact-list">
               <li><i class="dot red"></i><b>Kritik hata oluştu</b><small>NextLog servisinde bağlantı hatası oluştu.</small><time>2 dk önce</time></li>
               <li><i class="dot amber"></i><b>Rol talebi bekliyor</b><small>Proje Yöneticisi rolü için yeni talep onayınızı bekliyor.</small><time>15 dk önce</time></li>
               <li><i class="dot green"></i><b>Görev tamamlandı</b><small>Aylık rapor hazırlama görevi tamamlandı.</small><time>1 saat önce</time></li>
               <li><i class="dot blue"></i><b>Yeni mesajınız var</b><small>Ahmet Yılmaz size yeni bir mesaj gönderdi.</small><time>2 saat önce</time></li>
-            </ul>
+            </ul>}@else{<div class="help-box"><p>{{ statusMessage() }}</p><a routerLink="/nextlog">NextLog →</a></div>}
           }
         }
       </section>
@@ -78,6 +79,11 @@ import { LayoutStateService } from '../../core/layout/layout-state.service';
   `
 })
 export class RightPanelComponent {
+  readonly demo = inject(APP_CONFIG).features.localUser;
+  readonly i18n = inject(I18nService);
+  statusMessage(){return {en:'Notifications are not connected. Open NextLog for live system events.',tr:'Bildirim akışı bağlı değil. Canlı sistem kayıtları için NextLog’u açın.',de:'Benachrichtigungen sind nicht verbunden. Aktuelle Systemereignisse finden Sie in NextLog.',ar:'الإشعارات غير متصلة. افتح NextLog لعرض أحداث النظام الفعلية.'}[this.i18n.language()];}
+  taskMessage(){return {en:'The task feed is not connected.',tr:'Görev akışı bağlı değil.',de:'Der Aufgabenfeed ist nicht verbunden.',ar:'موجز المهام غير متصل.'}[this.i18n.language()];}
+
   readonly layout = inject(LayoutStateService);
   readonly nextMessageUrl = inject(APP_CONFIG).links?.['nextmessage'] ?? '';
 }
