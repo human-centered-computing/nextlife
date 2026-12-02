@@ -58,7 +58,9 @@ const modules = [
 
 const moduleRoutes: Routes = modules.filter((module) => !moduleId || module.path === moduleId).map((module) => ({
   path: module.path,
-  loadComponent: module.path === 'nextai'
+  loadComponent: module.path === 'nextcontribution'
+    ? () => import('./features/nextcontribution/nextcontribution-page.component').then(m => m.NextContributionPageComponent)
+    : module.path === 'nextai'
     ? () => import('./features/nextai/nextai-page.component').then((m) => m.NextAIPageComponent)
     : module.path === 'nextproject'
     ? () => import('./features/nextproject/nextproject-page.component').then((m) => m.NextProjectPageComponent)
