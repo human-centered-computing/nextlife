@@ -3,7 +3,7 @@
 [English](DEPLOYMENT.md) · [Türkçe](DEPLOYMENT.tr.md) · [Deutsch](DEPLOYMENT.de.md) · [العربية](DEPLOYMENT.ar.md)
 
 Status: local deployment preparation and configuration validation, not a new production-server acceptance.
-The base installation below uses committed sources; ongoing Gemini work is not included automatically.
+The base installation below uses committed sources; changes made after the frozen source revision are not included automatically.
 Run commands in Bash on Linux, macOS or Windows WSL2. Start from an empty parent directory for the clones.
 
 ## What belongs where
@@ -243,4 +243,4 @@ Validation for this change: central-source resolver tests, fresh temporary-direc
 model/override checks, JSON/Python checks and preserved integration settings. Existing local login/menu/Git
 continuity evidence is in VALIDATION.md. A complete fresh Keycloak build and remote production rollout were
 not repeated; those remain acceptance work for the destination machine. AI assistance: Codex prepared the
-runbook and deployment support; ongoing Gemini product changes remain separate.
+runbook and deployment support; completed Gemini changes are included in the saved source; later work remains separate.

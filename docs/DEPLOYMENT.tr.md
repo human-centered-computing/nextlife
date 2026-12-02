@@ -2,7 +2,7 @@
 
 [English](DEPLOYMENT.md) · [Türkçe](DEPLOYMENT.tr.md) · [Deutsch](DEPLOYMENT.de.md) · [العربية](DEPLOYMENT.ar.md)
 
-Bu rehber GitHub’a kaydedilmiş kaynaklarla yerel temel kurulum içindir. Gemini’nin devam eden değişiklikleri
+Bu rehber GitHub’a kaydedilmiş kaynaklarla yerel temel kurulum içindir. Sabit commit sonrasındaki yeni değişiklikler
 kendiliğinden dahil olmaz. Uzak sunucuya kurulum ve üretim kabulü ayrıca yapılmalıdır. Komutlar Bash içindir;
 Windows’ta Docker bağlantısı açık WSL2 kullanın. İşlemlere iki deponun yan yana klonlanacağı boş bir dizinde başlayın.
 
