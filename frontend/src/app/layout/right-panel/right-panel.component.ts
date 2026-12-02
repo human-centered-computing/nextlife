@@ -1,7 +1,8 @@
+import { supportModuleId, SUPPORT_HANDOFF_TEXT } from '../../features/nextsupport/support-handoff';
 import { Component, inject } from '@angular/core';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { APP_CONFIG } from '../../core/config/app-config';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { LayoutStateService } from '../../core/layout/layout-state.service';
 
 @Component({
@@ -55,7 +56,7 @@ import { LayoutStateService } from '../../core/layout/layout-state.service';
               <h3>Hızlı Yardım</h3>
               <a>Kullanım kılavuzu <span>→</span></a>
               <a>Sıkça sorulan sorular <span>→</span></a>
-              <a routerLink="/nextsupport">Destek talebi oluştur <span>→</span></a>
+              @if(config.moduleId){<a [href]="reportUrl()">{{ reportText().title }} <span>→</span></a>}@else{<a routerLink="/nextsupport" [queryParams]="reportQuery()">{{ reportText().title }} <span>→</span></a>}
             </div>
           }
           @default {
@@ -73,12 +74,18 @@ import { LayoutStateService } from '../../core/layout/layout-state.service';
         <h3>Hızlı Yardım</h3>
         <a><span>📄</span><b>Kullanım kılavuzu</b><small>Platform kullanım dokümantasyonu</small><em>›</em></a>
         <a><span>💡</span><b>Sıkça sorulan sorular</b><small>Merak edilen sorulara hızlı cevaplar</small><em>›</em></a>
-        <a routerLink="/nextsupport"><span>💬</span><b>Destek talebi oluştur</b><small>Destek ekibine talep iletin</small><em>›</em></a>
+        @if(config.moduleId){<a [href]="reportUrl()"><span>💬</span><b>{{ reportText().title }}</b><small>{{ reportText().hint }}</small><em>›</em></a>}@else{<a routerLink="/nextsupport" [queryParams]="reportQuery()"><span>💬</span><b>{{ reportText().title }}</b><small>{{ reportText().hint }}</small><em>›</em></a>}
       </section>
     </aside>
   `
 })
 export class RightPanelComponent {
+  readonly config=inject(APP_CONFIG);
+  private readonly router=inject(Router);
+  reportText(){return SUPPORT_HANDOFF_TEXT[this.i18n.language()];}
+  reportQuery(){return {module:supportModuleId(this.router.url,this.config.moduleId),kind:'software-error'};}
+  reportUrl(){const url=new URL('/nextsupport',this.config.portalHomeUrl||window.location.origin);for(const [key,value] of Object.entries(this.reportQuery()))url.searchParams.set(key,value);return url.href;}
+
   readonly demo = inject(APP_CONFIG).features.localUser;
   readonly i18n = inject(I18nService);
   statusMessage(){return {en:'Notifications are not connected. Open NextLog for live system events.',tr:'Bildirim akışı bağlı değil. Canlı sistem kayıtları için NextLog’u açın.',de:'Benachrichtigungen sind nicht verbunden. Aktuelle Systemereignisse finden Sie in NextLog.',ar:'الإشعارات غير متصلة. افتح NextLog لعرض أحداث النظام الفعلية.'}[this.i18n.language()];}

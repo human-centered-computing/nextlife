@@ -1,7 +1,11 @@
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { I18nService } from '../../core/i18n/i18n.service';
+import { SUPPORT_HANDOFF_TEXT } from './support-handoff';
 import { DatePipe } from '@angular/common';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { forkJoin } from 'rxjs';
+import { combineLatest, forkJoin } from 'rxjs';
 import { PageHeaderComponent } from '../../shared/ui/page-header/page-header.component';
 import { StatusBadgeComponent } from '../../shared/ui/status-badge/status-badge.component';
 import { SupportCatalogItem, SupportPriority, SupportStatus, SupportTicket, SupportTicketDetail } from './nextsupport.models';
@@ -30,7 +34,9 @@ import { NextSupportService } from './nextsupport.service';
 
       <section class="support-workspace">
         <aside class="support-create">
-          <h2>Yeni talep</h2>
+          <h2>{{ softwareErrorMode() ? reportText().title : 'Yeni talep' }}</h2>
+          @if(softwareErrorMode()){<p role="status">{{ reportText().context }}: <strong>{{ draft.service }}</strong></p>}
+          @if(contextNotice()){<p role="alert">{{ contextNotice() }}</p>}
           <form (ngSubmit)="create()">
             <label>Başlık <input name="title" [(ngModel)]="draft.title" required maxlength="180"></label>
             <label>Kategori
@@ -55,8 +61,8 @@ import { NextSupportService } from './nextsupport.service';
                 <option value="P4_LOW">P4 Düşük</option>
               </select>
             </label>
-            <label>Açıklama <textarea name="description" [(ngModel)]="draft.description" required rows="5"></textarea></label>
-            <button type="submit" [disabled]="loading()">Talep aç</button>
+            <label>Açıklama <textarea name="description" [(ngModel)]="draft.description" required rows="5" [placeholder]="softwareErrorMode() ? reportPlaceholder() : ''"></textarea></label>
+            <button type="submit" [disabled]="loading()">{{ softwareErrorMode() ? reportText().submit : 'Talep aç' }}</button>
           </form>
         </aside>
 
@@ -185,6 +191,22 @@ import { NextSupportService } from './nextsupport.service';
 })
 export class NextSupportPageComponent implements OnInit {
   private readonly api = inject(NextSupportService);
+  private readonly route=inject(ActivatedRoute);
+  private readonly destroyRef=inject(DestroyRef);
+  private readonly i18n=inject(I18nService);
+  readonly softwareErrorMode=signal(false);
+  readonly contextNotice=signal('');
+  private catalogLoaded=false;
+  reportText(){return SUPPORT_HANDOFF_TEXT[this.i18n.language()];}
+  reportPlaceholder(){const t=this.reportText();return t.steps+':\n1.\n\n'+t.expected+':\n\n'+t.actual+':\n\n'+t.environment+':';}
+  applyReportContext(params:ParamMap){
+    const module=params.get('module');
+    if(params.get('kind')!=='software-error'||!module)return;
+    const service=this.services().find(s=>s.code.toLowerCase()===module.toLowerCase());
+    if(!service||!this.categories().some(c=>c.code==='TECHNICAL_INCIDENT')){this.contextNotice.set(this.reportText().invalid);return;}
+    if((this.draft.title.trim()||this.draft.description.trim())&&this.draft.service!==service.code){this.contextNotice.set(this.reportText().pending);return;}
+    this.contextNotice.set('');this.softwareErrorMode.set(true);this.draft.service=service.code;this.draft.category='TECHNICAL_INCIDENT';
+  }
 
   readonly categories = signal<SupportCatalogItem[]>([]);
   readonly services = signal<SupportCatalogItem[]>([]);
@@ -208,11 +230,10 @@ export class NextSupportPageComponent implements OnInit {
   readonly openCount = computed(() => this.dashboard().openCount);
 
   ngOnInit(): void {
-    forkJoin({ categories: this.api.categories(), services: this.api.services() }).subscribe(({ categories, services }) => {
-      this.categories.set(categories);
-      this.services.set(services);
-      this.draft.category = categories[0]?.code ?? this.draft.category;
-      this.draft.service = services[0]?.code ?? this.draft.service;
+    combineLatest([forkJoin({ categories: this.api.categories(), services: this.api.services() }),this.route.queryParamMap]).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(([{categories,services},params])=>{
+      this.categories.set(categories);this.services.set(services);
+      if(!this.catalogLoaded){this.draft.category=categories[0]?.code??this.draft.category;this.draft.service=services[0]?.code??this.draft.service;this.catalogLoaded=true;}
+      this.applyReportContext(params);
     });
     this.refresh();
   }
