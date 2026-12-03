@@ -58,7 +58,9 @@ const modules = [
 
 const moduleRoutes: Routes = modules.filter((module) => !moduleId || module.path === moduleId).map((module) => ({
   path: module.path,
-  loadComponent: module.path === 'nextcontribution'
+  loadComponent: module.path === 'nextnotify'
+    ? () => import('./features/nextnotify/nextnotify-page.component').then(m => m.NextNotifyPageComponent)
+    : module.path === 'nextcontribution'
     ? () => import('./features/nextcontribution/nextcontribution-page.component').then(m => m.NextContributionPageComponent)
     : module.path === 'nextai'
     ? () => import('./features/nextai/nextai-page.component').then((m) => m.NextAIPageComponent)

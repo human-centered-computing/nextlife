@@ -16,6 +16,7 @@ server {
  location /api/nextorg/ { set $upstream ${NEXTORG_API_URL}; proxy_pass $upstream; }
  location /api/nextvoice/ { set $upstream ${NEXTVOICE_API_URL}; proxy_pass $upstream; }
  location /api/nextrole/ { set $upstream ${NEXTROLE_API_URL}; proxy_pass $upstream; }
+ location /api/nextnotify/ { set $upstream ${NEXTNOTIFY_API_URL}; proxy_pass $upstream; }
  location /api/nextsupport/ { set $upstream ${NEXTSUPPORT_API_URL}; proxy_pass $upstream; }
  location /api/nextlog/ { set $upstream ${NEXTLOG_API_URL}; rewrite ^/api/nextlog/(.*)$ /api/$1 break; proxy_pass $upstream; }
  location / { try_files $uri $uri/ /index.html; }

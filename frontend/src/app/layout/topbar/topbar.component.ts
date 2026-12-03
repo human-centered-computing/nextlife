@@ -1,3 +1,4 @@
+import { NextNotifyService } from '../../features/nextnotify/nextnotify.service';
 import { APP_CONFIG } from '../../core/config/app-config';
 import { Component, ElementRef, HostListener, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -129,7 +130,7 @@ import { LanguageSwitcherComponent } from '../../shared/ui/language-switcher/lan
         >
           <span class="action-icon" aria-hidden="true">!</span>
           <span class="action-label">{{ 'topbar.notifications' | translate }}</span>
-          @if(demo){<span class="action-badge">12</span>}
+          @if(notify.unread(); as count){<span class="action-badge" aria-live="polite">{{count}}</span>}
         </button>
         <button
           type="button"
@@ -182,6 +183,7 @@ import { LanguageSwitcherComponent } from '../../shared/ui/language-switcher/lan
   `
 })
 export class TopbarComponent {
+  readonly notify = inject(NextNotifyService);
   readonly demo = inject(APP_CONFIG).features.localUser;
   readonly portal = inject(ModuleRegistryService);
   readonly layout = inject(LayoutStateService);

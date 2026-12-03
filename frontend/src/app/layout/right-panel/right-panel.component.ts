@@ -1,3 +1,5 @@
+import { NotificationDrawerComponent } from '../../features/nextnotify/notification-drawer.component';
+import { NextNotifyService } from '../../features/nextnotify/nextnotify.service';
 import { supportModuleId, SUPPORT_HANDOFF_TEXT } from '../../features/nextsupport/support-handoff';
 import { Component, inject } from '@angular/core';
 import { I18nService } from '../../core/i18n/i18n.service';
@@ -8,13 +10,13 @@ import { LayoutStateService } from '../../core/layout/layout-state.service';
 @Component({
   selector: 'nl-right-panel',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, NotificationDrawerComponent],
   template: `
     <aside class="nl-right-panel">
       <section class="side-card notification-card">
         <header>
           <nav>
-            <button type="button" [class.active]="layout.rightPanelMode() === 'notifications'" (click)="layout.openRightPanel('notifications')">Bildirimler @if(demo){<span>12</span>}</button>
+            <button type="button" [class.active]="layout.rightPanelMode() === 'notifications'" (click)="layout.openRightPanel('notifications')">{{i18n.translate('topbar.notifications')}} @if(notify.unread();as count){<span>{{count}}</span>}</button>
             <button type="button" [class.active]="layout.rightPanelMode() === 'messages'" (click)="layout.openRightPanel('messages')">Mesajlar <span>Aktif</span></button>
             <button type="button" [class.active]="layout.rightPanelMode() === 'tasks'" (click)="layout.openRightPanel('tasks')">Görevler @if(demo){<span>3</span>}</button>
           </nav>
@@ -59,14 +61,7 @@ import { LayoutStateService } from '../../core/layout/layout-state.service';
               @if(config.moduleId){<a [href]="reportUrl()">{{ reportText().title }} <span>→</span></a>}@else{<a routerLink="/nextsupport" [queryParams]="reportQuery()">{{ reportText().title }} <span>→</span></a>}
             </div>
           }
-          @default {
-            @if(demo){<ul class="compact-list">
-              <li><i class="dot red"></i><b>Kritik hata oluştu</b><small>NextLog servisinde bağlantı hatası oluştu.</small><time>2 dk önce</time></li>
-              <li><i class="dot amber"></i><b>Rol talebi bekliyor</b><small>Proje Yöneticisi rolü için yeni talep onayınızı bekliyor.</small><time>15 dk önce</time></li>
-              <li><i class="dot green"></i><b>Görev tamamlandı</b><small>Aylık rapor hazırlama görevi tamamlandı.</small><time>1 saat önce</time></li>
-              <li><i class="dot blue"></i><b>Yeni mesajınız var</b><small>Ahmet Yılmaz size yeni bir mesaj gönderdi.</small><time>2 saat önce</time></li>
-            </ul>}@else{<div class="help-box"><p>{{ statusMessage() }}</p><a routerLink="/nextlog">NextLog →</a></div>}
-          }
+          @default { <nl-notification-drawer /> }
         }
       </section>
 
@@ -80,6 +75,7 @@ import { LayoutStateService } from '../../core/layout/layout-state.service';
   `
 })
 export class RightPanelComponent {
+  readonly notify = inject(NextNotifyService);
   readonly config=inject(APP_CONFIG);
   private readonly router=inject(Router);
   reportText(){return SUPPORT_HANDOFF_TEXT[this.i18n.language()];}

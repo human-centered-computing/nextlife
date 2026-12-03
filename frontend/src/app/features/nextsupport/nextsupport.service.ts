@@ -19,8 +19,8 @@ export class NextSupportService {
     return this.api.get(`${this.root}/tickets`, { params });
   }
 
-  ticket(ticketNo: string): Observable<SupportTicketDetail> {
-    return this.api.get(`${this.root}/tickets/${ticketNo}`);
+  ticket(ticketNo: string, notification?: string): Observable<SupportTicketDetail & {notificationReceipt?:string}> {
+    return this.api.get(`${this.root}/tickets/${encodeURIComponent(ticketNo)}`, {params:{notification}});
   }
 
   createTicket(request: SupportTicketCreateRequest): Observable<SupportTicket> {
