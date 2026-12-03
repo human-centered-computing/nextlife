@@ -1,4 +1,4 @@
-import { Injectable, DestroyRef, effect, inject, signal } from '@angular/core';
+import { Injectable, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/http/api-client.service';
 import { AuthService } from '../../core/auth/auth.service';
@@ -20,7 +20,8 @@ export class NextNotifyService {
   constructor(){
     const timer=setInterval(()=>void this.refresh(),15000);
     const focus=()=>void this.refresh();window.addEventListener('focus',focus);
-    effect(()=>{this.auth.user();this.generation++;this.unread.set(null);this.recent.set([]);void this.refresh();});
+    const identity=computed(()=>this.auth.user()?.id??null);
+    effect(()=>{identity();untracked(()=>{this.generation++;this.unread.set(null);this.recent.set([]);void this.refresh();});});
     inject(DestroyRef).onDestroy(()=>{clearInterval(timer);window.removeEventListener('focus',focus);});
   }
   async refresh(){

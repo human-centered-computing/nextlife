@@ -1,3 +1,4 @@
+import { NextNotifyService } from '../nextnotify/nextnotify.service';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { BehaviorSubject, Subject, of } from 'rxjs';
@@ -12,7 +13,7 @@ describe('module software-error handoff',()=>{
  beforeEach(()=>{
   localStorage.clear();categories=new Subject();services=new Subject();params=new BehaviorSubject(convertToParamMap({module:'nextlog',kind:'software-error'}));
   const api={categories:()=>categories,services:()=>services,tickets:()=>of({items:[]}),dashboard:()=>of({openCount:0,byStatus:[],byPriority:[]})};
-  TestBed.configureTestingModule({providers:[{provide:NextSupportService,useValue:api},{provide:ActivatedRoute,useValue:{queryParamMap:params}}]});
+  TestBed.configureTestingModule({providers:[{provide:NextSupportService,useValue:api},{provide:NextNotifyService,useValue:{acknowledge:vi.fn().mockResolvedValue(undefined)}},{provide:ActivatedRoute,useValue:{queryParamMap:params,snapshot:{get queryParamMap(){return params.value;}}}}]});
   page=TestBed.runInInjectionContext(()=>new NextSupportPageComponent());page.ngOnInit();
  });
  afterEach(()=>{TestBed.resetTestingModule();localStorage.clear();});
