@@ -1,3 +1,5 @@
+> Frontend development has moved to [NextDesign](https://github.com/human-centered-computing/nextdesign). This directory is retained as migration history. Production Docker builds consume the central NextDesign image; edit `nextdesign/platform/src` for application screens and `nextdesign/src` / `packages` for the shared shell and design system.
+
 # NextLife Angular interface
 
 This source was migrated from the user-owned NextLife working copy. The same reusable interface is packaged independently for the portal and each implemented module; runtime configuration selects the module entry and client ID before routes are initialized.
