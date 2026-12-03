@@ -4,7 +4,10 @@
     "ui": {
       "build": {
         "context": ".",
-        "dockerfile": "Dockerfile"
+        "dockerfile": "Dockerfile",
+        "args": {
+          "NEXTDESIGN_IMAGE": "${NEXTDESIGN_IMAGE:-hcc/nextdesign-ui:local}"
+        }
       },
       "image": "hcc/nextlife-ui:local",
       "ports": [

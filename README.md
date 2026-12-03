@@ -1,3 +1,5 @@
+> Frontend implementation is maintained in [NextDesign](https://github.com/human-centered-computing/nextdesign). This product consumes its versioned image; institution settings remain in NextConfig.
+
 # NextLife application shell
 
 [English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
