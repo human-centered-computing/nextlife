@@ -39,9 +39,9 @@ Bu bölüm yayın ve katılım planını açıklar. Otomatik takip veya yayın h
 
 ### Geri bildirimden insan faydasına
 
-Bu akış NextVoice’ta insan deneyimiyle başlar. NextProject’te ön proje hazırlanır; NextAgora’da belirsizlikler netleştirilir. İsteğe bağlı senaryo sınamasından sonra yol haritası, tam proje ve geliştirme gelir. Kullanımdan sonra NextVoice yeniden dinler; NextResult etkiyi değerlendirir, NextReport sonuçları paylaşır.
+Bu akış NextVoice’ta insan deneyimiyle başlar. NextProject’te ön proje hazırlanır; NextAgora’da belirsizlikler netleştirilir. İsteğe bağlı senaryo sınamasından sonra yol haritası, tam proje ve geliştirme gelir. Kullanımdan sonra NextVoice yeniden dinler; NextResult etkiyi değerlendirir, NextReport sonuçları paylaşır ve bulguları yeniden tartışmak üzere NextAgora’ya taşır.
 
-![NextVoice ile başlayıp NextReport’ta tamamlanan on adım; ön projeye koşullu kanıt desteği ve NextCouncil notu.](docs/images/feedback-lifecycle-tr.svg)
+![NextVoice ile başlayan on adım, NextReport’tan NextAgora’ya dönüş oku, ön projeye koşullu kanıt desteği ve NextCouncil notu.](docs/images/feedback-lifecycle-tr.svg)
 
 Her iki akışta da [NextLife’ın İnsan Konseyi](https://github.com/human-centered-computing/nextcouncil/blob/main/README.tr.md) gerektiğinde bağımsız insan incelemesi yapabilir. Onay gereken yerde kararı yetkili insanlar verir. Bu, her adımda zorunlu bir onay kapısı değildir.
 
