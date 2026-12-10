@@ -39,7 +39,13 @@ Bu bölüm yayın ve katılım planını açıklar. Otomatik takip veya yayın h
 
 ### Geri bildirimden insan faydasına
 
-Bu akış NextVoice’ta insan deneyimiyle başlar. NextProject’te ön proje hazırlanır; NextAgora’da belirsizlikler netleştirilir. İsteğe bağlı senaryo sınamasından sonra yol haritası, tam proje ve geliştirme gelir. Kullanımdan sonra NextVoice yeniden dinler; NextResult etkiyi değerlendirir, NextReport sonuçları paylaşır ve bulguları yeniden tartışmak üzere NextAgora’ya taşır.
+NextVoice’a gelen bir geri bildirim, ihtiyaca göre üç sonuçtan birine yol açar:
+
+1. **Bilgilendirme:** Bir soruyu yanıtla, mevcut bilgiyi paylaş veya kişiyi doğru kaynağa yönlendir.
+2. **Süreç:** Konu tek bir yanıtla kapanmıyorsa ilgili birime yönlendir; sorumluyu ve izlenecek adımları belirle.
+3. **Dönüşüm projesi:** Kalıcı bir değişiklik gerekiyorsa ihtiyacı NextProject’te ön proje olarak çerçevele ve belirsizlikleri NextAgora’da tartışmaya aç.
+
+Aşağıdaki şema üçüncü yolu gösterir. İsteğe bağlı senaryo sınamasından sonra yol haritası, tam proje ve sürekli geliştirme gelir. NextVoice yeniden dinler; NextResult insan üzerindeki etkiyi değerlendirir. NextReport sonuçları paylaşır ve bulguları yeniden tartışmak üzere NextAgora’ya taşır.
 
 ![NextVoice ile başlayan on adım, NextReport’tan NextAgora’ya dönüş oku, ön projeye koşullu kanıt desteği ve NextCouncil notu.](docs/images/feedback-lifecycle-tr.svg)
 

@@ -50,6 +50,16 @@ This is a publishing and participation plan. Automated monitoring and posting ar
 
 This is a working model, not a claim that all connections are live.
 
+### From feedback to human benefit
+
+Feedback received through NextVoice can lead to one of three outcomes:
+
+1. **Information:** Answer a question, share existing information, or direct the person to the right resource.
+2. **Process:** If an answer alone does not resolve the issue, route it to the relevant team and define who is responsible and what happens next.
+3. **Transformation project:** If lasting change is needed, use NextProject to frame the need as a preliminary project and bring open questions to NextAgora for discussion.
+
+Only the third route enters the project lifecycle.
+
 ## The application shell and the Framework
 
 [NextLife Framework](https://github.com/human-centered-computing/nextlife-framework) defines the technical architecture. This repository is the shared application shell; the [Dockerfile](Dockerfile) consumes a versioned NextDesign image. Modules retain their own repositories and lifecycles.

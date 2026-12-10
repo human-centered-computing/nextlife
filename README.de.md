@@ -39,6 +39,16 @@ NextLife ist der öffentliche Ort, an dem man Arbeiten, Abläufe und belegten Nu
 
 Das Zielbild ist kein Nachweis einer durchgängig aktiven Integration.
 
+### Von der Rückmeldung zum Nutzen für Menschen
+
+Eine Rückmeldung über NextVoice kann je nach Bedarf zu einem von drei Ergebnissen führen:
+
+1. **Information:** Eine Frage beantworten, vorhandene Informationen teilen oder auf die passende Anlaufstelle verweisen.
+2. **Prozess:** Wenn eine Antwort allein nicht ausreicht, das Anliegen an die zuständige Stelle weiterleiten und Zuständigkeit sowie nächste Schritte festlegen.
+3. **Transformationsprojekt:** Wenn eine dauerhafte Veränderung nötig ist, den Bedarf in NextProject als Vorprojekt beschreiben und offene Fragen in NextAgora zur Diskussion stellen.
+
+Nur der dritte Weg führt in den Projektlebenszyklus.
+
 ## Anwendungshülle und Framework
 
 Das Frontend entsteht in [NextDesign](https://github.com/human-centered-computing/nextdesign). Dieses Repository paketiert die gemeinsame Anwendungshülle, [NextLife Framework](https://github.com/human-centered-computing/nextlife-framework) beschreibt die technische Architektur; NextConfig enthält die institutionsbezogene Konfiguration.
