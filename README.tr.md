@@ -37,6 +37,14 @@ Bu bölüm yayın ve katılım planını açıklar. Otomatik takip veya yayın h
 
 ![Next Agora’dan Next Report’a sekiz adım, ana dönüş oku ve koşullu Next Support geri bildirim döngüsü.](docs/images/lifecycle-tr.svg)
 
+### Geri bildirimden insan faydasına
+
+Bu akış NextVoice’ta insan deneyimiyle başlar. NextProject’te ön proje hazırlanır; NextAgora’da belirsizlikler netleştirilir. İsteğe bağlı senaryo sınamasından sonra yol haritası, tam proje ve geliştirme gelir. Kullanımdan sonra NextVoice yeniden dinler; NextResult etkiyi değerlendirir, NextReport sonuçları paylaşır.
+
+![NextVoice ile başlayıp NextReport’ta tamamlanan on adım; ön projeye koşullu kanıt desteği ve NextCouncil notu.](docs/images/feedback-lifecycle-tr.svg)
+
+Her iki akışta da [NextLife’ın İnsan Konseyi](https://github.com/human-centered-computing/nextcouncil/blob/main/README.tr.md) gerektiğinde bağımsız insan incelemesi yapabilir. Onay gereken yerde kararı yetkili insanlar verir. Bu, her adımda zorunlu bir onay kapısı değildir.
+
 1. **[Next Agora](https://github.com/human-centered-computing/nextagora):** Fikirleri özgürce tartış, sına; karşı örneklerle geliştir.
 2. **[Human-Centered Universe](https://github.com/human-centered-computing/human-centered-universe):** İsteğe bağlı fikir laboratuvarı. Uygun fikirleri hikâyeye dönüştür ve varsayımları senaryoda sına. Agora’dan doğrudan Roadmap’e de geçilebilir. Senaryo, gerçek faydanın kanıtı değildir.
 3. **[Next Roadmap](https://github.com/human-centered-computing/nextroadmap):** İnsana ne sağlayacağını ve bunu nasıl yapacağını belirle. Hangi modüllerin geliştirileceğini, NextLife’a nasıl bağlanacağını ve hangi açık kaynakların kullanılacağını kararlaştır.
