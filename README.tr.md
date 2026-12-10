@@ -21,7 +21,7 @@ NextLife, insan ve yapay zekâ ortaklığıyla fikirleri insan faydasına dönü
 ### Fikirden insan faydasına
 
 1. [Next Agora](https://github.com/human-centered-computing/nextagora): ihtiyacı ve fikri tartış, sına, geliştir.
-2. [Human-Centered Universe](https://github.com/human-centered-computing/human-centered-universe): uygun fikirleri hikâyeye dönüştürüp varsayımlarını sına. Hikâye bir düşünce deneyidir, gerçek etki kanıtı değildir; her fikir için zorunlu değildir.
+2. [Human-Centered Universe](https://github.com/human-centered-computing/human-centered-universe): uygun fikirleri hikâyeye dönüştürüp varsayımlarını sına. Next Agora ve Next Roadmap’i destekleyen isteğe bağlı bir fikir laboratuvarıdır. Bir fikir Agora’dan doğrudan Roadmap’e de geçebilir. Hikâye bir düşünce deneyidir, gerçek etki kanıtı değildir.
 3. [Next Roadmap](https://github.com/human-centered-computing/nextroadmap): insana ne ve nasıl fayda sağlanacağını, hangi modüllerin geliştirileceğini, NextLife’la nasıl bağlanacaklarını ve hangi açık kaynakların yeniden kullanılabileceğini belirle.
 4. [Next Project](https://github.com/human-centered-computing/nextproject): yetkilendirilen planı görevleri, sahipleri ve teslim ölçütleri olan bir projeye dönüştür.
 5. [Next Developer](https://github.com/human-centered-computing/nextdeveloper): geliştir ve ayrı dağıtım onayıyla kullanıma al.
