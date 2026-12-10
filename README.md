@@ -20,6 +20,23 @@ The image fetches `/assets/runtime-config.json` before configuring routes and au
 
 Run and validate through the private NextConfig scripts. Existing prototype and placeholder pages remain prototypes; independent backend migration is recorded in the institution module catalog. Shared source reuse does not couple running module lifecycles. Local validation is not production acceptance.
 
+## What is NextLife?
+
+**Together for people in the age of AI.**
+
+NextLife is an ecosystem for turning ideas into human benefit through human–AI collaboration. A movement for good, it distinguishes completed work from demonstrated benefit. This repository is the application shell product; modules retain their own source and lifecycles.
+
+### From ideas to human benefit
+
+1. [Next Agora](https://github.com/human-centered-computing/nextagora): discuss, challenge and develop an idea.
+2. [Human-Centered Universe](https://github.com/human-centered-computing/human-centered-universe): explore suitable ideas as stories and challenge their assumptions. This optional thought experiment is not evidence of real impact.
+3. [Next Roadmap](https://github.com/human-centered-computing/nextroadmap): define expected human benefit and how to deliver it; identify modules to build, their interfaces with NextLife, and open-source reuse.
+4. [Next Project](https://github.com/human-centered-computing/nextproject): turn an authorized plan into a project with owners, tasks and acceptance criteria.
+5. [Next Developer](https://github.com/human-centered-computing/nextdeveloper): develop and release with separate deployment authorization.
+6. [NextResult](https://github.com/human-centered-computing/nextlife-framework/tree/main/NextResult): combine [NextVoice](https://github.com/human-centered-computing/nextlife-framework/tree/main/NextVoice) feedback and other measurements to evaluate outcomes and return findings to Agora.
+
+This is a working model and architectural framing, not a claim of end-to-end live integration.
+
 ## Module Portfolios
 
 The following seven portfolios organize the 45 approved module and specialist workspace references. Each contains one Markdown file per module, with its canonical repository and responsibility. No implementation has been copied.
