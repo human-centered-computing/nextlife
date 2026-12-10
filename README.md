@@ -1,14 +1,25 @@
 # NextLife
 
-[English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [العربية](README.ar.md) · [Cover gallery](docs/IMAGES.md)
+[Türkçe](README.tr.md) · [English](README.md) · [Deutsch](README.de.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Kurdî](README.ku.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [▧](docs/IMAGES.md)
 
 ![Together for people in the age of AI.](docs/images/cover-en.webp)
 
-*People weave the strands together. The light running through the threads represents AI’s contribution: ideas, questions and challenges woven into the work. The bridge is what that shared effort builds for people.*
-
 ## What is NextLife?
 
-**Together for people in the age of AI.** NextLife is the wider project: people and AI work together to turn ideas into demonstrated human benefit. It is a movement for good: we judge contributions by what they do for people, not by who or what made them.
+**Together for people in the age of AI.**
+
+The age of AI has begun. NextLife is an effort to open a new, human-centered path in this age: a movement for good in which people and AI work together for people. Rather than labeling people or AI systems as wholly good or bad, we bring together helpful contributions and scrutinize and set aside those that cause harm. The threads on the cover represent individual ideas and effort; the light running through them represents the questions, suggestions and objections that AI brings to the work. When the woven threads become a bridge, that shared effort reaches people’s lives. The lifecycle illustration shows how we build that bridge: we discuss, test, plan and develop ideas. At every step we listen to people, respect their dignity and decisions, and protect their rights and privacy. We assess what really helped and who may have been harmed, share the results openly, and invite further discussion. Success means more than building the bridge: it means building it with respect for people and showing whose life it changed and how.
+
+## How can I contribute?
+
+Design, translation, research, field experience, documentation and code are welcome. A GitHub account is enough to start; organization membership is not required to open a public issue or propose changes from your fork.
+
+1. **Start with the need.** Discuss broad ideas in [Next Agora](https://github.com/human-centered-computing/nextagora); for a concrete NextLife issue or proposal, [open an issue](https://github.com/human-centered-computing/nextlife/issues/new) or join an existing one. Say who is affected, what could help and how we could tell. Do not publish personal data or secrets.
+2. **Prepare a focused change.** Fork the repository and create a branch from `main` in the fork. With write access, you may create a branch in the project instead. Check the affected text, links, visuals or code.
+3. **Open a pull request.** Target this repository’s `main`. Explain what changed, who benefits, what you checked and any risks or limits. Link the related issue. A pull request proposes a change; it does not merge it. [GitHub’s fork-to-PR guide](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork)
+4. **Review and merge.** Maintainers consider the contribution’s benefit, evidence, fit, accessibility, privacy and risks. They may request changes; an authorized maintainer merges after applicable checks and approvals. Merging does not authorize deployment.
+
+**Repository scope:** This NextLife repository is public. NextLife Framework stays private and is the software development hub for human-centered computing.
 
 ## Next Life Sustainable Lifecycle
 

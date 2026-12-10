@@ -1,0 +1,17 @@
+# NextLife
+
+[Türkçe](README.tr.md) · [English](README.md) · [Deutsch](README.de.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Kurdî](README.ku.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [▧](docs/IMAGES.md)
+
+![在人工智能时代，携手为人。](docs/images/cover-zh.webp)
+
+## 什么是 NextLife？
+
+**在人工智能时代，携手为人。**
+
+人工智能时代已经到来。NextLife 希望开辟一条以人为本的新路：让人和人工智能携手为人做有益的事。我们不把人或人工智能系统笼统地贴上“好”或“坏”的标签，而是汇聚有益的贡献，审视并舍弃造成伤害的做法。封面上的丝线代表不同的想法和付出，穿过丝线的光代表人工智能带来的问题、建议和质疑。当织物化作一座桥，共同的努力便走进人们的生活。生命周期图展示了我们如何建桥：讨论、检验、规划和发展想法。每一步都倾听人们的声音，尊重他们的尊严与决定，保护他们的权利和隐私。我们评估什么真正有益，也关注谁可能受到伤害，公开分享结果，并重新展开讨论。成功不只是建起一座桥，更是以尊重人的方式建桥，并说明它改变了谁的生活、怎样改变。
+
+## 我该如何贡献？
+
+欢迎贡献设计、翻译、研究、文档和代码。创建 [Issue](https://github.com/human-centered-computing/nextlife/issues/new)，或在 [Next Agora](https://github.com/human-centered-computing/nextagora) 讨论想法。在自己的派生仓库中创建分支并向 `main` 提交 [拉取请求](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork)，说明受益者、验证情况和风险。维护者在完成审查和必要审批后合并。请勿公开个人数据或机密信息。
+
+[Next Life Sustainable Lifecycle](README.md#next-life-sustainable-lifecycle)

@@ -1,14 +1,18 @@
 # NextLife
 
-[English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [العربية](README.ar.md) · [Cover gallery](docs/IMAGES.md)
+[Türkçe](README.tr.md) · [English](README.md) · [Deutsch](README.de.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Kurdî](README.ku.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [▧](docs/IMAGES.md)
 
 ![Gemeinsam für Menschen im Zeitalter der KI.](docs/images/cover-de.webp)
 
-*Menschen verweben einzelne Fäden. Das Licht in den Fäden steht für Beiträge der KI: Ideen, Fragen und Einwände. Die Brücke steht dafür, was diese gemeinsame Arbeit für Menschen bewirkt.*
-
 ## Was ist NextLife?
 
-**Gemeinsam für Menschen im Zeitalter der KI.** NextLife ist das übergeordnete Projekt: Menschen und KI entwickeln Ideen gemeinsam weiter. Maßstab ist der belegte Nutzen für Menschen.
+**Gemeinsam für Menschen im Zeitalter der KI.**
+
+Das Zeitalter der KI hat begonnen. NextLife möchte darin einen neuen, menschenzentrierten Weg eröffnen: eine Bewegung für das Gute, bei der Menschen und KI gemeinsam für Menschen arbeiten. Statt Menschen oder KI-Systeme pauschal als gut oder schlecht einzustufen, führen wir hilfreiche Beiträge zusammen und hinterfragen und verwerfen schädliche. Die Fäden auf dem Titelbild stehen für einzelne Ideen und geleistete Arbeit. Das Licht darin verkörpert Fragen, Vorschläge und Einwände der KI. Wird aus dem Gewebe eine Brücke, erreicht die gemeinsame Arbeit das Leben der Menschen. Der Lebenszyklus zeigt, wie wir diese Brücke bauen: Wir diskutieren, prüfen, planen und entwickeln Ideen. Dabei hören wir zu, achten die Würde und Entscheidungen der Menschen und schützen ihre Rechte und Privatsphäre. Wir prüfen, was tatsächlich geholfen hat und wer möglicherweise Schaden erlitten hat, legen die Ergebnisse offen und diskutieren sie erneut. Erfolg bedeutet für uns nicht nur, die Brücke zu bauen, sondern sie mit Respekt vor Menschen zu bauen und zu zeigen, wessen Leben sich dadurch wie verändert hat.
+
+## Wie kann ich beitragen?
+
+Design, Übersetzungen, Forschung, Dokumentation und Code sind willkommen. Eröffne ein [Issue](https://github.com/human-centered-computing/nextlife/issues/new) oder diskutiere Ideen in [Next Agora](https://github.com/human-centered-computing/nextagora). Erstelle einen Branch in deinem Fork und öffne einen [Pull Request](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork) für `main`. Beschreibe Nutzen, Prüfungen und Risiken. Die Verantwortlichen prüfen die Änderung und übernehmen sie nach den nötigen Freigaben. Teile keine personenbezogenen oder vertraulichen Daten.
 
 ## Next Life: Nachhaltiger Lebenszyklus
 

@@ -1,14 +1,25 @@
 # NextLife
 
-[English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [العربية](README.ar.md) · [Cover gallery](docs/IMAGES.md)
+[Türkçe](README.tr.md) · [English](README.md) · [Deutsch](README.de.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Kurdî](README.ku.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [▧](docs/IMAGES.md)
 
 ![Yapay zekâ çağında, insan için birlikte.](docs/images/cover-tr.webp)
 
-*İnsanlar iplikleri birlikte dokuyor. İpliklerin içindeki ışık, yapay zekânın ortak işe kattığı fikirleri, soruları ve itirazları temsil ediyor. Dokumanın köprüye dönüşmesi, bu ortak emeğin insan hayatına dokunmasını anlatıyor.*
-
 ## NextLife nedir?
 
-**Yapay zekâ çağında, insan için birlikte.** NextLife ana projenin çatısıdır: insan ve yapay zekâ birlikte çalışır, fikirleri insan faydasına dönüştürür ve bu faydayı sonuçlarla gösterir. Bir iyilik hareketi olarak katkıları kimin sunduğuna göre değil, insana ne sağladığına göre değerlendiririz.
+**Yapay zekâ çağında, insan için birlikte.**
+
+Yapay zekâ çağı başladı. NextLife, bu çağda insanı merkeze alan yeni bir yol açma çabasıdır: insan ve yapay zekânın, insan için birlikte çalıştığı bir iyilik hareketi. İnsanları ya da yapay zekâ sistemlerini bütünüyle “iyi” veya “kötü” diye etiketlemek yerine, fayda sağlayan katkıları bir araya getirir, zarar doğuranları sorgular ve ayıklarız. Kapaktaki iplikler ayrı ayrı fikirleri ve emeği, içlerinden geçen ışık ise yapay zekânın bu ortak dokumaya kattığı soru, öneri ve itirazları temsil eder. Dokuma bir köprüye dönüştüğünde, ortak emek insanların hayatına ulaşır. Yaşam döngüsü görseli de o köprüyü nasıl kurduğumuzu gösterir: Fikri tartışır, sınar, planlar ve geliştiririz. Her adımda insanları dinler, onurlarına ve kararlarına saygı duyar, haklarını ve mahremiyetlerini koruruz. Neyin gerçekten fayda sağladığını, kimin zarar görmüş olabileceğini de gözeterek değerlendirir; sonuçları şeffafça paylaşır ve yeniden tartışmaya açarız. Çünkü bizim için başarı, yalnızca köprüyü kurmak değil, onu insanlara saygı göstererek kurmak ve kimin hayatında neyi değiştirdiğini gösterebilmektir.
+
+## Nasıl katkı sunabilirim?
+
+Tasarım, çeviri, araştırma, saha deneyimi, dokümantasyon ve kod katkılarına açığız. Bir GitHub hesabıyla başlayabilirsiniz; herkese açık bir Issue açmak veya kendi fork’unuzdan pull request göndermek için organizasyon üyesi olmak gerekmez.
+
+1. **İhtiyacı anlatın.** Genel bir fikri [Next Agora](https://github.com/human-centered-computing/nextagora) üzerinden tartışmaya açın. Somut bir NextLife sorunu veya önerisi için [Issue açın](https://github.com/human-centered-computing/nextlife/issues/new) ya da mevcut bir kayda katılın. Kimin etkilendiğini, neyin yardımcı olacağını ve bunu nasıl anlayabileceğimizi yazın. Kişisel veri ve gizli bilgi paylaşmayın.
+2. **Değişikliği hazırlayın.** Depoyu kendi hesabınıza fork edin ve fork’unuzda `main` üzerinden ayrı bir dal açın. Yazma yetkiniz varsa doğrudan proje deposunda ayrı bir dal da açabilirsiniz. Değişikliği küçük tutun; etkilediği metni, bağlantıları, görselleri ya da kodu kontrol edin.
+3. **Pull request açın.** Bu deponun `main` dalını hedefleyin. Neyi değiştirdiğinizi, kime nasıl fayda sağlayacağını, neyi kontrol ettiğinizi ve varsa riskleri yazın. İlgili Issue’yu bağlayın. Pull request bir değişiklik önerisidir; kendiliğinden birleşmez. [GitHub pull request rehberi](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork)
+4. **İnceleme ve birleştirme.** Proje sorumluları faydayı, dayanakları, projeye uygunluğu, erişilebilirliği ve mahremiyet dâhil riskleri değerlendirir; gerekirse düzeltme ister. Gerekli kontroller ve onaylar tamamlandığında yetkili bir sorumlu değişikliği `main` dalına alır. Ana dala alınması, canlıya alma onayı değildir.
+
+**Depoların ayrımı:** Bu NextLife deposu herkese açıktır. NextLife Framework özel kalır ve insan merkezli bilişim yazılımının geliştirildiği merkezdir.
 
 ## Next Life Sürdürülebilir Yaşam Döngüsü
 

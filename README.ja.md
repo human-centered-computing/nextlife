@@ -1,0 +1,17 @@
+# NextLife
+
+[Türkçe](README.tr.md) · [English](README.md) · [Deutsch](README.de.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Kurdî](README.ku.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [▧](docs/IMAGES.md)
+
+![AI時代に、人のために、ともに。](docs/images/cover-ja.webp)
+
+## NextLife とは？
+
+**AI時代に、人のために、ともに。**
+
+AIの時代が始まりました。NextLifeは、人を中心に据えた新しい道を切り開く試みです。人とAIが、人のために力を合わせる、善を目指す取り組みです。人やAIシステムを一括りに善か悪かで決めつけず、役立つ貢献を集め、害をもたらすものは検討して取り除きます。表紙の糸は一つひとつの考えや努力を、糸の中を通る光はAIが持ち寄る問い、提案、異議を表しています。織物が橋になると、共同の努力が人々の暮らしに届きます。ライフサイクル図は、その橋のつくり方を示します。アイデアを議論し、検証し、計画し、形にします。各段階で人々の声に耳を傾け、尊厳や意思を尊重し、権利とプライバシーを守ります。何が実際に役立ち、誰に害が及んだ可能性があるかを評価し、結果を透明に共有して再び議論します。橋を架けるだけでなく、人を尊重して架け、誰の暮らしにどんな変化が生まれたのかを示すことが、私たちにとっての成功です。
+
+## どうすれば貢献できますか？
+
+デザイン、翻訳、研究、文書、コードなどの貢献を歓迎します。[Issue](https://github.com/human-centered-computing/nextlife/issues/new) を作成するか、[Next Agora](https://github.com/human-centered-computing/nextagora) でアイデアを共有してください。フォークにブランチを作り、`main` への [プルリクエスト](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork) に利点、確認内容、リスクを記載します。担当者が確認し、必要な承認を経てマージします。個人データや機密情報は公開しないでください。
+
+[Next Life Sustainable Lifecycle](README.md#next-life-sustainable-lifecycle)

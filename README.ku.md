@@ -1,0 +1,17 @@
+# NextLife
+
+[Türkçe](README.tr.md) · [English](README.md) · [Deutsch](README.de.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Kurdî](README.ku.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [▧](docs/IMAGES.md)
+
+![Di serdema AI de, bi hev re ji bo mirovan.](docs/images/cover-ku.webp)
+
+## NextLife çi ye?
+
+**Di serdema AI de, bi hev re ji bo mirovan.**
+
+Serdema jîrekiya çêkirî (AI) dest pê kir. NextLife hewldanek e ku di vê serdemê de rêyek nû bi mirov di navendê de veke: tevgereke qenciyê ku mirov û AI ji bo mirovan bi hev re dixebitin. Em mirov an pergalên AI bi tevahî wekî baş an xirab bi nav nakin. Em beşdariyên bi feyde dicivînin, yên ku zirarê didin dipirsin û radikin. Têlên li ser bergê raman û kedê nîşan didin; ronahiya di nav têlan de pirs, pêşniyar û nerazîbûnên AI nîşan dide. Dema ku tevn dibe pirek, keda hevpar digihîje jiyana mirovan. Wêneya çerxa jiyanê nîşan dide ka em wê pirê çawa çêdikin: em ramanan nîqaş dikin, diceribînin, plan dikin û pêş dixin. Di her gavê de em guh didin mirovan, rêzê li rûmet û biryarên wan digirin û maf û taybetiya wan diparêzin. Em dinirxînin ka çi alîkar bû û kê zirar dîtibe; encaman eşkere parve dikin û dîsa vedikin nîqaşê. Serkeftin tenê çêkirina pirê nîne: em wê bi rêza mirovan çêdikin û nîşan didin jiyana kê û çawa guherî.
+
+## Ez çawa dikarim beşdar bibim?
+
+Tu dikarî bi sêwiran, werger, lêkolîn, belge an kodê beşdar bibî. [Issue](https://github.com/human-centered-computing/nextlife/issues/new) veke an ramana xwe li [Next Agora](https://github.com/human-centered-computing/nextagora) parve bike. Di fork-a xwe de şaxek çêke û [pull request](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork) ji bo `main` bişîne; feyde, kontrol û rîskan rave bike. Tîm piştî nirxandin û erêkirinê dikare guhertinê tev li `main` bike. Daneyên kesane an agahiyên veşartî parve neke.
+
+[Next Life Sustainable Lifecycle](README.md#next-life-sustainable-lifecycle)
