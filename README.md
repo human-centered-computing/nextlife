@@ -1,8 +1,37 @@
+# NextLife
+
+[English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [العربية](README.ar.md) · [Cover gallery](docs/IMAGES.md)
+
+![Together for people in the age of AI.](docs/images/cover-en.webp)
+
+*People weave the strands together. The light running through the threads represents AI’s contribution: ideas, questions and challenges woven into the work. The bridge is what that shared effort builds for people.*
+
+## What is NextLife?
+
+**Together for people in the age of AI.** NextLife is the wider project: people and AI work together to turn ideas into demonstrated human benefit. It is a movement for good: we judge contributions by what they do for people, not by who or what made them.
+
+## Next Life Sustainable Lifecycle
+
+![Eight stages from Next Agora to Next Report, with a return loop and a conditional Next Support feedback loop.](docs/images/lifecycle-en.svg)
+
+1. **[Next Agora](https://github.com/human-centered-computing/nextagora):** Discuss ideas openly, test them and refine them with counterexamples.
+2. **[Human-Centered Universe](https://github.com/human-centered-computing/human-centered-universe):** An optional idea lab. Turn suitable ideas into stories and test their assumptions in scenarios. Agora may also go straight to Roadmap. A scenario is not evidence of real impact.
+3. **[Next Roadmap](https://github.com/human-centered-computing/nextroadmap):** Define the intended human benefit and how to deliver it. Decide which modules to build, how they connect to NextLife, and which open-source components to reuse.
+4. **[Next Project](https://github.com/human-centered-computing/nextproject):** Turn the roadmap into a project with a clear scope, owners and acceptance criteria.
+5. **[Next Developer](https://github.com/human-centered-computing/nextdeveloper):** Build, release and keep improving within the applicable approval process.
+6. **[Next Voice](https://github.com/human-centered-computing/nextlife-framework/tree/main/NextVoice):** Listen to people’s experiences, problems and suggestions.
+7. **[Next Result](https://github.com/human-centered-computing/nextlife-framework/tree/main/NextResult):** Compare actual benefit with what was intended. Explain who benefited, what changed and how we know.
+8. **Next Report:** Report results, evidence and limits transparently, protect personal data, and bring the findings back to Next Agora.
+
+**Next Support.** Next Support is a feedback loop for Next Developer, not a ninth stage. AI-assisted feedback triggers a review and possible improvement. Without a signal, this loop does not start. It does not bypass approvals or authorize deployment.
+
+This is a working model, not a claim that all connections are live.
+
+## The application shell and the Framework
+
+[NextLife Framework](https://github.com/human-centered-computing/nextlife-framework) defines the technical architecture. This repository is the shared application shell; the [Dockerfile](Dockerfile) consumes a versioned NextDesign image. Modules retain their own repositories and lifecycles.
+
 > Frontend implementation is maintained in [NextDesign](https://github.com/human-centered-computing/nextdesign). This product consumes its versioned image; institution settings remain in NextConfig.
-
-# NextLife application shell
-
-[English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 **[Deployment from GitHub](docs/DEPLOYMENT.md)** - NextCode central source / NextConfig institution configuration.
 
@@ -19,23 +48,6 @@ The previous Angular application was migrated here without overwriting the origi
 The image fetches `/assets/runtime-config.json` before configuring routes and authentication. Institution Dockerfiles bake that public JSON and branding into the ready image; only runtime secrets and database state remain external. Generic development Compose may mount public configuration. No passwords belong in frontend configuration. API upstreams are URL-configured and resolved at request time, so absent peers do not prevent the UI from starting.
 
 Run and validate through the private NextConfig scripts. Existing prototype and placeholder pages remain prototypes; independent backend migration is recorded in the institution module catalog. Shared source reuse does not couple running module lifecycles. Local validation is not production acceptance.
-
-## What is NextLife?
-
-**Together for people in the age of AI.**
-
-NextLife is an ecosystem for turning ideas into human benefit through human–AI collaboration. A movement for good, it distinguishes completed work from demonstrated benefit. This repository is the application shell product; modules retain their own source and lifecycles.
-
-### From ideas to human benefit
-
-1. [Next Agora](https://github.com/human-centered-computing/nextagora): discuss, challenge and develop an idea.
-2. [Human-Centered Universe](https://github.com/human-centered-computing/human-centered-universe): explore suitable ideas as stories and challenge their assumptions. This optional idea lab supports Next Agora and Next Roadmap. Ideas can also go directly from Agora to Roadmap. A thought experiment is not evidence of real impact.
-3. [Next Roadmap](https://github.com/human-centered-computing/nextroadmap): define expected human benefit and how to deliver it; identify modules to build, their interfaces with NextLife, and open-source reuse.
-4. [Next Project](https://github.com/human-centered-computing/nextproject): turn an authorized plan into a project with owners, tasks and acceptance criteria.
-5. [Next Developer](https://github.com/human-centered-computing/nextdeveloper): develop and release with separate deployment authorization.
-6. [NextResult](https://github.com/human-centered-computing/nextlife-framework/tree/main/NextResult): combine [NextVoice](https://github.com/human-centered-computing/nextlife-framework/tree/main/NextVoice) feedback and other measurements to evaluate outcomes and return findings to Agora.
-
-This is a working model and architectural framing, not a claim of end-to-end live integration.
 
 ## Module Portfolios
 

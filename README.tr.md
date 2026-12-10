@@ -1,6 +1,35 @@
 # NextLife
 
-[English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+[English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [العربية](README.ar.md) · [Cover gallery](docs/IMAGES.md)
+
+![Yapay zekâ çağında, insan için birlikte.](docs/images/cover-tr.webp)
+
+*İnsanlar iplikleri birlikte dokuyor. İpliklerin içindeki ışık, yapay zekânın ortak işe kattığı fikirleri, soruları ve itirazları temsil ediyor. Dokumanın köprüye dönüşmesi, bu ortak emeğin insan hayatına dokunmasını anlatıyor.*
+
+## NextLife nedir?
+
+**Yapay zekâ çağında, insan için birlikte.** NextLife ana projenin çatısıdır: insan ve yapay zekâ birlikte çalışır, fikirleri insan faydasına dönüştürür ve bu faydayı sonuçlarla gösterir. Bir iyilik hareketi olarak katkıları kimin sunduğuna göre değil, insana ne sağladığına göre değerlendiririz.
+
+## Next Life Sürdürülebilir Yaşam Döngüsü
+
+![Next Agora’dan Next Report’a sekiz adım, ana dönüş oku ve koşullu Next Support geri bildirim döngüsü.](docs/images/lifecycle-tr.svg)
+
+1. **[Next Agora](https://github.com/human-centered-computing/nextagora):** Fikirleri özgürce tartış, sına; karşı örneklerle geliştir.
+2. **[Human-Centered Universe](https://github.com/human-centered-computing/human-centered-universe):** İsteğe bağlı fikir laboratuvarı. Uygun fikirleri hikâyeye dönüştür ve varsayımları senaryoda sına. Agora’dan doğrudan Roadmap’e de geçilebilir. Senaryo, gerçek faydanın kanıtı değildir.
+3. **[Next Roadmap](https://github.com/human-centered-computing/nextroadmap):** İnsana ne sağlayacağını ve bunu nasıl yapacağını belirle. Hangi modüllerin geliştirileceğini, NextLife’a nasıl bağlanacağını ve hangi açık kaynakların kullanılacağını kararlaştır.
+4. **[Next Project](https://github.com/human-centered-computing/nextproject):** Yol haritasını kapsamı, sorumluları ve teslim ölçütleri belirli bir projeye dönüştür.
+5. **[Next Developer](https://github.com/human-centered-computing/nextdeveloper):** Geliştir, ilgili onaylarla kullanıma al ve iyileştirmeye devam et.
+6. **[Next Voice](https://github.com/human-centered-computing/nextlife-framework/tree/main/NextVoice):** İnsanların kullanım deneyimlerini, sorunlarını ve önerilerini dinle.
+7. **[Next Result](https://github.com/human-centered-computing/nextlife-framework/tree/main/NextResult):** Beklenen faydayla gerçekleşen sonucu karşılaştır. Kime ne fayda sağlandığını ve bunu nasıl bildiğimizi göster.
+8. **Next Report:** Sonuçları, kanıtları ve sınırlılıkları şeffafça raporla; kişisel verileri koru. Öğrenilenleri Next Agora’ya geri taşı.
+
+**Next Support.** Next Support dokuzuncu adım değil, Next Developer’a bağlı bir geri bildirim döngüsüdür. Yapay zekâ destekli bir bildirim geldiğinde inceleme ve gerekiyorsa iyileştirme başlar; bildirim yoksa bu döngü başlatılmaz. Bu tetikleme gerekli onayların yerine geçmez.
+
+Bu akış bir çalışma çerçevesidir; tüm bağlantıların bugün çalıştığı anlamına gelmez.
+
+## Uygulama kabuğu ve Framework
+
+[NextLife Framework](https://github.com/human-centered-computing/nextlife-framework) ekosistemin teknik mimarisini tanımlar; bu depo ise [Dockerfile](Dockerfile) üzerinden NextDesign’ın sürümlü ön yüz imajını kullanan uygulama kabuğudur. Modüller kendi kaynaklarını ve yaşam döngülerini korur.
 
 **[GitHub kurulum rehberi](docs/DEPLOYMENT.tr.md)** - NextCode central source / NextConfig institution configuration.
 
@@ -11,27 +40,6 @@
 - **Bağımsız ürün deposu:** [NextLife](https://github.com/human-centered-computing/nextlife)
 
 Bu modül ayrı kurulur ve ortak NextID girişini kullanır. Harran ayarları ve marka dosyaları yalnızca özel NextConfig deposunun harran.edu.tr dizininden okunur. 30 Kasım 2026 tarihinde yerel giriş ve servis kontrolleri yapıldı. Gerçek kullanıcılar ve canlı veriler taşınmadı; canlı sisteme geçiş yapılmadı. Ayrıntılar ve kaynak geçmişi için İngilizce README ile migration-provenance.json dosyasına bakın.
-
-## NextLife nedir?
-
-**Yapay zekâ çağında, insan için birlikte.**
-
-NextLife, insan ve yapay zekâ ortaklığıyla fikirleri insan faydasına dönüştürmeyi amaçlayan bir ekosistemdir. **Bir iyilik hareketi** olarak, bir işin tamamlanmasıyla insana gerçekten fayda sağlamasını ayrı değerlendirir. Bu depo ortak uygulama kabuğunun ürün deposudur; ekosistemdeki modüller kendi kaynaklarına ve yaşam döngülerine sahiptir.
-
-### Fikirden insan faydasına
-
-1. [Next Agora](https://github.com/human-centered-computing/nextagora): ihtiyacı ve fikri tartış, sına, geliştir.
-2. [Human-Centered Universe](https://github.com/human-centered-computing/human-centered-universe): uygun fikirleri hikâyeye dönüştürüp varsayımlarını sına. Next Agora ve Next Roadmap’i destekleyen isteğe bağlı bir fikir laboratuvarıdır. Bir fikir Agora’dan doğrudan Roadmap’e de geçebilir. Hikâye bir düşünce deneyidir, gerçek etki kanıtı değildir.
-3. [Next Roadmap](https://github.com/human-centered-computing/nextroadmap): insana ne ve nasıl fayda sağlanacağını, hangi modüllerin geliştirileceğini, NextLife’la nasıl bağlanacaklarını ve hangi açık kaynakların yeniden kullanılabileceğini belirle.
-4. [Next Project](https://github.com/human-centered-computing/nextproject): yetkilendirilen planı görevleri, sahipleri ve teslim ölçütleri olan bir projeye dönüştür.
-5. [Next Developer](https://github.com/human-centered-computing/nextdeveloper): geliştir ve ayrı dağıtım onayıyla kullanıma al.
-6. [NextResult](https://github.com/human-centered-computing/nextlife-framework/tree/main/NextResult): [NextVoice](https://github.com/human-centered-computing/nextlife-framework/tree/main/NextVoice) geri bildirimini diğer ölçümlerle birlikte değerlendir; kime ne fayda sağlandığını ve hangi yüklerin doğduğunu Agora’ya geri taşı.
-
-Bu akış bir tasarım ve çalışma çerçevesidir, tüm bağlantıların bugün çalıştığını göstermez.
-
-### Bu ürünün modüllerle ilişkisi
-
-Ortak arayüz ve menü NextLife kabuğunda birleşir. Ön yüzün kaynağı [NextDesign](https://github.com/human-centered-computing/nextdesign), ortak teknik tanımlar [Framework](https://github.com/human-centered-computing/nextlife-framework), kurum ayarları NextConfig kapsamındadır. [Bu deponun Dockerfile’ı](Dockerfile) NextDesign imajını temel alır. Aşağıdaki katalog modül sorumluluklarını açıklar; katalogda yer almak bir modülün canlıya alındığı anlamına gelmez.
 
 ## Module Portfolios
 

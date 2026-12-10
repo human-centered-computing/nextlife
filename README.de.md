@@ -1,26 +1,44 @@
 # NextLife
 
-[English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+[English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [العربية](README.ar.md) · [Cover gallery](docs/IMAGES.md)
+
+![Gemeinsam für Menschen im Zeitalter der KI.](docs/images/cover-de.webp)
+
+*Menschen verweben einzelne Fäden. Das Licht in den Fäden steht für Beiträge der KI: Ideen, Fragen und Einwände. Die Brücke steht dafür, was diese gemeinsame Arbeit für Menschen bewirkt.*
+
+## Was ist NextLife?
+
+**Gemeinsam für Menschen im Zeitalter der KI.** NextLife ist das übergeordnete Projekt: Menschen und KI entwickeln Ideen gemeinsam weiter. Maßstab ist der belegte Nutzen für Menschen.
+
+## Next Life: Nachhaltiger Lebenszyklus
+
+![Acht Schritte, Rückkopplung zu Next Agora und bedingte Rückmeldung aus Next Support.](docs/images/lifecycle-de.svg)
+
+1. **[Next Agora](https://github.com/human-centered-computing/nextagora):** Ideen offen diskutieren, prüfen und verbessern.
+2. **[Human-Centered Universe](https://github.com/human-centered-computing/human-centered-universe):** Optional: geeignete Ideen als Geschichten erkunden und Annahmen prüfen. Agora kann direkt zu Roadmap übergehen; Szenarien belegen keine reale Wirkung.
+3. **[Next Roadmap](https://github.com/human-centered-computing/nextroadmap):** Nutzen, Umsetzung, Module, Anbindung an NextLife und Open-Source-Wiederverwendung planen.
+4. **[Next Project](https://github.com/human-centered-computing/nextproject):** Umfang, Zuständigkeiten und Abnahmekriterien festlegen.
+5. **[Next Developer](https://github.com/human-centered-computing/nextdeveloper):** Entwickeln, nach Freigabe einführen und verbessern.
+6. **[Next Voice](https://github.com/human-centered-computing/nextlife-framework/tree/main/NextVoice):** Erfahrungen, Probleme und Vorschläge anhören.
+7. **[Next Result](https://github.com/human-centered-computing/nextlife-framework/tree/main/NextResult):** Erwarteten und tatsächlichen Nutzen anhand von Belegen vergleichen.
+8. **Next Report:** Ergebnisse und Grenzen transparent berichten, personenbezogene Daten schützen und Erkenntnisse zu Agora zurückführen.
+
+**Next Support.** Next Support ist kein neunter Schritt. KI-gestützte Rückmeldungen lösen eine Prüfung und gegebenenfalls Verbesserungen durch Next Developer aus. Ohne Signal beginnt diese Schleife nicht; Freigaben bleiben erforderlich.
+
+Das Zielbild ist kein Nachweis einer durchgängig aktiven Integration.
+
+## Anwendungshülle und Framework
+
+Das Frontend entsteht in [NextDesign](https://github.com/human-centered-computing/nextdesign). Dieses Repository paketiert die gemeinsame Anwendungshülle, [NextLife Framework](https://github.com/human-centered-computing/nextlife-framework) beschreibt die technische Architektur; NextConfig enthält die institutionsbezogene Konfiguration.
 
 **[Installation von GitHub](docs/DEPLOYMENT.de.md)** - NextCode central source / NextConfig institution configuration.
 
-> Implementierung und lokales Compose-Projekt verbleiben derzeit im Framework; Quellcodeübertragung und Validierung sind gesonderte Arbeiten. Dieses Repository belegt keine lauffähige Bereitstellung.
 >
 > [Quellspezifikation](https://github.com/human-centered-computing/nextlife-framework/blob/main/NextLife/README.de.md)
 
 - **Eigenständiges Produkt-Repository:** [NextLife](https://github.com/human-centered-computing/nextlife)
 
-Implementierung und lokales Compose-Projekt verbleiben derzeit im Framework; Quellcodeübertragung und Validierung sind gesonderte Arbeiten. Dieses Repository belegt keine lauffähige Bereitstellung.
-
 Dieses Modul wird unabhängig bereitgestellt und verwendet die gemeinsame NextID-Anmeldung. Harran-Konfiguration und Markenressourcen werden ausschließlich aus harran.edu.tr im privaten NextConfig-Repository geladen. Lokale Anmelde- und Dienstprüfungen erfolgten am 30. November 2026. Keine Übertragung realer Benutzer oder Produktionsdaten und keine Produktionsumstellung. Details und Herkunft: englische README und migration-provenance.json.
-
-## Was ist NextLife?
-
-**Gemeinsam für Menschen im Zeitalter der KI.**
-
-NextLife ist ein Ökosystem für die Zusammenarbeit zwischen Menschen und KI zum Nutzen der Menschen. Dieses Repository enthält die gemeinsame Anwendungshülle; die Module behalten ihre eigenen Lebenszyklen.
-
-Next Agora entwickelt Ideen. Geeignete Vorschläge können im Human-Centered Universe als Gedankenexperiment erkundet werden. Next Roadmap beschreibt Nutzen, Umsetzung, Module, Schnittstellen mit NextLife und mögliche Open-Source-Wiederverwendung. Next Project organisiert genehmigte Arbeit; Next Developer setzt sie um. NextResult bewertet die Wirkung anhand von Messungen und Rückmeldungen aus NextVoice und führt Erkenntnisse zu Agora zurück. Dieser Ablauf beschreibt das Zielbild, keine durchgängig aktive Integration.
 
 ## Module Portfolios
 
