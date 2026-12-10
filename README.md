@@ -29,7 +29,7 @@ NextLife is an ecosystem for turning ideas into human benefit through human–AI
 ### From ideas to human benefit
 
 1. [Next Agora](https://github.com/human-centered-computing/nextagora): discuss, challenge and develop an idea.
-2. [Human-Centered Universe](https://github.com/human-centered-computing/human-centered-universe): explore suitable ideas as stories and challenge their assumptions. This optional thought experiment is not evidence of real impact.
+2. [Human-Centered Universe](https://github.com/human-centered-computing/human-centered-universe): explore suitable ideas as stories and challenge their assumptions. This optional idea lab supports Next Agora and Next Roadmap. Ideas can also go directly from Agora to Roadmap. A thought experiment is not evidence of real impact.
 3. [Next Roadmap](https://github.com/human-centered-computing/nextroadmap): define expected human benefit and how to deliver it; identify modules to build, their interfaces with NextLife, and open-source reuse.
 4. [Next Project](https://github.com/human-centered-computing/nextproject): turn an authorized plan into a project with owners, tasks and acceptance criteria.
 5. [Next Developer](https://github.com/human-centered-computing/nextdeveloper): develop and release with separate deployment authorization.
