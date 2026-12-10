@@ -16,7 +16,7 @@
 
 ## الشفافية والمشاركة عبر وسائل التواصل
 
-NextLife مساحة عامة لمتابعة العمل ومراحله ونتائجه وأدلته. سننشر التحديثات المناسبة على X (تويتر) والقنوات الأخرى التي نستخدمها مع روابط للوثائق، من دون كشف البيانات الشخصية أو محتوى إطار العمل الخاص. عندما تُفتح مناقشة للمشاركة عبر وسائل التواصل، استخدم **[وسم الموضوع في Next Agora](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/DISCUSSION-TAGS.md)** أو ردّ على الإعلان، ويمكنك المشاركة مباشرة عبر Agora. بعد مراجعة بشرية، توضح [تقارير الملاحظات](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/reports/README.ar.md) ما الذي غيّرته المشاركات. التسجيل في الدليل لا يعني أن الوسم يُراقب؛ الرصد والنشر الآليان غير مفعّلين.
+NextLife مساحة عامة لمتابعة العمل ومراحله ونتائجه وأدلته. سننشر التحديثات المناسبة على X (تويتر) والقنوات الأخرى التي نستخدمها مع روابط للوثائق، من دون كشف البيانات الشخصية أو محتوى إطار العمل الخاص. عندما تُفتح مناقشة للمشاركة عبر وسائل التواصل، استخدم **[وسم الموضوع في Next Agora](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/DISCUSSION-TAGS.ar.md)** أو ردّ على الإعلان، ويمكنك المشاركة مباشرة عبر Agora. بعد مراجعة بشرية، توضح [تقارير الملاحظات](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/reports/README.ar.md) ما الذي غيّرته المشاركات. التسجيل في الدليل لا يعني أن الوسم يُراقب؛ الرصد والنشر الآليان غير مفعّلين.
 
 **YouTube:** العروض والشروح · **X (تويتر):** الأفكار والنقاش · **Instagram:** الملخصات المرئية · **TikTok:** فيديو قصير عن فكرة واحدة.
 
