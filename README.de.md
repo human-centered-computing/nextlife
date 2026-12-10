@@ -14,6 +14,14 @@ Implementierung und lokales Compose-Projekt verbleiben derzeit im Framework; Que
 
 Dieses Modul wird unabhängig bereitgestellt und verwendet die gemeinsame NextID-Anmeldung. Harran-Konfiguration und Markenressourcen werden ausschließlich aus harran.edu.tr im privaten NextConfig-Repository geladen. Lokale Anmelde- und Dienstprüfungen erfolgten am 30. November 2026. Keine Übertragung realer Benutzer oder Produktionsdaten und keine Produktionsumstellung. Details und Herkunft: englische README und migration-provenance.json.
 
+## Was ist NextLife?
+
+**Gemeinsam für Menschen im Zeitalter der KI.**
+
+NextLife ist ein Ökosystem für die Zusammenarbeit zwischen Menschen und KI zum Nutzen der Menschen. Dieses Repository enthält die gemeinsame Anwendungshülle; die Module behalten ihre eigenen Lebenszyklen.
+
+Next Agora entwickelt Ideen. Geeignete Vorschläge können im Human-Centered Universe als Gedankenexperiment erkundet werden. Next Roadmap beschreibt Nutzen, Umsetzung, Module, Schnittstellen mit NextLife und mögliche Open-Source-Wiederverwendung. Next Project organisiert genehmigte Arbeit; Next Developer setzt sie um. NextResult bewertet die Wirkung anhand von Messungen und Rückmeldungen aus NextVoice und führt Erkenntnisse zu Agora zurück. Dieser Ablauf beschreibt das Zielbild, keine durchgängig aktive Integration.
+
 ## Module Portfolios
 
 Die sieben Bereiche ordnen die 45 genehmigten Modul- und Arbeitsbereichsreferenzen. Jeder enthält eine Markdown-Datei pro Modul mit dem zuständigen Repository und seiner Aufgabe. Keine Implementierung wurde kopiert.
