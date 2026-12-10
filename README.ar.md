@@ -1,16 +1,42 @@
 # NextLife
 
-[English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+[English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [العربية](README.ar.md) · [Cover gallery](docs/IMAGES.md)
+
+![معًا من أجل الإنسان في عصر الذكاء الاصطناعي.](docs/images/cover-ar.webp)
+
+*ينسج الناس الخيوط معًا، ويمثّل الضوء في الخيوط مساهمة الذكاء الاصطناعي بالأفكار والأسئلة والاعتراضات. يرمز الجسر إلى أثر هذا العمل المشترك في حياة الناس.*
+
+## ما هو NextLife؟
+
+**معًا من أجل الإنسان في عصر الذكاء الاصطناعي.** NextLife هو المشروع الأشمل: يتعاون الإنسان والذكاء الاصطناعي لتحويل الأفكار إلى فائدة للناس وإثباتها بالنتائج.
+
+## دورة حياة Next Life المستدامة
+
+![ثماني خطوات مع حلقة عودة إلى Next Agora وملاحظات مشروطة من Next Support.](docs/images/lifecycle-ar.svg)
+
+1. **[Next Agora](https://github.com/human-centered-computing/nextagora):** ناقش الأفكار بحرية واختبرها وطوّرها.
+2. **[Human-Centered Universe](https://github.com/human-centered-computing/human-centered-universe):** مختبر اختياري لاختبار افتراضات الأفكار في قصص وسيناريوهات. يمكن الانتقال مباشرة من Agora إلى Roadmap؛ والسيناريو ليس دليلًا على الأثر الفعلي.
+3. **[Next Roadmap](https://github.com/human-centered-computing/nextroadmap):** حدّد المنفعة المتوقعة وكيفية تحقيقها والوحدات وصلتها بـ NextLife والأدوات مفتوحة المصدر المتاحة.
+4. **[Next Project](https://github.com/human-centered-computing/nextproject):** حوّل الخطة إلى مشروع واضح النطاق والمسؤوليات ومعايير التسليم.
+5. **[Next Developer](https://github.com/human-centered-computing/nextdeveloper):** طوّر وأطلق بعد الموافقات المطلوبة وواصل التحسين.
+6. **[Next Voice](https://github.com/human-centered-computing/nextlife-framework/tree/main/NextVoice):** استمع إلى تجارب الناس ومشكلاتهم واقتراحاتهم.
+7. **[Next Result](https://github.com/human-centered-computing/nextlife-framework/tree/main/NextResult):** قارن الفائدة المتوقعة بالنتائج الفعلية وبيّن الأدلة.
+8. **Next Report:** اعرض النتائج والأدلة والحدود بشفافية، واحمِ البيانات الشخصية، وأعد الدروس إلى Agora.
+
+**Next Support.** Next Support ليس خطوة تاسعة. تطلق الملاحظات المدعومة بالذكاء الاصطناعي مراجعة لدى Next Developer وتحسينًا عند الحاجة. لا تبدأ هذه الحلقة دون إشارة، ولا تتجاوز الموافقات المطلوبة.
+
+هذا إطار عمل، وليس إثباتًا لتكامل تشغيلي كامل.
+
+## غلاف التطبيق وإطار العمل
+
+يُطوَّر الواجهة الأمامي في [NextDesign](https://github.com/human-centered-computing/nextdesign). يضم هذا المستودع حزمة غلاف التطبيق، ويصف [NextLife Framework](https://github.com/human-centered-computing/nextlife-framework) البنية التقنية، بينما يحفظ NextConfig إعدادات المؤسسات.
 
 **[Deployment guide](docs/DEPLOYMENT.ar.md)** - NextCode central source / NextConfig institution configuration.
 
-> يبقى التنفيذ ومشروع Compose المحلي حاليًا في إطار العمل؛ ويُعد نقل المصدر والتحقق منه عملاً منفصلاً. لا يدّعي هذا المستودع وجود نشر عامل.
 >
 > [المواصفات المصدرية](https://github.com/human-centered-computing/nextlife-framework/blob/main/NextLife/README.ar.md)
 
 - **مستودع المنتج المستقل:** [NextLife](https://github.com/human-centered-computing/nextlife)
-
-يبقى التنفيذ ومشروع Compose المحلي حاليًا في إطار العمل؛ ويُعد نقل المصدر والتحقق منه عملاً منفصلاً. لا يدّعي هذا المستودع وجود نشر عامل.
 
 تُنشر هذه الوحدة بشكل مستقل وتستخدم تسجيل الدخول المشترك عبر NextID. تُقرأ إعدادات حران وموارد الهوية حصراً من harran.edu.tr في مستودع NextConfig الخاص. تم إجراء اختبارات الدخول والخدمات محلياً في 30 نوفمبر 2026. لم يتم نقل المستخدمين الحقيقيين أو بيانات الإنتاج، ولم يتم تحويل النظام الحي. راجع README الإنجليزية وmigration-provenance.json للتفاصيل ومصدر الشفرة.
 
