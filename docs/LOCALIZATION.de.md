@@ -14,3 +14,7 @@ Englisch ist Referenz-, Standard- und Ausweichsprache. Neue Dokumente beginnen a
 Englische Themenkennungen und Dateibasisnamen bleiben stabil. Übersetzungen stehen mit Sprachsuffix im selben Ordner. Bei einer Änderung der englischen Fassung Übersetzungen aktualisieren oder als veraltet kennzeichnen, nicht entfernen. Fehlt ein Ziel in derselben Sprache, einen englischen Link ausdrücklich kennzeichnen. Dieser Standard gilt für Dokumentation und Veröffentlichung und ändert keine Spracheinstellungen laufender Anwendungen.
 
 [Next Agora](https://github.com/human-centered-computing/nextagora/blob/main/LANGUAGE-STANDARD.de.md)
+
+## Modulnamen
+
+Offizielle Modulnamen ohne Leerzeichen und mit unveränderter Groß- und Kleinschreibung verwenden, zum Beispiel `NextHumanAI`, `NextCouncil` und `NextApproval`. Bei der ersten Erwähnung im Fließtext ausdrücklich als Modul kennzeichnen, etwa „das Modul NextHumanAI“. Danach und in Diagrammknoten genügt der offizielle Name. Repository-Namen, Quellpfade, Laufzeitbezeichner und bereits freigegebene Coverbeschriftungen bleiben unverändert.

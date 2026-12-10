@@ -14,3 +14,7 @@ English is the canonical, default and fallback language. Start every new documen
 Keep stable English topic slugs and file base names; use language suffixes beside the canonical file, not separate topic folders. When the English source changes, keep existing translations, update them or mark them as stale. If a same-language target does not exist yet, clearly label any English fallback. These are documentation and publishing defaults; existing application-language settings are not changed.
 
 [Next Agora](https://github.com/human-centered-computing/nextagora/blob/main/LANGUAGE-STANDARD.md)
+
+## Module names
+
+Use each module’s official name without spaces and with its original capitalization, for example `NextHumanAI`, `NextCouncil`, and `NextApproval`. On first mention in prose, identify it explicitly as a module, for example “the NextHumanAI module.” Later mentions and diagram nodes may use the official name alone. Do not rename repositories, source paths, runtime identifiers, or previously approved cover lettering to apply this editorial rule.

@@ -14,3 +14,7 @@
 Konu kimlikleri ve dosya gövde adları sabit İngilizce kalır. Çeviriler aynı klasörde dil ekiyle yer alır. İngilizce kaynak değiştiğinde çevirileri silmeyin; güncelleyin veya güncel olmadığını belirtin. Aynı dilde bir hedef henüz yoksa İngilizceye geçildiğini bağlantıda belirtin. Bu belge dokümantasyon ve yayın varsayılanını tanımlar; çalışan uygulamanın dil ayarını değiştirmez.
 
 [Next Agora](https://github.com/human-centered-computing/nextagora/blob/main/LANGUAGE-STANDARD.tr.md)
+
+## Modül adları
+
+Modülün resmî adını boşluksuz ve özgün büyük-küçük harfleriyle yazın: `NextHumanAI`, `NextCouncil`, `NextApproval`. Metindeki ilk kullanımda bunun bir modül olduğunu açıkça belirtin: “NextHumanAI modülü”. Sonraki kullanımlarda ve diyagram kutularında yalnızca resmî ad yeterlidir. Bu yazım kuralı depo adlarını, kaynak yollarını, uygulamadaki tanımlayıcıları veya önceden onaylanmış kapak yazılarını değiştirmez.
