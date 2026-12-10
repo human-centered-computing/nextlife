@@ -29,6 +29,10 @@ When a discussion opens for social participation, use the exact **[Next Agora to
 
 This is a publishing and participation plan. Automated monitoring and posting are not active.
 
+**YouTube:** demos and tutorials · **X (Twitter):** ideas and discussions · **Instagram:** visual summaries · **TikTok:** one idea, one example, one short video.
+
+[Channel-by-channel publishing standard](docs/SOCIAL-TRANSPARENCY.md)
+
 ## Next Life Sustainable Lifecycle
 
 ![Eight stages from Next Agora to Next Report, with a return loop and a conditional Next Support feedback loop.](docs/images/lifecycle-en.svg)

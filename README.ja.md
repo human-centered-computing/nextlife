@@ -20,3 +20,7 @@ AIの時代が始まりました。NextLifeは、人を中心に据えた新し�
 
 NextLifeでは、活動や進捗、進め方、成果を公開します。公開可能な更新は X（Twitter）などで、関連資料へのリンクとともに共有します。個人情報や非公開のFrameworkの内容は公開しません。議論が公開されたら、**[Next Agoraのトピック別ハッシュタグ](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/DISCUSSION-TAGS.md)**、告知への返信、またはAgoraへの直接参加ができます。人が確認した[フィードバック報告](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/reports/README.md)で、意見が何を変えたか説明します。タグ登録は監視開始を意味せず、自動監視や自動投稿は稼働していません。
 
+**YouTube：**実演や解説 · **X（Twitter）：**提案と議論 · **Instagram：**図解 · **TikTok：**一つのアイデアを短い動画で。
+
+[チャネル別の公開基準](docs/SOCIAL-TRANSPARENCY.md)
+

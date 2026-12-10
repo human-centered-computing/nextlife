@@ -20,3 +20,7 @@ Puedes contribuir con diseño, traducción, investigación, documentación y có
 
 NextLife documentará el trabajo, su progreso y sus resultados. Compartiremos actualizaciones adecuadas en X (Twitter) y otros canales, con enlaces a la documentación y sin publicar datos personales ni contenido privado del Framework. Cuando se abra un debate, usa la **[etiqueta de Next Agora](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/DISCUSSION-TAGS.md)**, responde al anuncio o participa directamente en Agora. Los [informes](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/reports/README.md), revisados por personas, explicarán qué cambió gracias a las aportaciones. Registrar una etiqueta no activa el seguimiento; no hay seguimiento ni publicación automáticos.
 
+**YouTube:** demostraciones · **X (Twitter):** debates · **Instagram:** resúmenes visuales · **TikTok:** un vídeo breve por idea.
+
+[Normas de publicación por canal](docs/SOCIAL-TRANSPARENCY.md)
+

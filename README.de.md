@@ -18,6 +18,10 @@ Design, Übersetzungen, Forschung, Dokumentation und Code sind willkommen. Eröf
 
 NextLife ist der öffentliche Ort, an dem man Arbeiten, Abläufe und belegten Nutzen nachvollziehen kann. Geeignete Aktualisierungen veröffentlichen wir auf X (Twitter) und anderen von uns genutzten Kanälen mit einem Link zur Dokumentation. Personenbezogene Daten und Inhalte des privaten Frameworks bleiben geschützt. Nutze bei einer dafür geöffneten Diskussion den **[Themen-Hashtag von Next Agora](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/DISCUSSION-TAGS.md)**, antworte auf die Ankündigung oder beteilige dich direkt in Agora. Nach menschlicher Prüfung zeigen [Berichte](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/reports/README.de.md), was sich durch Rückmeldungen geändert hat. Ein registrierter Hashtag wird nicht automatisch beobachtet; automatische Beobachtung oder Veröffentlichung ist noch nicht aktiv.
 
+**YouTube:** Demos · **X (Twitter):** Diskussionen · **Instagram:** visuelle Zusammenfassungen · **TikTok:** kurze Videos zu jeweils einer Idee.
+
+[Veröffentlichungsstandard nach Kanal](docs/SOCIAL-TRANSPARENCY.md)
+
 ## Next Life: Nachhaltiger Lebenszyklus
 
 ![Acht Schritte, Rückkopplung zu Next Agora und bedingte Rückmeldung aus Next Support.](docs/images/lifecycle-de.svg)

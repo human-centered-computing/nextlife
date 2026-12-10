@@ -29,6 +29,10 @@ Sosyal katılıma açılan bir tartışmaya, duyuruda belirtilen **[Next Agora k
 
 Bu bölüm yayın ve katılım planını açıklar. Otomatik takip veya yayın henüz açık değil.
 
+**YouTube:** demo ve eğitim · **X (Twitter):** fikir ve tartışma · **Instagram:** görsel özet · **TikTok:** tek fikir, tek örnek, kısa video.
+
+[Kanal bazında yayın standardı](docs/SOCIAL-TRANSPARENCY.tr.md)
+
 ## Next Life Sürdürülebilir Yaşam Döngüsü
 
 ![Next Agora’dan Next Report’a sekiz adım, ana dönüş oku ve koşullu Next Support geri bildirim döngüsü.](docs/images/lifecycle-tr.svg)

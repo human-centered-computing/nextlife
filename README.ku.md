@@ -20,3 +20,7 @@ Tu dikarî bi sêwiran, werger, lêkolîn, belge an kodê beşdar bibî. [Issue]
 
 NextLife dê kar, pêşketin û encaman bi eşkereyî nîşan bide. Em dê nûvekirinên guncaw li X (Twitter) û kanalên din bi girêdanên wan parve bikin; daneyên kesane û naveroka Framework-a taybet nayên weşandin. Dema ku nîqaşek vebe, **[etîketa Next Agora](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/DISCUSSION-TAGS.md)** bi kar bîne, bersiva ragihandinê bide an rasterast li Agora beşdar bibe. [Rapor](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/reports/README.md) piştî nirxandina mirovî nîşan didin ka beşdariyên çi guhert. Tomarkirina etîketê nayê wateya şopandinê; şopandin û weşandina bixweber ne çalak in.
 
+**YouTube:** nîşandan · **X (Twitter):** nîqaş · **Instagram:** kurteyên dîtbarî · **TikTok:** vîdyoyeke kurt ji bo ramanekê.
+
+[Standarda weşanê li gorî kanalê](docs/SOCIAL-TRANSPARENCY.md)
+

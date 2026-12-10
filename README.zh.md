@@ -20,3 +20,7 @@
 
 NextLife 将公开记录工作、进度、流程与成果，并在 X（Twitter）及使用的其他渠道分享适合公开的更新，附上相应文档链接。我们不公开个人数据或私有 Framework 内容。讨论开放后，可使用 **[Next Agora 主题标签](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/DISCUSSION-TAGS.md)**、回复公告，或直接在 Agora 参与。经人工审查的[反馈报告](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/reports/README.md)会说明意见带来了哪些改变。登记标签不等于开启监测；目前没有自动监测或发布。
 
+**YouTube：**演示与教程 · **X（Twitter）：**想法与讨论 · **Instagram：**视觉摘要 · **TikTok：**一个想法、一段短视频。
+
+[各渠道发布标准](docs/SOCIAL-TRANSPARENCY.md)
+
