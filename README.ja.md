@@ -25,3 +25,17 @@ NextLifeでは、活動や進捗、進め方、成果を公開します。公開
 [チャネル別の公開基準](docs/SOCIAL-TRANSPARENCY.md)
 
 **[言語標準](docs/LOCALIZATION.ja.md)**
+
+<a name="feedback-outcomes"></a>
+
+## フィードバックから人の役に立つ成果へ
+
+NextVoice に寄せられたフィードバックは、必要に応じて次の3つの対応のいずれかにつながります。
+
+1. **情報提供:** 質問に答える、既存の情報を共有する、または適切な情報源を案内する。
+2. **対応プロセス:** 回答だけでは解決できない場合は、関係部署に引き継ぎ、担当者と次の手順を明確にする。
+3. **変革プロジェクト:** 長期的な変化が必要な場合は、NextProject でニーズを予備プロジェクトにまとめ、不明点を NextAgora で議論する。
+
+プロジェクトのライフサイクルに進むのは3つ目の対応だけです。本プロジェクトを始めるには、権限を持つ人の承認が必要です。
+
+[NextVoice での対応方法を見る](https://github.com/human-centered-computing/nextvoice/blob/main/README.ja.md#feedback-outcomes)

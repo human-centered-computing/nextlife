@@ -37,6 +37,8 @@ Bu bölüm yayın ve katılım planını açıklar. Otomatik takip veya yayın h
 
 ![Next Agora’dan Next Report’a sekiz adım, ana dönüş oku ve koşullu Next Support geri bildirim döngüsü.](docs/images/lifecycle-tr.svg)
 
+<a name="feedback-outcomes"></a>
+
 ### Geri bildirimden insan faydasına
 
 NextVoice’a gelen bir geri bildirim, ihtiyaca göre üç sonuçtan birine yol açar:
@@ -44,6 +46,8 @@ NextVoice’a gelen bir geri bildirim, ihtiyaca göre üç sonuçtan birine yol 
 1. **Bilgilendirme:** Bir soruyu yanıtla, mevcut bilgiyi paylaş veya kişiyi doğru kaynağa yönlendir.
 2. **Süreç:** Konu tek bir yanıtla kapanmıyorsa ilgili birime yönlendir; sorumluyu ve izlenecek adımları belirle.
 3. **Dönüşüm projesi:** Kalıcı bir değişiklik gerekiyorsa ihtiyacı NextProject’te ön proje olarak çerçevele ve belirsizlikleri NextAgora’da tartışmaya aç.
+
+[NextVoice’ta geri bildirim nasıl ele alınır?](https://github.com/human-centered-computing/nextvoice/blob/main/README.tr.md#feedback-outcomes)
 
 Aşağıdaki şema üçüncü yolu gösterir. İsteğe bağlı senaryo sınamasından sonra yol haritası, tam proje ve sürekli geliştirme gelir. NextVoice yeniden dinler; NextResult insan üzerindeki etkiyi değerlendirir. NextReport sonuçları paylaşır ve bulguları yeniden tartışmak üzere NextAgora’ya taşır.
 

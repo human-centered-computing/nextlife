@@ -25,3 +25,17 @@ NextLife dê kar, pêşketin û encaman bi eşkereyî nîşan bide. Em dê nûve
 [Standarda weşanê li gorî kanalê](docs/SOCIAL-TRANSPARENCY.md)
 
 **[Standardê ziman](docs/LOCALIZATION.ku.md)**
+
+<a name="feedback-outcomes"></a>
+
+## Ji vegerandinê heta feydeya ji bo mirovan
+
+Li gorî hewcedariyê, vegerandina ku di NextVoice de tê wergirtin dikare bibe yek ji van sê encaman:
+
+1. **Agahdarkirin:** Bersiva pirsê bide, agahiyên heyî parve bike an kesê ber bi çavkaniya guncaw ve bişîne.
+2. **Pêvajo:** Heke bersivek bi serê xwe têr neke, mijarê ji beşa têkildar re bişîne, berpirsiyar û gavên piştî wê diyar bike.
+3. **Projeya veguherînê:** Heke guhertineke mayînde pêwîst be, hewcedariyê di NextProject de wekî projeyeke destpêkê bi çarçove bike û pirsên vekirî li NextAgora bixe nîqaşê.
+
+Tenê riya sêyem dikeve çerxa jiyana projeyê. Projeya tam bi erêkirina kesên xwedî desthilat dest pê dike.
+
+[Vegerandin di NextVoice de çawa tê nirxandin?](https://github.com/human-centered-computing/nextvoice/blob/main/README.ku.md#feedback-outcomes)

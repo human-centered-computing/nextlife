@@ -25,3 +25,17 @@ NextLife documentará el trabajo, su progreso y sus resultados. Compartiremos ac
 [Normas de publicación por canal](docs/SOCIAL-TRANSPARENCY.md)
 
 **[Norma lingüística](docs/LOCALIZATION.es.md)**
+
+<a name="feedback-outcomes"></a>
+
+## De la retroalimentación al beneficio para las personas
+
+Según la necesidad, la retroalimentación recibida en NextVoice puede dar lugar a uno de tres resultados:
+
+1. **Información:** Responder una pregunta, compartir información disponible u orientar a la persona hacia el recurso adecuado.
+2. **Proceso:** Si una respuesta no resuelve el asunto, remitirlo al equipo competente y definir quién se hará cargo y cuáles serán los próximos pasos.
+3. **Proyecto de transformación:** Si hace falta un cambio duradero, plantear la necesidad en NextProject como un anteproyecto y llevar las cuestiones abiertas a NextAgora para debatirlas.
+
+Solo la tercera vía entra en el ciclo del proyecto. El proyecto completo requiere la aprobación de las personas autorizadas.
+
+[Cómo se tramita la retroalimentación en NextVoice](https://github.com/human-centered-computing/nextvoice/blob/main/README.es.md#feedback-outcomes)

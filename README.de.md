@@ -39,6 +39,8 @@ NextLife ist der öffentliche Ort, an dem man Arbeiten, Abläufe und belegten Nu
 
 Das Zielbild ist kein Nachweis einer durchgängig aktiven Integration.
 
+<a name="feedback-outcomes"></a>
+
 ### Von der Rückmeldung zum Nutzen für Menschen
 
 Eine Rückmeldung über NextVoice kann je nach Bedarf zu einem von drei Ergebnissen führen:
@@ -46,6 +48,8 @@ Eine Rückmeldung über NextVoice kann je nach Bedarf zu einem von drei Ergebnis
 1. **Information:** Eine Frage beantworten, vorhandene Informationen teilen oder auf die passende Anlaufstelle verweisen.
 2. **Prozess:** Wenn eine Antwort allein nicht ausreicht, das Anliegen an die zuständige Stelle weiterleiten und Zuständigkeit sowie nächste Schritte festlegen.
 3. **Transformationsprojekt:** Wenn eine dauerhafte Veränderung nötig ist, den Bedarf in NextProject als Vorprojekt beschreiben und offene Fragen in NextAgora zur Diskussion stellen.
+
+[Wie NextVoice Rückmeldungen bearbeitet](https://github.com/human-centered-computing/nextvoice/blob/main/README.de.md#feedback-outcomes)
 
 Nur der dritte Weg führt in den Projektlebenszyklus.
 

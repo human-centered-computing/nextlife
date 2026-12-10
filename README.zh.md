@@ -25,3 +25,17 @@ NextLife 将公开记录工作、进度、流程与成果，并在 X（Twitter�
 [各渠道发布标准](docs/SOCIAL-TRANSPARENCY.md)
 
 **[语言规范](docs/LOCALIZATION.zh.md)**
+
+<a name="feedback-outcomes"></a>
+
+## 从反馈到惠及人
+
+通过 NextVoice 收到的反馈，可根据实际需要进入以下三条路径之一：
+
+1. **提供信息:** 回答问题、共享已有信息，或引导反馈人查找合适的资源。
+2. **流程处理:** 如果仅靠答复无法解决问题，将事项交给相关团队，并明确负责人和下一步。
+3. **转型项目:** 如果需要长期改变，在 NextProject 中将需求整理为初步项目，并把待明确的问题提交至 NextAgora 讨论。
+
+只有第三条路径进入项目生命周期。正式项目须经有权限的人员批准后方可启动。
+
+[查看 NextVoice 如何处理反馈](https://github.com/human-centered-computing/nextvoice/blob/main/README.zh-CN.md#feedback-outcomes)
