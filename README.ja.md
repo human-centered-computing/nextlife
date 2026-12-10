@@ -24,3 +24,4 @@ NextLifeでは、活動や進捗、進め方、成果を公開します。公開
 
 [チャネル別の公開基準](docs/SOCIAL-TRANSPARENCY.md)
 
+**[言語標準](docs/LOCALIZATION.ja.md)**

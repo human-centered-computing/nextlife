@@ -24,3 +24,4 @@ NextLife 将公开记录工作、进度、流程与成果，并在 X（Twitter�
 
 [各渠道发布标准](docs/SOCIAL-TRANSPARENCY.md)
 
+**[语言规范](docs/LOCALIZATION.zh.md)**

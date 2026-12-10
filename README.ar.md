@@ -88,3 +88,5 @@ Run the existing NextVoice API/UI and NextLife portal Docker services; this work
 ## تكامل إدارة NextAI
 
 تدير صفحة `/nextai` أقسام Providers وModels وConnections عبر واجهة NextAI المستقلة. تتطلب القراءة `nextai.view` والتعديلات والاختبارات `nextai.manage` مع نطاق المؤسسة. تستخدم اللغات الإنجليزية والتركية والألمانية والعربية محدد اللغة المشترك واتجاه RTL للعربية. حُفظت مساعدة الرد الحالية. توجد تعليمات التشغيل وعقد البوابة في وثيقة معمارية NextAI.
+
+**[معيار اللغة](docs/LOCALIZATION.ar.md)**

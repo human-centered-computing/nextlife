@@ -24,3 +24,4 @@ NextLife dê kar, pêşketin û encaman bi eşkereyî nîşan bide. Em dê nûve
 
 [Standarda weşanê li gorî kanalê](docs/SOCIAL-TRANSPARENCY.md)
 
+**[Standardê ziman](docs/LOCALIZATION.ku.md)**

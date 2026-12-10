@@ -88,3 +88,5 @@ Run the existing NextVoice API/UI and NextLife portal Docker services; this work
 ## NextAI-Verwaltungsintegration
 
 Die Seite `/nextai` verwaltet Providers, Models und Connections über die eigenständige NextAI-API. Lesen erfordert `nextai.view`, Änderungen und Tests `nextai.manage`, jeweils mit Institutionsbereich. Englisch, Türkisch, Deutsch und Arabisch nutzen die gemeinsame Sprachauswahl und arabisches RTL. Die bisherige Antwortassistenz bleibt erhalten. Betrieb und Gateway-Vertrag sind in der NextAI-Architektur dokumentiert.
+
+**[Sprachstandard](docs/LOCALIZATION.de.md)**

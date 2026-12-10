@@ -24,3 +24,4 @@ NextLife documentará el trabajo, su progreso y sus resultados. Compartiremos ac
 
 [Normas de publicación por canal](docs/SOCIAL-TRANSPARENCY.md)
 
+**[Norma lingüística](docs/LOCALIZATION.es.md)**

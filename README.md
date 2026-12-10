@@ -136,3 +136,5 @@ NextAI API. Management writes/tests require `nextai.manage`; reads require `next
 with institution scope in both cases. English, Turkish, German and Arabic resources
 use the shared language selector and Arabic RTL. The existing response-assistance
 widget remains available. See [NextAI architecture](https://github.com/human-centered-computing/nextai/blob/main/docs/ARCHITECTURE.md) for deployment and gateway contracts.
+
+**[Localization standard](docs/LOCALIZATION.md)**

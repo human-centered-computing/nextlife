@@ -123,3 +123,5 @@ Run the existing NextVoice API/UI and NextLife portal Docker services; this work
 ## NextAI yönetim entegrasyonu
 
 `/nextai` ekranı Providers, Models ve Connections kayıtlarını bağımsız NextAI API üzerinden yönetir. Okuma için `nextai.view`, kayıt ve test için `nextai.manage` ve kurum kapsamı gerekir. Türkçe, İngilizce, Almanca ve Arapça kaynaklar ortak dil seçimini ve Arapça RTL düzenini kullanır. Mevcut yanıt desteği korunur. Kurulum ve gateway sözleşmesi NextAI mimari dokümanındadır.
+
+**[Dil standardı](docs/LOCALIZATION.tr.md)**
