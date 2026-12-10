@@ -21,6 +21,14 @@ Design, translation, research, field experience, documentation and code are welc
 
 **Repository scope:** This NextLife repository is public. NextLife Framework stays private and is the software development hub for human-centered computing.
 
+## Transparency and social participation
+
+NextLife is the public place to follow the work and contribute. We will explain what we are doing, why, where it stands, what changed and what benefit it delivered. We will share suitable updates on X (Twitter) and other social channels we use, linking back to the relevant NextLife or Next Agora page. We will not publish personal data, confidential institutional information or private NextLife Framework material.
+
+When a discussion opens for social participation, use the exact **[Next Agora topic hashtag](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/DISCUSSION-TAGS.md)** in its announcement or reply directly to the post. You can also contribute through Agora without social media. A registered tag is not necessarily being monitored. After human review, [Agora feedback reports](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/reports/README.md) will explain what input changed and which objections remain open without publishing personal data. Likes are not evidence of public opinion or human benefit.
+
+This is a publishing and participation plan. Automated monitoring and posting are not active.
+
 ## Next Life Sustainable Lifecycle
 
 ![Eight stages from Next Agora to Next Report, with a return loop and a conditional Next Support feedback loop.](docs/images/lifecycle-en.svg)

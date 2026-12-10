@@ -21,6 +21,14 @@ Tasarım, çeviri, araştırma, saha deneyimi, dokümantasyon ve kod katkıları
 
 **Depoların ayrımı:** Bu NextLife deposu herkese açıktır. NextLife Framework özel kalır ve insan merkezli bilişim yazılımının geliştirildiği merkezdir.
 
+## Şeffaflık ve sosyal medyadan katılım
+
+NextLife, çalışmalarımızı dışarıdan izleyip katkı sunabileceğiniz herkese açık alandır. Hangi işi neden yaptığımızı, akışın hangi aşamasında olduğumuzu, neyin değiştiğini ve insanlara ne fayda sağladığını burada açıklayacağız. Paylaşmaya uygun güncellemeleri X (Twitter) ve kullandığımız diğer sosyal kanallarda, ilgili NextLife veya Next Agora sayfasına bağlantı vererek duyuracağız. Kişisel verileri, kurum içi bilgileri ve özel NextLife Framework’ün içeriğini yayımlamayacağız.
+
+Sosyal katılıma açılan bir tartışmaya, duyuruda belirtilen **[Next Agora konu etiketini](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/DISCUSSION-TAGS.md)** kullanarak veya duyuruya yanıt vererek katılabilirsiniz. Sosyal medya kullanmıyorsanız doğrudan Next Agora’dan da görüş verebilirsiniz. Etiketin dizinde yer alması, konunun izlemeye açıldığı anlamına gelmez. Geri bildirimleri insan incelemesinden geçirip kişisel verileri yayımlamadan, hangi görüşün neyi değiştirdiğini ve hangi itirazların açık kaldığını [Agora geri bildirim raporlarında](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/reports/README.tr.md) açıklayacağız. Beğeni sayısını kamuoyu veya insan faydası kanıtı olarak kullanmayacağız.
+
+Bu bölüm yayın ve katılım planını açıklar. Otomatik takip veya yayın henüz açık değil.
+
 ## Next Life Sürdürülebilir Yaşam Döngüsü
 
 ![Next Agora’dan Next Report’a sekiz adım, ana dönüş oku ve koşullu Next Support geri bildirim döngüsü.](docs/images/lifecycle-tr.svg)

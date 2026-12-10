@@ -15,3 +15,8 @@ La era de la IA ha comenzado. NextLife busca abrir un camino centrado en las per
 Puedes contribuir con diseño, traducción, investigación, documentación y código. Abre un [Issue](https://github.com/human-centered-computing/nextlife/issues/new) o comparte tu idea en [Next Agora](https://github.com/human-centered-computing/nextagora). Crea una rama en tu fork y presenta una [solicitud de cambios](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork) a `main`. Explica el beneficio, las comprobaciones y los riesgos. El equipo revisa e integra los cambios tras las aprobaciones necesarias. No publiques datos personales ni secretos.
 
 [Next Life Sustainable Lifecycle](README.md#next-life-sustainable-lifecycle)
+
+## Transparencia y participación en redes sociales
+
+NextLife documentará el trabajo, su progreso y sus resultados. Compartiremos actualizaciones adecuadas en X (Twitter) y otros canales, con enlaces a la documentación y sin publicar datos personales ni contenido privado del Framework. Cuando se abra un debate, usa la **[etiqueta de Next Agora](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/DISCUSSION-TAGS.md)**, responde al anuncio o participa directamente en Agora. Los [informes](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/reports/README.md), revisados por personas, explicarán qué cambió gracias a las aportaciones. Registrar una etiqueta no activa el seguimiento; no hay seguimiento ni publicación automáticos.
+

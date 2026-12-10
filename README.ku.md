@@ -15,3 +15,8 @@ Serdema jîrekiya çêkirî (AI) dest pê kir. NextLife hewldanek e ku di vê se
 Tu dikarî bi sêwiran, werger, lêkolîn, belge an kodê beşdar bibî. [Issue](https://github.com/human-centered-computing/nextlife/issues/new) veke an ramana xwe li [Next Agora](https://github.com/human-centered-computing/nextagora) parve bike. Di fork-a xwe de şaxek çêke û [pull request](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork) ji bo `main` bişîne; feyde, kontrol û rîskan rave bike. Tîm piştî nirxandin û erêkirinê dikare guhertinê tev li `main` bike. Daneyên kesane an agahiyên veşartî parve neke.
 
 [Next Life Sustainable Lifecycle](README.md#next-life-sustainable-lifecycle)
+
+## Şefafî û beşdariya li medyaya civakî
+
+NextLife dê kar, pêşketin û encaman bi eşkereyî nîşan bide. Em dê nûvekirinên guncaw li X (Twitter) û kanalên din bi girêdanên wan parve bikin; daneyên kesane û naveroka Framework-a taybet nayên weşandin. Dema ku nîqaşek vebe, **[etîketa Next Agora](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/DISCUSSION-TAGS.md)** bi kar bîne, bersiva ragihandinê bide an rasterast li Agora beşdar bibe. [Rapor](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/reports/README.md) piştî nirxandina mirovî nîşan didin ka beşdariyên çi guhert. Tomarkirina etîketê nayê wateya şopandinê; şopandin û weşandina bixweber ne çalak in.
+

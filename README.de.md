@@ -14,6 +14,10 @@ Das Zeitalter der KI hat begonnen. NextLife möchte darin einen neuen, menschenz
 
 Design, Übersetzungen, Forschung, Dokumentation und Code sind willkommen. Eröffne ein [Issue](https://github.com/human-centered-computing/nextlife/issues/new) oder diskutiere Ideen in [Next Agora](https://github.com/human-centered-computing/nextagora). Erstelle einen Branch in deinem Fork und öffne einen [Pull Request](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork) für `main`. Beschreibe Nutzen, Prüfungen und Risiken. Die Verantwortlichen prüfen die Änderung und übernehmen sie nach den nötigen Freigaben. Teile keine personenbezogenen oder vertraulichen Daten.
 
+## Transparenz und Teilnahme in sozialen Medien
+
+NextLife ist der öffentliche Ort, an dem man Arbeiten, Abläufe und belegten Nutzen nachvollziehen kann. Geeignete Aktualisierungen veröffentlichen wir auf X (Twitter) und anderen von uns genutzten Kanälen mit einem Link zur Dokumentation. Personenbezogene Daten und Inhalte des privaten Frameworks bleiben geschützt. Nutze bei einer dafür geöffneten Diskussion den **[Themen-Hashtag von Next Agora](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/DISCUSSION-TAGS.md)**, antworte auf die Ankündigung oder beteilige dich direkt in Agora. Nach menschlicher Prüfung zeigen [Berichte](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/reports/README.de.md), was sich durch Rückmeldungen geändert hat. Ein registrierter Hashtag wird nicht automatisch beobachtet; automatische Beobachtung oder Veröffentlichung ist noch nicht aktiv.
+
 ## Next Life: Nachhaltiger Lebenszyklus
 
 ![Acht Schritte, Rückkopplung zu Next Agora und bedingte Rückmeldung aus Next Support.](docs/images/lifecycle-de.svg)

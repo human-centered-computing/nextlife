@@ -15,3 +15,8 @@
 欢迎贡献设计、翻译、研究、文档和代码。创建 [Issue](https://github.com/human-centered-computing/nextlife/issues/new)，或在 [Next Agora](https://github.com/human-centered-computing/nextagora) 讨论想法。在自己的派生仓库中创建分支并向 `main` 提交 [拉取请求](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork)，说明受益者、验证情况和风险。维护者在完成审查和必要审批后合并。请勿公开个人数据或机密信息。
 
 [Next Life Sustainable Lifecycle](README.md#next-life-sustainable-lifecycle)
+
+## 透明度与社交媒体参与
+
+NextLife 将公开记录工作、进度、流程与成果，并在 X（Twitter）及使用的其他渠道分享适合公开的更新，附上相应文档链接。我们不公开个人数据或私有 Framework 内容。讨论开放后，可使用 **[Next Agora 主题标签](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/DISCUSSION-TAGS.md)**、回复公告，或直接在 Agora 参与。经人工审查的[反馈报告](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/reports/README.md)会说明意见带来了哪些改变。登记标签不等于开启监测；目前没有自动监测或发布。
+
