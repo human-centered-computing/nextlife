@@ -4,15 +4,34 @@
 
 **[GitHub kurulum rehberi](docs/DEPLOYMENT.tr.md)** - NextCode central source / NextConfig institution configuration.
 
-> Uygulama kodu ve yerel Compose projesi şu anda Framework içinde kalmaktadır; bağımsız kod aktarımı ve doğrulaması ayrı çalışmadır. Bu depo çalışan bir kurulum iddiasında bulunmaz.
+> Ön yüz NextDesign’da geliştirilir; bu depo ortak uygulama kabuğunu paketler. Kurum ayarları NextConfig’te kalır.
 >
 > [Kaynak tanım](https://github.com/human-centered-computing/nextlife-framework/blob/main/NextLife/README.tr.md)
 
 - **Bağımsız ürün deposu:** [NextLife](https://github.com/human-centered-computing/nextlife)
 
-Uygulama kodu ve yerel Compose projesi şu anda Framework içinde kalmaktadır; bağımsız kod aktarımı ve doğrulaması ayrı çalışmadır. Bu depo çalışan bir kurulum iddiasında bulunmaz.
-
 Bu modül ayrı kurulur ve ortak NextID girişini kullanır. Harran ayarları ve marka dosyaları yalnızca özel NextConfig deposunun harran.edu.tr dizininden okunur. 30 Kasım 2026 tarihinde yerel giriş ve servis kontrolleri yapıldı. Gerçek kullanıcılar ve canlı veriler taşınmadı; canlı sisteme geçiş yapılmadı. Ayrıntılar ve kaynak geçmişi için İngilizce README ile migration-provenance.json dosyasına bakın.
+
+## NextLife nedir?
+
+**Yapay zekâ çağında, insan için birlikte.**
+
+NextLife, insan ve yapay zekâ ortaklığıyla fikirleri insan faydasına dönüştürmeyi amaçlayan bir ekosistemdir. **Bir iyilik hareketi** olarak, bir işin tamamlanmasıyla insana gerçekten fayda sağlamasını ayrı değerlendirir. Bu depo ortak uygulama kabuğunun ürün deposudur; ekosistemdeki modüller kendi kaynaklarına ve yaşam döngülerine sahiptir.
+
+### Fikirden insan faydasına
+
+1. [Next Agora](https://github.com/human-centered-computing/nextagora): ihtiyacı ve fikri tartış, sına, geliştir.
+2. [Human-Centered Universe](https://github.com/human-centered-computing/human-centered-universe): uygun fikirleri hikâyeye dönüştürüp varsayımlarını sına. Hikâye bir düşünce deneyidir, gerçek etki kanıtı değildir; her fikir için zorunlu değildir.
+3. [Next Roadmap](https://github.com/human-centered-computing/nextroadmap): insana ne ve nasıl fayda sağlanacağını, hangi modüllerin geliştirileceğini, NextLife’la nasıl bağlanacaklarını ve hangi açık kaynakların yeniden kullanılabileceğini belirle.
+4. [Next Project](https://github.com/human-centered-computing/nextproject): yetkilendirilen planı görevleri, sahipleri ve teslim ölçütleri olan bir projeye dönüştür.
+5. [Next Developer](https://github.com/human-centered-computing/nextdeveloper): geliştir ve ayrı dağıtım onayıyla kullanıma al.
+6. [NextResult](https://github.com/human-centered-computing/nextlife-framework/tree/main/NextResult): [NextVoice](https://github.com/human-centered-computing/nextlife-framework/tree/main/NextVoice) geri bildirimini diğer ölçümlerle birlikte değerlendir; kime ne fayda sağlandığını ve hangi yüklerin doğduğunu Agora’ya geri taşı.
+
+Bu akış bir tasarım ve çalışma çerçevesidir, tüm bağlantıların bugün çalıştığını göstermez.
+
+### Bu ürünün modüllerle ilişkisi
+
+Ortak arayüz ve menü NextLife kabuğunda birleşir. Ön yüzün kaynağı [NextDesign](https://github.com/human-centered-computing/nextdesign), ortak teknik tanımlar [Framework](https://github.com/human-centered-computing/nextlife-framework), kurum ayarları NextConfig kapsamındadır. [Bu deponun Dockerfile’ı](Dockerfile) NextDesign imajını temel alır. Aşağıdaki katalog modül sorumluluklarını açıklar; katalogda yer almak bir modülün canlıya alındığı anlamına gelmez.
 
 ## Module Portfolios
 
@@ -35,7 +54,7 @@ Yalnız navigasyon ve sorumluluk özeti. Kaynak kod, sürüm ve uygulamalar bağ
 
 ## Kaynak ve Docker komutları
 
-Ürün kaynağı bu bağımsız depodadır. Framework tanım ve mimari başvurusudur. Harran ayarları NextConfig altından alınır.
+Bu bağımsız depo uygulama kabuğunun paketlemesini taşır; ön yüz NextDesign’da geliştirilir. Framework tanım ve mimari başvurusudur. Harran ayarları NextConfig altından alınır.
 
 ```bash
 docker build -t hcc/nextlife:local .
