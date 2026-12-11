@@ -2,6 +2,7 @@
 
 # NextLife
 
+[Setup: Windows, macOS and Linux](SETUP.md)
 [Image gallery](docs/IMAGES.md)
 
 ![Together for people in the age of AI.](docs/images/cover-en.webp)
