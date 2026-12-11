@@ -2,6 +2,8 @@
 
 # NextLife
 
+[سير العمل والخوارزمية (بالإنجليزية)](docs/WORKFLOW.md)
+
 [معرض الصور](docs/IMAGES.md)
 
 ![معًا من أجل الإنسان في عصر الذكاء الاصطناعي.](docs/images/cover-ar.webp)

@@ -2,6 +2,8 @@
 
 # NextLife
 
+[Herikîna kar û algorîtma (Îngilîzî)](docs/WORKFLOW.md)
+
 [Galerîya wêneyan](docs/IMAGES.md)
 
 ![Di serdema AI de, bi hev re ji bo mirovan.](docs/images/cover-ku.webp)

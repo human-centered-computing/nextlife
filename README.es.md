@@ -2,6 +2,8 @@
 
 # NextLife
 
+[Flujo de trabajo y algoritmo (inglés)](docs/WORKFLOW.md)
+
 [Galería de imágenes](docs/IMAGES.md)
 
 ![Juntos por las personas en la era de la IA.](docs/images/cover-es.webp)
