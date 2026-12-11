@@ -2,6 +2,8 @@
 
 # NextLife
 
+[İş akışı ve algoritma](docs/WORKFLOW.tr.md)
+
 [Görsel galerisi](docs/IMAGES.md)
 
 ![Yapay zekâ çağında, insan için birlikte.](docs/images/cover-tr.webp)
@@ -21,11 +23,11 @@ Tasarım, çeviri, araştırma, saha deneyimi, dokümantasyon ve kod katkıları
 3. **Pull request açın.** Bu deponun `main` dalını hedefleyin. Neyi değiştirdiğinizi, kime nasıl fayda sağlayacağını, neyi kontrol ettiğinizi ve varsa riskleri yazın. İlgili Issue’yu bağlayın. Pull request bir değişiklik önerisidir; kendiliğinden birleşmez. [GitHub pull request rehberi](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork)
 4. **İnceleme ve birleştirme.** Proje sorumluları faydayı, dayanakları, projeye uygunluğu, erişilebilirliği ve mahremiyet dâhil riskleri değerlendirir; gerekirse düzeltme ister. Gerekli kontroller ve onaylar tamamlandığında yetkili bir sorumlu değişikliği `main` dalına alır. Ana dala alınması, canlıya alma onayı değildir.
 
-**Depoların ayrımı:** Bu NextLife deposu herkese açıktır. NextLife Framework özel kalır ve insan merkezli bilişim yazılımının geliştirildiği merkezdir.
+**Depoların ayrımı:** Bu NextLife deposu herkese açıktır. NextLife Framework, teknik mimariyi belgeleyen ayrı ve herkese açık depodur; kuruma özgü ayarlar ise özel NextConfig deposunda kalır.
 
 ## Şeffaflık ve sosyal medyadan katılım
 
-NextLife, çalışmalarımızı dışarıdan izleyip katkı sunabileceğiniz herkese açık alandır. Hangi işi neden yaptığımızı, akışın hangi aşamasında olduğumuzu, neyin değiştiğini ve insanlara ne fayda sağladığını burada açıklayacağız. Paylaşmaya uygun güncellemeleri X (Twitter) ve kullandığımız diğer sosyal kanallarda, ilgili NextLife veya Next Agora sayfasına bağlantı vererek duyuracağız. Kişisel verileri, kurum içi bilgileri ve özel NextLife Framework’ün içeriğini yayımlamayacağız.
+NextLife, çalışmalarımızı dışarıdan izleyip katkı sunabileceğiniz herkese açık alandır. Hangi işi neden yaptığımızı, akışın hangi aşamasında olduğumuzu, neyin değiştiğini ve insanlara ne fayda sağladığını burada açıklayacağız. Paylaşmaya uygun güncellemeleri X (Twitter) ve kullandığımız diğer sosyal kanallarda, ilgili NextLife veya Next Agora sayfasına bağlantı vererek duyuracağız. Kişisel verileri, kurum içi bilgileri ve özel NextConfig’in kuruma özgü içeriğini yayımlamayacağız.
 
 Sosyal katılıma açılan bir tartışmaya, duyuruda belirtilen **[Next Agora konu etiketini](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/DISCUSSION-TAGS.tr.md)** kullanarak veya duyuruya yanıt vererek katılabilirsiniz. Sosyal medya kullanmıyorsanız doğrudan Next Agora’dan da görüş verebilirsiniz. Etiketin dizinde yer alması, konunun izlemeye açıldığı anlamına gelmez. Geri bildirimleri insan incelemesinden geçirip kişisel verileri yayımlamadan, hangi görüşün neyi değiştirdiğini ve hangi itirazların açık kaldığını [Agora geri bildirim raporlarında](https://github.com/human-centered-computing/nextagora/blob/main/NextDiscussion/human-centered-social/reports/README.tr.md) açıklayacağız. Beğeni sayısını kamuoyu veya insan faydası kanıtı olarak kullanmayacağız.
 

@@ -2,6 +2,8 @@
 
 # NextLife
 
+[Ablauf und Algorithmus (Englisch)](docs/WORKFLOW.md)
+
 [Bildergalerie](docs/IMAGES.md)
 
 ![Gemeinsam für Menschen im Zeitalter der KI.](docs/images/cover-de.webp)

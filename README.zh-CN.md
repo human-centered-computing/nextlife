@@ -2,6 +2,8 @@
 
 # NextLife
 
+[工作流程与算法（英文）](docs/WORKFLOW.md)
+
 [图片库](docs/IMAGES.md)
 
 ![在人工智能时代，携手为人。](docs/images/cover-zh.webp)

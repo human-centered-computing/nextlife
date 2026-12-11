@@ -2,6 +2,8 @@
 
 # NextLife
 
+[ワークフローとアルゴリズム（英語）](docs/WORKFLOW.md)
+
 [画像ギャラリー](docs/IMAGES.md)
 
 ![AI時代に、人のために、ともに。](docs/images/cover-ja.webp)

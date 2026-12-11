@@ -2,6 +2,8 @@
 
 # NextLife
 
+[Workflow and algorithm](docs/WORKFLOW.md)
+
 [Image gallery](docs/IMAGES.md)
 
 ![Together for people in the age of AI.](docs/images/cover-en.webp)
@@ -21,7 +23,7 @@ Design, translation, research, field experience, documentation and code are welc
 3. **Open a pull request.** Target this repository’s `main`. Explain what changed, who benefits, what you checked and any risks or limits. Link the related issue. A pull request proposes a change; it does not merge it. [GitHub’s fork-to-PR guide](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork)
 4. **Review and merge.** Maintainers consider the contribution’s benefit, evidence, fit, accessibility, privacy and risks. They may request changes; an authorized maintainer merges after applicable checks and approvals. Merging does not authorize deployment.
 
-**Repository scope:** This NextLife repository is public. NextLife Framework stays private and is the software development hub for human-centered computing.
+**Repository scope:** This NextLife repository is public. NextLife Framework is a separate public technical architecture repository. Institution-specific configuration remains private in NextConfig.
 
 ## Transparency and social participation
 
