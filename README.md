@@ -1,6 +1,8 @@
+[English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [العربية](README.ar.md) · [Kurmancî](README.ku.md) · [Español](README.es.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+
 # NextLife
 
-[Türkçe](README.tr.md) · [English](README.md) · [Deutsch](README.de.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Kurdî](README.ku.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [▧](docs/IMAGES.md)
+[Image gallery](docs/IMAGES.md)
 
 ![Together for people in the age of AI.](docs/images/cover-en.webp)
 
