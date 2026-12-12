@@ -5,6 +5,7 @@ import argparse
 import ipaddress
 import json
 from pathlib import Path
+import re
 import secrets
 import subprocess
 
@@ -45,6 +46,11 @@ def check_certificate(certificate, key, hostnames):
 def prepare(state, domain, certificate, key, listen_ip):
     plan = render(domain)
     check_certificate(certificate, key, plan["proxy"]["tlsHostnames"])
+    compose = (HERE / "compose.yaml").read_text(encoding="utf-8")
+    images = re.findall(r"^[ \t]+image:[ \t]+(\S+)[ \t]*$", compose, re.MULTILINE)
+    if len(images) != 3 or any(not re.fullmatch(r"[a-z0-9./_-]+@sha256:[a-f0-9]{64}", x)
+                               for x in images):
+        raise ValueError("All three Compose image references must have literal SHA-256 pins.")
     template = (HERE / "gateway.conf").read_text(encoding="utf-8")
     config = (
         template.replace("__PORTAL_HOST__", plan["hosts"]["nextlife"])
@@ -98,8 +104,7 @@ def prepare(state, domain, certificate, key, listen_ip):
     }
     # Never reuse an identity volume with a differently rendered hostname/credential set.
     state.mkdir(mode=0o700, parents=False, exist_ok=False)
-    (state / "compose.yaml").write_text((HERE / "compose.yaml").read_text(encoding="utf-8"),
-                                       encoding="utf-8")
+    (state / "compose.yaml").write_text(compose, encoding="utf-8")
     (state / "gateway.conf").write_text(config, encoding="utf-8")
     (state / "fullchain.pem").write_bytes(certificate.read_bytes())
     (state / "privkey.pem").write_bytes(key.read_bytes())
