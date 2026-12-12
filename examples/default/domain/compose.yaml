@@ -36,7 +36,7 @@ services:
       - ./realm.json:/opt/keycloak/data/import/nextlife-local-realm.json:ro
     command: ["start", "--optimized", "--import-realm"]
   gateway:
-    image: __PORTAL_IMAGE__
+    image: ghcr.io/human-centered-computing/nextdesign-frontend@sha256:df9c942bcee02a24c314f589da0413d03958449a6263bc8a819e7691fd1e8cc4
     platform: linux/amd64
     depends_on: [nextid]
     networks: [edge, identity]
