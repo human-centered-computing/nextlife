@@ -50,7 +50,7 @@ class HostPlanTests(unittest.TestCase):
     def test_malformed_domain_rejected_before_output(self):
         for value in ("https://example.org", "example.org/path", "example.org:443",
                       "*.example.org", "a..example.org", "a-.org", "local", "127.0.0.1",
-                      "a.org\nInjected", "-a.org", "a.org.", "örnek.org",
+                      "a.org\nInjected", "-a.org", "a.org.", "örnek.org", "K.org",
                       "a" * 64 + ".org", "a.org "):
             with self.subTest(value=value):
                 result = invoke("--domain", value)
