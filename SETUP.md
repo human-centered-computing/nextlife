@@ -52,6 +52,17 @@ Bir commit kimliği ve `refs/heads/main` görülürse depo erişimi doğrulanmı
 
 **Tam kurulum komutu henüz doğrulanmadı.** Bu sayfada şu an uygulanabilir adımlar Docker ön kontrolü, örnek yayımlanmış imajı çekme ve profil seçimidir. Tam sürümün hazır imajlarla kurulumu, seçili profil için ayrı ortamda doğrulandıktan sonra kuruluma ait tek komut burada yayımlanacak.
 
+## Varsayılan kurulumda kendi alan adınızı kullanma
+
+Mac'teki yerel pilot yalnızca `127.0.0.1` adresini kullanır; DNS veya HTTPS kurulumu yapmaz. **Alan adıyla çalışacak sürüm hazırlanıyor.** Bu sürümde tek bir temel alan adı ayarlanacak; boş bırakılırsa `muratdelen.com` kullanılacak. Örneğin:
+
+| Temel alan adı | NextLife | NextID |
+| --- | --- | --- |
+| Varsayılan: `muratdelen.com` | `https://nextlife.muratdelen.com` | `https://nextid.muratdelen.com` |
+| Özel: `ornek.example` | `https://nextlife.ornek.example` | `https://nextid.ornek.example` |
+
+Kendi alan adınızda çalıştırmak için iki alt alan adının DNS kayıtlarını yetkili olduğunuz sunucuya yönlendirin ve HTTPS sertifikalarını hazırlayın. Alan adını seçmek, bu kayıtları oluşturmaz ve bir sunucuya dağıtım yapmaz. Kurulumun aynı alan adından NextID giriş adresini, NextLife'a dönüş adresini ve tarayıcı erişim izinlerini birlikte üretmesi gerekir. Bu yol doğrulanmadan mevcut bir alan adını veya çalışan kurulumu değiştirmeyin.
+
 ## İsteğe bağlı: Paket indirme tanısı
 
 Bu bölüm tam kurulum değildir ve sağlıklı indirme/çalıştırma testini daha önce yaptıysanız tekrar etmeniz gerekmez. NextDesign arayüz imajı, [GitHub Actions derleme ve yayın kaydı](https://github.com/human-centered-computing/nextdesign/actions/runs/48877326091) bulunan bir **indirme kontrolü örneğidir**. Aşağıdaki komutlar imajı indirir ve kaynak sürümü etiketini gösterir; servis çalıştırmaz.
