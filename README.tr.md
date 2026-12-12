@@ -2,7 +2,6 @@
 
 # NextLife
 
-[Kurulum: Windows, macOS ve Linux](SETUP.md)
 [Görsel galerisi](docs/IMAGES.md)
 
 ![Yapay zekâ çağında, insan için birlikte.](docs/images/cover-tr.webp)
