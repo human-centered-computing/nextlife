@@ -4,14 +4,14 @@
 
 ## 1. Docker hazırsa: önce yerel ön kontrol
 
-Mac'te Docker Desktop açıkken **Terminal**'i açın. Linux'ta standart terminali kullanın. Windows'ta Docker Desktop'ın Linux konteynerlerini çalıştırdığı WSL 2 / Ubuntu terminalini kullanın.
+Terminalde Docker motorunun çalıştığını ve Docker Compose'un kullanılabildiğini kontrol edin. Kurulum adımları işletim sistemine göre ayrılmaz.
 
 ```sh
 docker version --format '{{.Server.Os}}/{{.Server.Arch}}'
 docker compose version
 ```
 
-İlk komut Docker motorundan `linux/amd64` veya cihazınıza uygun `linux/arm64` benzeri yanıt vermeli. İkinci komut Compose sürümünü göstermeli. Bu adım konteyner açmaz, kod derlemez ve veri değiştirmez.
+İlk komut Docker sunucusunun türünü ve mimarisini gösterir. Bu pilot Linux konteynerleriyle `linux/amd64` (veya `linux/x86_64`) için doğrulandı; diğer mimariler için imaj uyumluluğu ayrıca doğrulanmalı. İkinci komut Compose sürümünü göstermeli. Bu adım konteyner açmaz, kod derlemez ve veri değiştirmez.
 
 ## 2. Kurum profilinizi seçin
 
@@ -29,7 +29,7 @@ Docker ön kontrolü geçince aşağıdaki **üç yoldan yalnızca birini** seç
 
 **Varsayılan:** Yukarıdaki açık örneği tarayıcıdan açın. Bu adım GitHub hesabı veya GHCR anahtarı istemez ve kurulum yapmaz.
 
-**Harran:** GitHub hesabınızla yukarıdaki özel kurum klasörünü açın. Aynı Mac'in Terminal uygulamasında, kodu klonlamadan Git erişimini de doğrulayabilirsiniz:
+**Harran:** GitHub hesabınızla yukarıdaki özel kurum klasörünü açın. Terminalden, kodu klonlamadan Git erişimini de doğrulayabilirsiniz:
 
 ```sh
 git ls-remote --exit-code https://github.com/human-centered-computing/nextconfig.git refs/heads/main
@@ -43,7 +43,7 @@ Bir commit kimliği ve `refs/heads/main` görülürse depo erişimi doğrulanmı
 
 ### Varsayılan profil: doğrulanan yerel pilot
 
-Intel Mac üzerinde ayrı Docker projesinden NextLife, NextID ve PostgreSQL doğrulandı. Gerçek giriş, çıkış, tekrar giriş istemi ve yerel NextID hesabı sınandı; Harran ayarı, eski veri, dış istek ya da yerel derleme kullanılmadı. Bu pilotun üç hizmeti vardır; tüm NextLife modüllerini kurmaz. Profil dosyaları açıktır ancak NextID ve NextDesign imajları için yetkili GHCR oturumu gerekir.
+Linux/amd64 Docker motorunda ayrı bir projede NextLife, NextID ve PostgreSQL doğrulandı. Gerçek giriş, çıkış, tekrar giriş istemi ve yerel NextID hesabı sınandı; Harran ayarı, eski veri, dış istek ya da yerel derleme kullanılmadı. Bu pilotun üç hizmeti vardır; tüm NextLife modüllerini kurmaz. Profil dosyaları açıktır ancak NextID ve NextDesign imajları için yetkili GHCR oturumu gerekir.
 
 Docker projesinin adı **HC NextLife** (`hc-nextlife`). Yeni ve boş bir çalışma klasöründe aşağıdaki adımı çalıştırın. `hc-nextlife` adı başka bir projeye aitse kurucu durur; mevcut kurulumu silmeyin veya yeniden adlandırmayın.
 
@@ -54,7 +54,7 @@ git clone --no-checkout https://github.com/human-centered-computing/nextlife.git
   bash examples/default/pilot/install.sh
 ```
 
-Başarılı olduğunda Mac'te `http://127.0.0.1:18780/home` adresini açın. Kurucu test hesabını ve parola dosyasının yerini Terminal'de belirtir; dosyayı paylaşmayın. Herhangi bir indirme veya giriş hatasında durun; eski projeyi silmeyin ya da yerel derlemeye dönmeyin.
+Başarılı olduğunda bu Docker motorunu çalıştıran cihazda `http://127.0.0.1:18780/home` adresini açın. Kurucu test hesabını ve parola dosyasının yerini Terminal'de belirtir; dosyayı paylaşmayın. Herhangi bir indirme veya giriş hatasında durun; eski projeyi silmeyin ya da yerel derlemeye dönmeyin.
 
 1. Açık varsayılan örneği veya yetkili kurum klasörünü seçin; gerçek veritabanı yedeği içe aktarmayın.
 2. Seçili sürüm için onaylanmış tüm modül imajlarını değişmez `sha256` özetiyle doğrulayın. Çekilemeyen imajla devam etmeyin. Bu test kaynak kod derlemez.
@@ -65,7 +65,7 @@ Başarılı olduğunda Mac'te `http://127.0.0.1:18780/home` adresini açın. Kur
 
 ## Varsayılan kurulumda kendi alan adınızı kullanma
 
-Mac'teki yerel pilot yalnızca `127.0.0.1` adresini kullanır; DNS veya HTTPS kurulumu yapmaz. **Alan adıyla çalışacak sürüm hazırlanıyor.** Bu sürümde tek bir temel alan adı ayarlanacak; boş bırakılırsa `muratdelen.com` kullanılacak. Örneğin:
+Yerel Docker pilotu yalnızca `127.0.0.1` adresini kullanır; DNS veya HTTPS kurulumu yapmaz. **Alan adıyla çalışacak sürüm hazırlanıyor.** Bu sürümde tek bir temel alan adı ayarlanacak; boş bırakılırsa `muratdelen.com` kullanılacak. Örneğin:
 
 | Temel alan adı | NextLife | NextID |
 | --- | --- | --- |
