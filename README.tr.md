@@ -145,3 +145,21 @@ Run the existing NextVoice API/UI and NextLife portal Docker services; this work
 `/nextai` ekranı Providers, Models ve Connections kayıtlarını bağımsız NextAI API üzerinden yönetir. Okuma için `nextai.view`, kayıt ve test için `nextai.manage` ve kurum kapsamı gerekir. Türkçe, İngilizce, Almanca ve Arapça kaynaklar ortak dil seçimini ve Arapça RTL düzenini kullanır. Mevcut yanıt desteği korunur. Kurulum ve gateway sözleşmesi NextAI mimari dokümanındadır.
 
 **[Dil standardı](docs/LOCALIZATION.tr.md)**
+
+## Modül menüsü nasıl çalışır?
+
+Bu şema bu depodaki Angular menüsünü anlatır; servisleri başlatmaz ve sunucu tarafındaki yetkilendirmeyi değiştirmez.
+
+```mermaid
+flowchart TD
+    A["NextLife açılır"] --> B["Modül listesini al"]
+    B --> C{"Yanıt kullanılabilir mi?"}
+    C -->|Evet| D["Geçerli kayıtları seç"]
+    D --> E["Modül bağlantılarını göster"]
+    C -->|Hayır| F["Modül bağlantılarını gizle"]
+    E --> G["15 saniye sonra yeniden kontrol et"]
+    F --> G
+    G --> B
+```
+
+[Kaynak ve regresyon testi](frontend/src/app/core/navigation/module-registry.service.spec.ts)
