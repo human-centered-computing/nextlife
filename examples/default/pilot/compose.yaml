@@ -40,7 +40,7 @@ services:
           create_host_path: false
     command: ["start", "--optimized", "--import-realm"]
   nextlife:
-    image: ghcr.io/human-centered-computing/nextdesign-frontend@sha256:ac22ff5fe8319d4cfd50a3d6e13442ab0bde0876aec5bdda1d83dabd4fe16294
+    image: ghcr.io/human-centered-computing/nextdesign-frontend@sha256:df9c942bcee02a24c314f589da0413d03958449a6263bc8a819e7691fd1e8cc4
     platform: linux/amd64
     ports:
       - "127.0.0.1:18780:80"

@@ -20,5 +20,6 @@
   },
   "serviceLinks": {
     "nextidAdmin": "http://127.0.0.1:18781/admin/"
-  }
+  },
+  "deploymentMode": "local-default"
 }
