@@ -13,9 +13,44 @@ docker compose version
 
 İlk komut Docker motorundan `linux/amd64` veya cihazınıza uygun `linux/arm64` benzeri yanıt vermeli. İkinci komut Compose sürümünü göstermeli. Bu adım konteyner açmaz, kod derlemez ve veri değiştirmez.
 
-## 2. Yayınlanmış modül imajını GitHub'dan indirmeyi sınayın
+## 2. Kurum profilinizi seçin
 
-NextDesign arayüz imajı, [GitHub Actions derleme ve yayın kaydı](https://github.com/human-centered-computing/nextdesign/actions/runs/48877326091) bulunan bir **indirme kontrolü örneğidir**. Aşağıdaki komutlar imajı indirir ve kaynak sürümü etiketini gösterir; servis çalıştırmaz.
+Docker ön kontrolü geçince aşağıdaki **üç yoldan yalnızca birini** seçin. Kullanacağınız profil dışında başka kurum ayarını almayın. NextDesign tanı testini çalıştırmak veya tekrar etmek gerekmez. Bir profilin okunabilmesi, o profile ait hizmetlerin kurulduğunu veya imajları indirme izniniz olduğunu göstermez.
+
+| Seçenek | Nereden alınır? | Şu an ne yapılabilir? |
+| --- | --- | --- |
+| **Kurum hesabım yok / Varsayılan** | [Herkese açık NextLife varsayılan örneği](https://github.com/human-centered-computing/nextlife/tree/main/examples/default). Özel NextConfig'teki profil adı `muratdelen.com`; alan adına bağlanmak gerekmez. | Profil, boş modül listesi ve standart veri dosyaları okunabilir ve kopyalanabilir. Özel depo veya kurum kimliği gerekmez. Hazır imajlarla tek komutluk tam kurulum henüz doğrulanmadı. |
+| **Harran profiline yetkim var** | [NextConfig / harran.edu.tr](https://github.com/human-centered-computing/nextconfig/tree/main/harran.edu.tr). Önce GitHub hesabınızla bu klasörü açabildiğinizi kontrol edin; sonra seçili sürüm imajlarına çekme erişimini ayrı sınayın. | Kurum ayarları kurumun yetkili erişimi altında alınır. Hazır imajlardan kurulum için gerekli sürüm listesi, ayrı veri birimleriyle başlangıç ve giriş testi doğrulanmadan mevcut servisleri değiştirmeyin. |
+| **Şanlıurfa Belediyesi profiline yetkim var** | [NextConfig / sanliurfa.bel.tr](https://github.com/human-centered-computing/nextconfig/tree/main/sanliurfa.bel.tr). | Bu yol yalnızca pasif başvuru şablonu ve kurgusal standart veriyi sağlar. Bugün belediye kurulumu başlatmaz. Kurum yetkisi, seçili modüller, imaj listesi ve kabul testi gerekir. |
+
+Özel profilleri kullanacak kişi, önce ilgili kuruma yetkili olmalı. Bir kurumun profilini okuyabilmek başka kurumun verisine erişim izni olarak değerlendirilmemeli. Bu kılavuz erişim hakkı vermez, canlı alan adları veya gizli bilgiler istemez.
+
+## 3. Seçili profilin erişimini doğrulayın
+
+**Varsayılan:** Yukarıdaki açık örneği tarayıcıdan açın. Bu adım GitHub hesabı veya GHCR anahtarı istemez ve kurulum yapmaz.
+
+**Harran:** GitHub hesabınızla yukarıdaki özel kurum klasörünü açın. Aynı Mac'in Terminal uygulamasında, kodu klonlamadan Git erişimini de doğrulayabilirsiniz:
+
+```sh
+git ls-remote --exit-code https://github.com/human-centered-computing/nextconfig.git refs/heads/main
+```
+
+Bir commit kimliği ve `refs/heads/main` görülürse depo erişimi doğrulanmıştır. Hata alırsanız burada durun; şifrenizi komuta yazmayın. Bu kontrol hiçbir Docker imajı veya konteyner oluşturmaz. GHCR paket erişimi, gerekirse **Paket indirme tanısı** ile ayrı sınanır.
+
+**Şanlıurfa:** Şablonu inceleyebilirsiniz; aktif kurulum olmadığı için buradan konteyner başlatmayın.
+
+## 4. Kuruluma geçiş ve kabul ölçütü
+
+1. Açık varsayılan örneği veya yetkili kurum klasörünü seçin; gerçek veritabanı yedeği içe aktarmayın.
+2. Seçili sürüm için onaylanmış tüm modül imajlarını değişmez `sha256` özetiyle doğrulayın. Çekilemeyen imajla devam etmeyin. Bu test kaynak kod derlemez.
+3. Temiz test ortamına `hc-nextlife-clean` gibi ayrı bir proje adı ve **yeni** veri birimleri verin. Açıkça adlandırılmış veya harici hacimleri, ağları, bağlı dizinleri, sabit konteyner adlarını ve portları da ayrı kontrol edin. Bunun için eski Docker konteynerlerini veya verileri silmek gerekmez.
+4. Modülün bağımsız açılışını, yetkili giriş ve gerçek NextLife menüsünden işlevini, komşu bir modül durduğunda beklenen davranışı ve tekrar başlatıldığında yeni test verisinin korunmasını ayrı sınayın.
+
+**Tam kurulum komutu henüz doğrulanmadı.** Bu sayfada şu an uygulanabilir adımlar Docker ön kontrolü, örnek yayımlanmış imajı çekme ve profil seçimidir. Tam sürümün hazır imajlarla kurulumu, seçili profil için ayrı ortamda doğrulandıktan sonra kuruluma ait tek komut burada yayımlanacak.
+
+## İsteğe bağlı: Paket indirme tanısı
+
+Bu bölüm tam kurulum değildir ve sağlıklı indirme/çalıştırma testini daha önce yaptıysanız tekrar etmeniz gerekmez. NextDesign arayüz imajı, [GitHub Actions derleme ve yayın kaydı](https://github.com/human-centered-computing/nextdesign/actions/runs/48877326091) bulunan bir **indirme kontrolü örneğidir**. Aşağıdaki komutlar imajı indirir ve kaynak sürümü etiketini gösterir; servis çalıştırmaz.
 
 ```sh
 IMAGE='ghcr.io/human-centered-computing/nextdesign-frontend@sha256:ac22ff5fe8319d4cfd50a3d6e13442ab0bde0876aec5bdda1d83dabd4fe16294'
@@ -26,27 +61,6 @@ docker pull "$IMAGE" &&
 Beklenen kaynak sürümü: `6bb39618991989f13b772aa7386ba03bc075bb44`. Bu yalnızca örnek imajın yayımlandığını ve bilgisayarınıza çekilebildiğini sınar; NextLife'ın tek başına veya bütün olarak çalıştığını göstermez.
 
 **`401 Unauthorized`, `denied` veya mimari hatası alırsanız burada durun.** Özel GHCR paketi için yetkili hesap gerekir; GitHub kod deposunu okuyabilmek paketi indirme hakkının kanıtı değil. Parola veya belirteci komuta, kılavuza ya da sohbete yapıştırmayın. Yetki sorununu çözmek için mevcut Docker verilerini silmeyin veya yerel derlemeye geçip onu yayın testi olarak saymayın.
-
-## 3. Kurum profilinizi seçin
-
-Docker çalışıyorsa tekrar kurmanız gerekmez. Yukarıdaki indirme kontrolü geçtikten sonra aşağıdaki **üç yoldan yalnızca birini** seçin. Bir profilin okunabilmesi, o profile ait hizmetlerin kurulduğunu veya imajları indirme izniniz olduğunu göstermez.
-
-| Seçenek | Nereden alınır? | Şu an ne yapılabilir? |
-| --- | --- | --- |
-| **Kurum hesabım yok / Varsayılan** | [Herkese açık NextLife varsayılan örneği](https://github.com/human-centered-computing/nextlife/tree/main/examples/default). Özel NextConfig'teki profil adı `muratdelen.com`; alan adına bağlanmak gerekmez. | Profil, boş modül listesi ve standart veri dosyaları okunabilir ve kopyalanabilir. Özel depo veya kurum kimliği gerekmez. Hazır imajlarla tek komutluk tam kurulum henüz doğrulanmadı. |
-| **Harran profiline yetkim var** | [NextConfig / harran.edu.tr](https://github.com/human-centered-computing/nextconfig/tree/main/harran.edu.tr). Önce GitHub hesabınızla bu klasörü açabildiğinizi kontrol edin; sonra seçili sürüm imajlarına çekme erişimini ayrı sınayın. | Kurum ayarları kurumun yetkili erişimi altında alınır. Hazır imajlardan kurulum için gerekli sürüm listesi, ayrı veri birimleriyle başlangıç ve giriş testi doğrulanmadan mevcut servisleri değiştirmeyin. |
-| **Şanlıurfa Belediyesi profiline yetkim var** | [NextConfig / sanliurfa.bel.tr](https://github.com/human-centered-computing/nextconfig/tree/main/sanliurfa.bel.tr). | Bu yol yalnızca pasif başvuru şablonu ve kurgusal standart veriyi sağlar. Bugün belediye kurulumu başlatmaz. Kurum yetkisi, seçili modüller, imaj listesi ve kabul testi gerekir. |
-
-Özel profilleri kullanacak kişi, önce ilgili kuruma yetkili olmalı. Bir kurumun profilini okuyabilmek başka kurumun verisine erişim izni olarak değerlendirilmemeli. Bu kılavuz erişim hakkı vermez, canlı alan adları veya gizli bilgiler istemez.
-
-## 4. Kuruluma geçiş ve kabul ölçütü
-
-1. Açık varsayılan örneği veya yetkili kurum klasörünü seçin; gerçek veritabanı yedeği içe aktarmayın.
-2. Seçili sürüm için onaylanmış tüm modül imajlarını değişmez `sha256` özetiyle doğrulayın. Çekilemeyen imajla devam etmeyin. Bu test kaynak kod derlemez.
-3. Temiz test ortamına `hc-nextlife-clean` gibi ayrı bir proje adı ve **yeni** veri birimleri verin. Açıkça adlandırılmış veya harici hacimleri, ağları, bağlı dizinleri, sabit konteyner adlarını ve portları da ayrı kontrol edin. Bunun için eski Docker konteynerlerini veya verileri silmek gerekmez.
-4. Modülün bağımsız açılışını, yetkili giriş ve gerçek NextLife menüsünden işlevini, komşu bir modül durduğunda beklenen davranışı ve tekrar başlatıldığında yeni test verisinin korunmasını ayrı sınayın.
-
-**Tam kurulum komutu henüz doğrulanmadı.** Bu sayfada şu an uygulanabilir adımlar Docker ön kontrolü, örnek yayımlanmış imajı çekme ve profil seçimidir. Tam sürümün hazır imajlarla kurulumu, seçili profil için ayrı ortamda doğrulandıktan sonra kuruluma ait tek komut burada yayımlanacak.
 
 ## Ayrı test: eski kaynak derleme pilotu
 
