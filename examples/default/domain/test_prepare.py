@@ -25,7 +25,12 @@ class BundleTests(unittest.TestCase):
             docker = bins / "docker"
             docker.write_text(
                 '#!/bin/sh\nprintf "%s\\n" "$*" >> "$DOCKER_TEST_LOG"\n'
-                '[ "$1" != version ] || echo linux/amd64\n',
+                'case "$1:$2" in\n'
+                'version:*) echo linux/amd64;;\n'
+                'volume:ls) [ -z "$DOCKER_RECOVERY" ] || echo hc-nextlife-domain_identity_data;;\n'
+                'volume:inspect) echo aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa;;\n'
+                'network:ls) [ -z "$DOCKER_EXISTING_NETWORK" ] || echo hc-nextlife-domain_edge;;\n'
+                'esac\n',
             )
             curl = bins / "curl"
             curl.write_text(
@@ -61,6 +66,28 @@ class BundleTests(unittest.TestCase):
             self.assertRegex(commands, r"compose .* pull")
             self.assertIn("up -d --no-build --pull never", commands)
             self.assertNotIn(" down ", commands)
+            recovery_args = ["bash", str(SCRIPT.with_name("install.sh")), str(state),
+                             "--network-cidr", "10.247.246.0/24"]
+            recovery_env = {**os.environ, "PATH": f"{bins}:" + os.environ["PATH"],
+                            "DOCKER_TEST_LOG": str(log), "DOCKER_RECOVERY": "1"}
+            blocked = subprocess.run(recovery_args, env={**recovery_env, "DOCKER_EXISTING_NETWORK": "1"},
+                                     capture_output=True, text=True)
+            self.assertNotEqual(blocked.returncode, 0)
+            self.assertIn("no project containers or networks", blocked.stderr)
+            self.assertFalse((state / "network.override.yaml").exists())
+            original = (state / "compose.env").read_bytes()
+            recovered = subprocess.run(recovery_args, env=recovery_env, capture_output=True, text=True)
+            self.assertEqual(recovered.returncode, 0, recovered.stdout + recovered.stderr)
+            self.assertEqual(original, (state / "compose.env").read_bytes())
+            self.assertIn("network.override.yaml", log.read_text())
+            override = (state / "network.override.yaml").read_text()
+            self.assertIn("subnet: 10.247.246.0/26", override)
+            self.assertIn("subnet: 10.247.246.64/26", override)
+            self.assertIn("subnet: 10.247.246.128/26", override)
+            changed = subprocess.run(recovery_args[:-1]+["10.247.245.0/24"],
+                                     env=recovery_env, capture_output=True, text=True)
+            self.assertNotEqual(changed.returncode, 0)
+            self.assertIn("It was not changed", changed.stderr)
 
     def test_https_bundle_uses_one_domain_and_never_overwrites(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -73,7 +100,8 @@ class BundleTests(unittest.TestCase):
             ], check=True, capture_output=True)
             state = root / "state"
             command = [sys.executable, str(SCRIPT), "--domain", "example.test", "--state",
-                       str(state), "--cert", str(cert), "--key", str(key)]
+                       str(state), "--cert", str(cert), "--key", str(key),
+                       "--network-cidr", "10.247.246.0/24"]
             result = subprocess.run(command, check=True, capture_output=True, text=True)
             self.assertIn("no services started", result.stdout)
             compose = (state / "compose.yaml").read_text()
@@ -102,6 +130,10 @@ class BundleTests(unittest.TestCase):
             self.assertFalse((root / "wrong").exists())
             self.assertNotEqual(subprocess.run(command, capture_output=True).returncode, 0)
             self.assertEqual(env, (state / "compose.env").read_text())
+            for bad in ("fc00::/24", "8.8.8.0/24", "10.1.0.0/25", "10.1.0.1/24"):
+                rejected = subprocess.run(command[:-1] + [bad], capture_output=True, text=True)
+                self.assertEqual(rejected.returncode, 2)
+                self.assertIn("private IPv4", rejected.stderr)
 
 
 if __name__ == "__main__":
