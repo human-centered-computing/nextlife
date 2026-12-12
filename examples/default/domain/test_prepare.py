@@ -1,0 +1,89 @@
+import json
+import os
+from pathlib import Path
+import stat
+import subprocess
+import sys
+import tempfile
+import unittest
+
+SCRIPT = Path(__file__).with_name("prepare.py")
+
+
+class BundleTests(unittest.TestCase):
+    def test_installer_uses_pulls_and_runs_https_probe_with_test_doubles(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            state, bins = root / "state", root / "bin"
+            state.mkdir()
+            bins.mkdir()
+            (state / "compose.env").write_text(
+                "NEXTLIFE_DOMAIN=example.test\nNEXTLIFE_LISTEN_IP=127.0.0.1\n"
+                "NEXTLIFE_STATE_ID=" + "a" * 32 + "\n",
+            )
+            log = root / "docker.log"
+            docker = bins / "docker"
+            docker.write_text(
+                '#!/bin/sh\nprintf "%s\\n" "$*" >> "$DOCKER_TEST_LOG"\n'
+                '[ "$1" != version ] || echo linux/amd64\n',
+            )
+            curl = bins / "curl"
+            curl.write_text(
+                '#!/bin/sh\ncase "$*" in\n'
+                '*nextlife.example.test:443:127.0.0.1*/health) echo ok;;\n'
+                '*nextid.example.test:443:127.0.0.1*/.well-known/openid-configuration)'
+                ' echo \'{"issuer":"https://nextid.example.test/realms/nextlife-local"}\';;\n'
+                '*) exit 2;;\nesac\n',
+            )
+            for stub in (docker, curl):
+                stub.chmod(0o700)
+            out = subprocess.run(
+                ["bash", str(SCRIPT.with_name("install.sh")), str(state)],
+                env={**os.environ, "PATH": f"{bins}:" + os.environ["PATH"],
+                     "DOCKER_TEST_LOG": str(log)},
+                check=False, capture_output=True, text=True,
+            )
+            self.assertEqual(out.returncode, 0, out.stderr + out.stdout)
+            self.assertIn("HTTPS portal and NextID issuer verified locally", out.stdout)
+            commands = log.read_text()
+            self.assertIn("compose -p hc-nextlife-domain", commands)
+            self.assertRegex(commands, r"compose .* pull")
+            self.assertIn("up -d --no-build --pull never", commands)
+            self.assertNotIn(" down ", commands)
+
+    def test_https_bundle_uses_one_domain_and_never_overwrites(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            cert, key = root / "cert.pem", root / "key.pem"
+            subprocess.run([
+                "openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1",
+                "-keyout", str(key), "-out", str(cert), "-subj", "/CN=nextlife.example.test",
+                "-addext", "subjectAltName=DNS:nextlife.example.test,DNS:nextid.example.test",
+            ], check=True, capture_output=True)
+            state = root / "state"
+            command = [sys.executable, str(SCRIPT), "--domain", "example.test", "--state",
+                       str(state), "--cert", str(cert), "--key", str(key)]
+            result = subprocess.run(command, check=True, capture_output=True, text=True)
+            self.assertIn("no services started", result.stdout)
+            env = (state / "compose.env").read_text()
+            self.assertRegex(env, r"NEXTLIFE_VIEWER_PASSWORD=[0-9a-f]{48}")
+            self.assertNotIn("PASSWORD", result.stdout)
+            self.assertEqual(stat.S_IMODE((state / "compose.env").stat().st_mode), 0o600)
+            self.assertEqual(stat.S_IMODE((state / "privkey.pem").stat().st_mode), 0o600)
+            self.assertEqual(stat.S_IMODE(state.stat().st_mode), 0o700)
+            runtime = json.loads((state / "runtime-config.json").read_text())
+            self.assertEqual(runtime["portalHomeUrl"], "https://nextlife.example.test")
+            self.assertEqual(runtime["auth"]["url"], "https://nextid.example.test")
+            client = json.loads((state / "realm.json").read_text())["clients"][0]
+            self.assertEqual(client["redirectUris"], ["https://nextlife.example.test/auth/callback"])
+            self.assertNotIn("harran", (state / "gateway.conf").read_text())
+            bad = [str(root / "wrong") if x == str(state) else
+                   "different.test" if x == "example.test" else x for x in command]
+            self.assertNotEqual(subprocess.run(bad, capture_output=True).returncode, 0)
+            self.assertFalse((root / "wrong").exists())
+            self.assertNotEqual(subprocess.run(command, capture_output=True).returncode, 0)
+            self.assertEqual(env, (state / "compose.env").read_text())
+
+
+if __name__ == "__main__":
+    unittest.main()
