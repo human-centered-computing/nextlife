@@ -37,7 +37,7 @@ Varsayılan `muratdelen.com` alanı için NextLife adresi `https://nextlife.mura
 
 Gerçek kurulum için iki alt alanın DNS kaydını ve HTTPS sertifikasını hazırlayın. Planı portal ve NextID yapılandırmasına birlikte uygulayın, yayımlanmış imajları indirme yetkinizi ve HTTPS giriş/çıkış akışını doğrulayın. Yerel pilot, bu İnternet kurulumundan ayrıdır.
 
-## HTTPS Compose candidate (Intel Mac / Linux amd64)
+## Install NextLife Default from published images (Intel Mac / Linux amd64)
 
 Requirements: Docker with Compose, Bash, Python 3, curl, and OpenSSL with
 `x509 -checkhost` support. Both hostnames need trusted HTTPS certificates; supply
@@ -46,18 +46,28 @@ must be free. Sign in to GHCR first if you have package pull permission; registr
 credentials are not passed to this installer. Check that your Docker context is
 the machine you intend to install on. Do not commit the private state directory.
 
-Run the installer from a reviewed release checkout. Omitting `--domain` uses
-`muratdelen.com`; change only that argument for a different base domain.
+From the root of a reviewed NextLife release checkout, use the same command for
+all profiles:
 
 ```sh
-bash examples/default/domain/install.sh "$HOME/nextlife-domain-state" \
+bash scripts/setup.sh
+```
+
+Choose **1) NextLife Default** and type your base domain, or press Enter to use
+`muratdelen.com`. The two HTTPS addresses and identity settings are generated
+from that one input. By default the installer reads your prepared
+`fullchain.pem` and `privkey.pem` from `${XDG_CONFIG_HOME:-$HOME/.config}/nextlife/tls/`.
+The production Compose project is `hc-nextlife`; it is distinct from the prior
+pilot projects. For an automated run with explicit TLS paths:
+
+```sh
+bash scripts/setup.sh --profile default --non-interactive \
   --cert /path/to/fullchain.pem --key /path/to/privkey.pem
 ```
 
 It defaults to binding `127.0.0.1:443` and smoke-tests the actual HTTPS portal
-and discovery issuer against that address. The private state directory must not
-exist on the first run. To intentionally expose via a server interface, pass
-`--listen-ip YOUR_SERVER_IPV4` on the first run and direct both DNS records there.
+and discovery issuer against that address. The default state directory is the private folder `${XDG_DATA_HOME:-$HOME/.local/share}/nextlife/default`. Use `--state` for a different new folder. Keep the same bundle for every resume of this Compose project. To intentionally expose via a server interface, pass
+`--listen-ip YOUR_SERVER_IPV4` on the first run and direct both DNS records there. The setup checks both names have an IPv4 response before starting; verify they route to the intended server.
 Binding a public interface exposes the NextLife and NextID routes; ensure the
 operator controls that host, its firewall and certificate. No admin route, raw
 NextID port, or database port is published. There is no automatic DNS, TLS
@@ -76,12 +86,15 @@ To resume the same installation without replacing secrets or combining with
 another identity volume:
 
 ```sh
-bash examples/default/domain/install.sh "$HOME/nextlife-domain-state"
+bash scripts/setup.sh --profile default --non-interactive
 ```
 
 This minimal HTTPS candidate does not provision real users or additional modules.
 A live installation is not considered verified until the published image pin,
-HTTPS ingress, DNS, sign-in and sign-out are independently checked.
+HTTPS ingress, DNS, sign-in and sign-out are independently checked. The exact
+runtime pinned here passed Intel Mac HTTPS loopback discovery, sign-in, account
+link, sign-out and reauthentication with a synthetic domain and certificate.
+That did not test any live names, certs or deployment.
 
 ### Isolated HTTPS acceptance on the same machine
 
