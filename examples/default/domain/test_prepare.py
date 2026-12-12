@@ -45,6 +45,17 @@ class BundleTests(unittest.TestCase):
             )
             self.assertEqual(out.returncode, 0, out.stderr + out.stdout)
             self.assertIn("HTTPS portal and NextID issuer verified locally", out.stdout)
+            ca_path = root / "synthetic cert.pem"
+            ca_path.touch()
+            trusted = subprocess.run(
+                ["bash", str(SCRIPT.with_name("install.sh")), str(state),
+                 "--ca-file", str(ca_path)],
+                env={**os.environ, "PATH": f"{bins}:" + os.environ["PATH"],
+                     "DOCKER_TEST_LOG": str(log)},
+                check=False, capture_output=True, text=True,
+            )
+            self.assertEqual(trusted.returncode, 0, trusted.stderr + trusted.stdout)
+            self.assertIn("HTTPS portal and NextID issuer verified locally", trusted.stdout)
             commands = log.read_text()
             self.assertIn("compose -p hc-nextlife-domain", commands)
             self.assertRegex(commands, r"compose .* pull")
@@ -65,6 +76,14 @@ class BundleTests(unittest.TestCase):
                        str(state), "--cert", str(cert), "--key", str(key)]
             result = subprocess.run(command, check=True, capture_output=True, text=True)
             self.assertIn("no services started", result.stdout)
+            compose = (state / "compose.yaml").read_text()
+            image_lines = [line.strip().removeprefix("image: ")
+                           for line in compose.splitlines() if line.strip().startswith("image: ")]
+            self.assertEqual(len(image_lines), 3)
+            self.assertIn("ghcr.io/human-centered-computing/nextdesign-frontend@sha256:df9c942bcee02a24c314f589da0413d03958449a6263bc8a819e7691fd1e8cc4", image_lines)
+            self.assertNotIn("__PORTAL_IMAGE__", compose)
+            for image in image_lines:
+                self.assertRegex(image, r"^[a-z0-9./_-]+@sha256:[a-f0-9]{64}$")
             env = (state / "compose.env").read_text()
             self.assertRegex(env, r"NEXTLIFE_VIEWER_PASSWORD=[0-9a-f]{48}")
             self.assertNotIn("PASSWORD", result.stdout)
