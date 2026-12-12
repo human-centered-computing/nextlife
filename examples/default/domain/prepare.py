@@ -43,7 +43,32 @@ def check_certificate(certificate, key, hostnames):
         raise ValueError("The certificate has expired.")
 
 
-def prepare(state, domain, certificate, key, listen_ip):
+PRIVATE_IPV4 = tuple(ipaddress.IPv4Network(cidr) for cidr in (
+    "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16",
+))
+
+
+def private_network(value):
+    try:
+        network = ipaddress.IPv4Network(value, strict=True)
+    except ValueError:
+        raise argparse.ArgumentTypeError("Use an aligned private IPv4 /24 CIDR.") from None
+    if network.prefixlen != 24 or not any(network.subnet_of(block) for block in PRIVATE_IPV4):
+        raise argparse.ArgumentTypeError("Use a /24 entirely within RFC 1918 private IPv4 space.")
+    return network
+
+
+def network_override(state, subnet):
+    lines = [f"# NEXTLIFE_NETWORK_CIDR={subnet}", "networks:"]
+    for name, child in zip(("edge", "identity", "database"), subnet.subnets(new_prefix=26)):
+        lines.extend((f"  {name}:", "    ipam:", "      config:", f"        - subnet: {child}",
+                      "    labels:", "      org.nextlife.state: ${NEXTLIFE_STATE_ID}"))
+    # This file is write-once. It leaves the original Compose bundle and secrets intact.
+    with (state / "network.override.yaml").open("x", encoding="utf-8") as out:
+        out.write("\n".join(lines) + "\n")
+
+
+def prepare(state, domain, certificate, key, listen_ip, subnet):
     plan = render(domain)
     check_certificate(certificate, key, plan["proxy"]["tlsHostnames"])
     compose = (HERE / "compose.yaml").read_text(encoding="utf-8")
@@ -118,6 +143,8 @@ def prepare(state, domain, certificate, key, listen_ip):
     env += [f"{name}={secrets.token_hex(24)}" for name in secret_keys]
     (state / "compose.env").write_text("\n".join(env) + "\n", encoding="utf-8")
     (state / "compose.env").chmod(0o600)
+    if subnet is not None:
+        network_override(state, subnet)
 
 
 def main():
@@ -128,9 +155,10 @@ def main():
     parser.add_argument("--key", type=Path, required=True, help="TLS private key, PEM")
     parser.add_argument("--listen-ip", type=ipaddress.IPv4Address, default="127.0.0.1",
                         help="host interface; default 127.0.0.1")
+    parser.add_argument("--network-cidr", type=private_network, metavar="PRIVATE_IPV4_24")
     args = parser.parse_args()
     try:
-        prepare(args.state, args.domain, args.cert, args.key, args.listen_ip)
+        prepare(args.state, args.domain, args.cert, args.key, args.listen_ip, args.network_cidr)
     except subprocess.CalledProcessError:
         parser.exit(1, "OpenSSL could not validate the supplied TLS files. See README.\n")
     except (ValueError, OSError) as err:
