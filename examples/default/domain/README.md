@@ -29,10 +29,79 @@ The renderer generates JSON only. It makes no network calls, reads no institutio
 3. Use `identity.environment` for NextID and apply `identity.realmPatch` to the matching Keycloak realm/client. It is a settings overlay, **not** a complete realm import. Apply the exact HTTPS callback, web origin and post-logout URL together. If the proxy terminates TLS, configure NextID to accept forwarded headers only from that trusted proxy, and have the proxy overwrite incoming forwarded headers. Keep the NextID/database upstream ports private.
 4. Check that OIDC discovery reports the exact generated issuer. Test sign-in, protected-page redirect and sign-out over HTTPS before routing real users. Do not enable insecure HTTP or wildcard redirects to bypass failures.
 
-This is a configuration renderer, not a finished Internet installer. It does not replace the localhost pilot or set up a server, DNS, certificates, or real accounts. Public source visibility does not guarantee anonymous registry access for the NextID and NextDesign images; use approved published digests and verify pull access before deployment. This document changes neither package visibility nor institutional configuration.
+The renderer is not the installer. Use the separate HTTPS Compose candidate below to start services after satisfying operator prerequisites; this profile does not replace the localhost pilot or set up DNS, issue certificates, or provision real accounts. Public source visibility does not guarantee anonymous registry access for the NextID and NextDesign images; use approved published digests and verify pull access before deployment. This document changes neither package visibility nor institutional configuration.
 
 ## Türkçe
 
 Varsayılan `muratdelen.com` alanı için NextLife adresi `https://nextlife.muratdelen.com`, NextID adresi `https://nextid.muratdelen.com` olarak üretilir. `--domain` ile kendi alan adınızı verdiğinizde iki adresle birlikte oturum açma dönüş adresi, oturum kapatma adresi, izinli tarayıcı kaynağı ve NextID kimlik adresi de değişir. Komut yalnızca JSON üretir; DNS kaydı açmaz, sertifika almaz ve Docker başlatmaz.
 
 Gerçek kurulum için iki alt alanın DNS kaydını ve HTTPS sertifikasını hazırlayın. Planı portal ve NextID yapılandırmasına birlikte uygulayın, yayımlanmış imajları indirme yetkinizi ve HTTPS giriş/çıkış akışını doğrulayın. Yerel pilot, bu İnternet kurulumundan ayrıdır.
+
+## HTTPS Compose candidate (Intel Mac / Linux amd64)
+
+Requirements: Docker with Compose, Bash, Python 3, curl, and OpenSSL with
+`x509 -checkhost` support. Both hostnames need trusted HTTPS certificates; supply
+one PEM chain and matching unencrypted private key covering both names. Port 443
+must be free. Sign in to GHCR first if you have package pull permission; registry
+credentials are not passed to this installer. Check that your Docker context is
+the machine you intend to install on. Do not commit the private state directory.
+
+Run the installer from a reviewed release checkout. Omitting `--domain` uses
+`muratdelen.com`; change only that argument for a different base domain.
+
+```sh
+bash examples/default/domain/install.sh "$HOME/nextlife-domain-state" \
+  --cert /path/to/fullchain.pem --key /path/to/privkey.pem
+```
+
+It defaults to binding `127.0.0.1:443` and smoke-tests the actual HTTPS portal
+and discovery issuer against that address. The private state directory must not
+exist on the first run. To intentionally expose via a server interface, pass
+`--listen-ip YOUR_SERVER_IPV4` on the first run and direct both DNS records there.
+Binding a public interface exposes the NextLife and NextID routes; ensure the
+operator controls that host, its firewall and certificate. No admin route, raw
+NextID port, or database port is published. There is no automatic DNS, TLS
+issuance or renewal. Replace the copied certificate files in your private
+bundle and recreate the gateway when renewing them.
+
+The smoke test does not verify public DNS or a real browser session. Open the
+portal from an authorized machine, sign in with the synthetic
+`nextlife-local-viewer` account (generated password is stored privately in
+`STATE/compose.env`), then sign out and confirm protected access needs a fresh
+login. For a loopback-only integration test with a private test CA and
+`example.test`, pass `--ca-file /path/to/test-ca.pem` before the certificate
+arguments; do not use an untrusted or test certificate for public access.
+
+To resume the same installation without replacing secrets or combining with
+another identity volume:
+
+```sh
+bash examples/default/domain/install.sh "$HOME/nextlife-domain-state"
+```
+
+This minimal HTTPS candidate does not provision real users or additional modules.
+A live installation is not considered verified until the published image pin,
+HTTPS ingress, DNS, sign-in and sign-out are independently checked.
+
+### Isolated HTTPS acceptance on the same machine
+
+Do not edit DNS, `/etc/hosts`, or the system trust store. A reviewer may use a
+throwaway directory, names reserved for tests, and a synthetic certificate:
+
+```sh
+TEST_DIR="$(mktemp -d)"
+umask 077
+openssl req -x509 -newkey rsa:2048 -nodes -days 1 \
+  -keyout "$TEST_DIR/key.pem" -out "$TEST_DIR/cert.pem" \
+  -subj '/CN=nextlife.example.test' \
+  -addext 'subjectAltName=DNS:nextlife.example.test,DNS:nextid.example.test'
+bash examples/default/domain/install.sh "$TEST_DIR/state" \
+  --ca-file "$TEST_DIR/cert.pem" --domain example.test \
+  --cert "$TEST_DIR/cert.pem" --key "$TEST_DIR/key.pem"
+```
+
+The script uses curl's per-request hostname mappings to test the loopback
+listener. For the browser test, use a **disposable Chromium process** mapped to
+`127.0.0.1` for only `nextlife.example.test` and `nextid.example.test`. Trust
+only the test certificate public-key pin in that process, not all TLS errors.
+This local test does not validate live DNS, operational TLS or a public rollout.
