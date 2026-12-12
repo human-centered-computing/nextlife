@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "profileKey": "default",
+  "displayName": "NextLife Default",
+  "institution": null,
+  "mode": "local-reference",
+  "deploymentEnabled": false,
+  "defaultLocale": "tr",
+  "runtime": null,
+  "moduleDefaults": "modules.json",
+  "standardData": "organization.json"
+}
