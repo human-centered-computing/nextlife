@@ -27,16 +27,26 @@ Beklenen kaynak sürümü: `6bb39618991989f13b772aa7386ba03bc075bb44`. Bu yalnı
 
 **`401 Unauthorized`, `denied` veya mimari hatası alırsanız burada durun.** Özel GHCR paketi için yetkili hesap gerekir; GitHub kod deposunu okuyabilmek paketi indirme hakkının kanıtı değil. Parola veya belirteci komuta, kılavuza ya da sohbete yapıştırmayın. Yetki sorununu çözmek için mevcut Docker verilerini silmeyin veya yerel derlemeye geçip onu yayın testi olarak saymayın.
 
-## 3. NextLife modüllerini temiz ortamda kurma: kabul koşulları
+## 3. Kurum profilinizi seçin
 
-Kurum hesabınız yoksa [herkese açık varsayılan profil](https://github.com/human-centered-computing/nextlife/tree/main/examples/default) ile başlayın. Bu dosyalar boş ve pasif yapılandırma örneğidir; özel NextConfig erişimi gerektirmez ve kurulum başlatmaz.
+Docker çalışıyorsa tekrar kurmanız gerekmez. Yukarıdaki indirme kontrolü geçtikten sonra aşağıdaki **üç yoldan yalnızca birini** seçin. Bir profilin okunabilmesi, o profile ait hizmetlerin kurulduğunu veya imajları indirme izniniz olduğunu göstermez.
 
-- Kurum kurulumu için yetkili **özel NextConfig / Harran profili** ve onun onaylı imaj listesi gerekir. Kurum ayarları, veritabanı yedekleri ve sırlar herkese açık depoya konmaz.
-- Her seçili modülün yayımlanmış imajını sabit `sha256` özetiyle alın; çekilemeyen imajla kuruluma başlamayın. Kurulum testi kaynak kod derlemez.
-- Test ortamı ayrı bir proje adıyla (örneğin `hc-nextlife-clean`) ve **yeni** veri birimleriyle çalışır. Proje adını değiştirmek tek başına yeterli değildir: açıkça adlandırılmış veya harici veri birimleri, ağlar, bağlı dosyalar, sabit konteyner adları ve portlar da çakışmamalı. Eski ortamın kayıt ve veri birimlerini silmeyin.
-- Bir modülün bağımsız çalışması, yetkili giriş, gerçek NextLife menüsü ve başka modül kapalıyken beklenen davranış ayrı doğrulanır. Docker'ın sağlık durumu veya bir sayfanın açılması tek başına kabul sayılmaz.
+| Seçenek | Nereden alınır? | Şu an ne yapılabilir? |
+| --- | --- | --- |
+| **Kurum hesabım yok / Varsayılan** | [Herkese açık NextLife varsayılan örneği](https://github.com/human-centered-computing/nextlife/tree/main/examples/default). Özel NextConfig'teki profil adı `muratdelen.com`; alan adına bağlanmak gerekmez. | Profil, boş modül listesi ve standart veri dosyaları okunabilir ve kopyalanabilir. Özel depo veya kurum kimliği gerekmez. Hazır imajlarla tek komutluk tam kurulum henüz doğrulanmadı. |
+| **Harran profiline yetkim var** | [NextConfig / harran.edu.tr](https://github.com/human-centered-computing/nextconfig/tree/main/harran.edu.tr). Önce GitHub hesabınızla bu klasörü açabildiğinizi kontrol edin; sonra seçili sürüm imajlarına çekme erişimini ayrı sınayın. | Kurum ayarları kurumun yetkili erişimi altında alınır. Hazır imajlardan kurulum için gerekli sürüm listesi, ayrı veri birimleriyle başlangıç ve giriş testi doğrulanmadan mevcut servisleri değiştirmeyin. |
+| **Şanlıurfa Belediyesi profiline yetkim var** | [NextConfig / sanliurfa.bel.tr](https://github.com/human-centered-computing/nextconfig/tree/main/sanliurfa.bel.tr). | Bu yol yalnızca pasif başvuru şablonu ve kurgusal standart veriyi sağlar. Bugün belediye kurulumu başlatmaz. Kurum yetkisi, seçili modüller, imaj listesi ve kabul testi gerekir. |
 
-**Tam kurulum komutu:** Bu pilot sayfada, yalnız yayımlanmış imajları kullanan Harran profilinin tek komutla kurulumu henüz doğrulanmadı. Yukarıdaki iki adım güvenli ön kontrol ve indirme testidir. Tam kurulum için kaynak derleme komutlarını bunların devamı gibi çalıştırmayın.
+Özel profilleri kullanacak kişi, önce ilgili kuruma yetkili olmalı. Bir kurumun profilini okuyabilmek başka kurumun verisine erişim izni olarak değerlendirilmemeli. Bu kılavuz erişim hakkı vermez, canlı alan adları veya gizli bilgiler istemez.
+
+## 4. Kuruluma geçiş ve kabul ölçütü
+
+1. Açık varsayılan örneği veya yetkili kurum klasörünü seçin; gerçek veritabanı yedeği içe aktarmayın.
+2. Seçili sürüm için onaylanmış tüm modül imajlarını değişmez `sha256` özetiyle doğrulayın. Çekilemeyen imajla devam etmeyin. Bu test kaynak kod derlemez.
+3. Temiz test ortamına `hc-nextlife-clean` gibi ayrı bir proje adı ve **yeni** veri birimleri verin. Açıkça adlandırılmış veya harici hacimleri, ağları, bağlı dizinleri, sabit konteyner adlarını ve portları da ayrı kontrol edin. Bunun için eski Docker konteynerlerini veya verileri silmek gerekmez.
+4. Modülün bağımsız açılışını, yetkili giriş ve gerçek NextLife menüsünden işlevini, komşu bir modül durduğunda beklenen davranışı ve tekrar başlatıldığında yeni test verisinin korunmasını ayrı sınayın.
+
+**Tam kurulum komutu henüz doğrulanmadı.** Bu sayfada şu an uygulanabilir adımlar Docker ön kontrolü, örnek yayımlanmış imajı çekme ve profil seçimidir. Tam sürümün hazır imajlarla kurulumu, seçili profil için ayrı ortamda doğrulandıktan sonra kuruluma ait tek komut burada yayımlanacak.
 
 ## Ayrı test: eski kaynak derleme pilotu
 
