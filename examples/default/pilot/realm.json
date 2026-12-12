@@ -1,0 +1,57 @@
+{
+  "realm": "nextlife-local",
+  "displayName": "NextLife Local",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "loginTheme": "nextid",
+  "roles": {
+    "realm": [
+      {
+        "name": "nextid.view"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "nextlife-local-shell",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://127.0.0.1:18780/auth/callback"
+      ],
+      "webOrigins": [
+        "http://127.0.0.1:18780"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://127.0.0.1:18780/"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "nextlife-local-viewer",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "NextLife",
+      "lastName": "Local Viewer",
+      "email": "viewer@example.invalid",
+      "realmRoles": [
+        "nextid.view"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${NEXTLIFE_VIEWER_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}
