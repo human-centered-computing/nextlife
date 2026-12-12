@@ -1,12 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
-project=hc-nextlife-clean
-if [[ $# -ne 0 ]]; then
-  [[ $# -eq 2 && "$1" == --project ]] || { echo 'Usage: install.sh [--project hc-nextlife-clean-SUFFIX]' >&2; exit 1; }
-  [[ "$2" =~ ^hc-nextlife-clean-[a-z0-9][a-z0-9-]{0,23}$ ]] || { echo 'Invalid isolated project name.' >&2; exit 1; }
-  project=$2
-fi
+project=hc-nextlife
+[[ $# -eq 0 ]] || { echo 'Usage: install.sh' >&2; exit 1; }
 state_dir=".runtime/$project"
 env_file="$state_dir/local.env"
 for tool in docker openssl curl; do command -v "$tool" >/dev/null || { echo "Missing: $tool" >&2; exit 1; }; done
