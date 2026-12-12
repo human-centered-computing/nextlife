@@ -13,6 +13,8 @@ LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", re.ASCII)
 
 
 def base_domain(value):
+    if not value.isascii():
+        raise argparse.ArgumentTypeError("Use ASCII IDNA notation for international domains.")
     domain = value.lower()
     labels = domain.split(".")
     if len(domain) > 244 or len(labels) < 2 or not all(LABEL.fullmatch(x) for x in labels):
