@@ -133,3 +133,24 @@ the **same private state directory** and append the CIDR. Recovery is allowed
 only when the volume matches that bundle and this project has neither
 containers nor networks. The additional network settings are persisted once;
 the original identity settings, certificate and secrets are left in place.
+
+### Test Setup without changing normal installations
+
+Use the same entry point in explicit test mode. This uses only a reserved
+`.test` domain (`example.test` by default), a synthetic certificate, and the
+loopback interface. It creates `test-nextlife-setup` and its own
+`test-nextlife-setup_identity_data` volume. It never uses the normal bundle
+or its TLS settings and does not stop or delete other resources. Port 443 on
+loopback must already be free; the installer does not free it.
+
+```sh
+bash scripts/setup.sh --test --profile default --non-interactive \
+  --state "$TEST_DIR/state" --ca-file "$TEST_DIR/cert.pem" \
+  --cert "$TEST_DIR/cert.pem" --key "$TEST_DIR/key.pem"
+```
+
+The optional `--network-cidr` applies only to this project's separate test
+networks when running with `--test`. Use an operator-verified separate /24;
+do not reuse another installation's subnet. If a different bundle path is
+not supplied, test state is stored under the dedicated `nextlife/test-default`
+directory in the XDG data location. It cannot resume an existing normal bundle.
