@@ -17,7 +17,10 @@ if [[ ${1:-} == "--ca-file" ]]; then
   ca_file=$2
   shift 2
 fi
-if [[ $# -gt 0 ]]; then
+recover_cidr=
+if [[ -f "$state/compose.env" && $# -eq 2 && "$1" == --network-cidr ]]; then
+  recover_cidr=$2
+elif [[ $# -gt 0 ]]; then
   python3 "$here/prepare.py" --state "$state" "$@"
 elif [[ ! -f "$state/compose.env" ]]; then
   usage
@@ -61,11 +64,56 @@ for prefix in ("nextlife", "nextid"):
         raise SystemExit(f"DNS prerequisite not met: {host} has no IPv4 address.")
 PY
 fi
-if docker volume ls --format '{{.Name}}' | grep -Fxq "${project}_identity_data"; then
+volumes=$(docker volume ls --format '{{.Name}}')
+containers=$(docker ps -aq --filter "label=com.docker.compose.project=$project")
+networks=$(docker network ls --filter "label=com.docker.compose.project=$project" --format '{{.Name}}')
+owned_volume=false
+if grep -Fxq "${project}_identity_data" <<<"$volumes"; then
   owner=$(docker volume inspect --format '{{ index .Labels "org.nextlife.state" }}' "${project}_identity_data")
   [[ "$owner" == "$state_id" ]] || { echo "Existing project volume has different settings. Use its original bundle; no changes made." >&2; exit 1; }
+  owned_volume=true
+elif [[ -n "$containers" ]]; then
+  echo "Existing project containers have no matching identity volume; no changes made." >&2
+  exit 1
 fi
+override="$state/network.override.yaml"
+if [[ -n "$recover_cidr" && ! -f "$override" ]]; then
+  if [[ "$owned_volume" != true || -n "$containers" || -n "$networks" ]]; then
+    echo "CIDR recovery requires the original matching identity volume and no project containers or networks; no changes made." >&2
+    exit 1
+  fi
+  python3 - "$here" "$state" "$recover_cidr" <<'PY'
+import argparse
+from pathlib import Path
+import sys
+
+sys.path.insert(0, sys.argv[1])
+from prepare import network_override, private_network
+
+try:
+    network_override(Path(sys.argv[2]), private_network(sys.argv[3]))
+except (argparse.ArgumentTypeError, OSError) as error:
+    raise SystemExit(f"Could not persist network recovery: {error}")
+PY
+fi
+if [[ -f "$override" && -n "$recover_cidr" ]]; then
+  saved=$(sed -n 's/^# NEXTLIFE_NETWORK_CIDR=//p' "$override")
+  [[ "$saved" == "$recover_cidr" ]] || {
+    echo "This bundle already uses network CIDR $saved. It was not changed." >&2
+    exit 1
+  }
+fi
+while IFS= read -r network; do
+  if [[ -n "$network" ]]; then
+    owner=$(docker network inspect --format '{{ index .Labels "org.nextlife.state" }}' "$network")
+    [[ "$owner" == "$state_id" ]] || {
+      echo "Existing project network has different settings; no changes made." >&2
+      exit 1
+    }
+  fi
+done <<<"$networks"
 compose=(docker compose -p "$project" --env-file "$config" -f "$state/compose.yaml")
+if [[ -f "$override" ]]; then compose+=(-f "$override"); fi
 "${compose[@]}" config --quiet
 "${compose[@]}" pull
 "${compose[@]}" up -d --no-build --pull never --wait --wait-timeout 150
