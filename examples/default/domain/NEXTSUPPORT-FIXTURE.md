@@ -10,7 +10,7 @@ scope reduction and does not change that target.
 
 Requirements: the reviewed NextDesign code in
 [NextDesign #28](https://github.com/human-centered-computing/nextdesign/pull/28)
-must be available as an exact approved registry digest, and the test machine
+must be available as an exact approved registry digest, [The test-only candidate was verified and privately published without a deployment step](https://github.com/human-centered-computing/nextdesign/actions/runs/48938051389); the test machine
 must already be authorized to pull that image, NextID and the pinned NextSupport
 candidate. Never pass credentials to this command. Use free loopback port 19443 (the ordinary test's 443 remains untouched)
 and, if required, your own already-verified non-overlapping private /24.
@@ -20,6 +20,7 @@ Run from this source tree:
 ```bash
 umask 077
 TEST_DIR="$(mktemp -d)"
+APPROVED_TEST_FRONTEND_DIGEST='ghcr.io/human-centered-computing/nextdesign-frontend@sha256:1c94d8d17c50867fa6f321155eaa59c1affe8530c2039895092b9c1928de620f'
 openssl req -x509 -newkey rsa:2048 -nodes -days 1 \
   -keyout "$TEST_DIR/key.pem" -out "$TEST_DIR/cert.pem" \
   -subj '/CN=nextlife.example.test' \
