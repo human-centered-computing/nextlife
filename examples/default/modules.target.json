@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "kind": "installation-target-not-release-lock",
+  "profiles": [
+    "default",
+    "harran"
+  ],
+  "deploymentReady": false,
+  "expectedModuleCount": 16,
+  "groups": {
+    "platform": [
+      "nextlife",
+      "nextid",
+      "nextrole",
+      "nextlog",
+      "nextsupport"
+    ],
+    "organizationAndWorkflow": [
+      "nextorg",
+      "nextvoice",
+      "nextproject",
+      "nextresult",
+      "nextdeveloper"
+    ],
+    "aiAndPrivacy": [
+      "nextai",
+      "nextshield",
+      "nexthuman"
+    ],
+    "notificationContributionAndLedger": [
+      "nextnotify",
+      "nextcontribution",
+      "nextledger"
+    ]
+  },
+  "installation": "Each profile supplies its own data, identity, domains, and credentials. This inventory grants no access and activates nothing.",
+  "releaseGate": [
+    "verified-published-images",
+    "standalone-functions",
+    "authorized-browser-integration",
+    "single-command-profile-acceptance"
+  ]
+}
