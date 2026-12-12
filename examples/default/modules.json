@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "profileKey": "default",
+  "modules": [],
+  "defaults": {
+    "enabled": false
+  },
+  "applyMode": "reference-only"
+}
