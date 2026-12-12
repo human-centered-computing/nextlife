@@ -2,7 +2,11 @@
 
 This additive fixture creates a separate, synthetic NextLife Test realm and
 adds one real read-only NextSupport route. It does **not** change the normal
-NextLife Default launcher or any institutional profile.
+NextLife launcher or any institutional profile. The present identity-only
+`local-default` implementation is a core pilot, not the final Default product.
+Final Default is expected to cover the same 16 planned modules as Harran,
+with independent blank settings and data. This single-module fixture is not a
+scope reduction and does not change that target.
 
 Requirements: the reviewed NextDesign code in
 [NextDesign #28](https://github.com/human-centered-computing/nextdesign/pull/28)
