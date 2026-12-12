@@ -11,10 +11,10 @@ for cmd in docker curl python3; do command -v "$cmd" >/dev/null || { echo "Missi
 here=$(cd -- "$(dirname -- "$0")" && pwd -P)
 state=$1
 shift
-extra_curl=()
+ca_file=
 if [[ ${1:-} == "--ca-file" ]]; then
   [[ $# -ge 2 && -f "$2" ]] || usage
-  extra_curl=(--cacert "$2")
+  ca_file=$2
   shift 2
 fi
 if [[ $# -gt 0 ]]; then
@@ -23,6 +23,13 @@ elif [[ ! -f "$state/compose.env" ]]; then
   usage
 fi
 state=$(cd -- "$state" && pwd -P)
+curl_https() {
+  if [[ -n "$ca_file" ]]; then
+    curl --cacert "$ca_file" "$@"
+  else
+    curl "$@"
+  fi
+}
 unset NEXTLIFE_DOMAIN NEXTLIFE_LISTEN_IP NEXTLIFE_STATE_ID NEXTLIFE_DB_PASSWORD
 unset NEXTLIFE_ADMIN_PASSWORD NEXTLIFE_VIEWER_PASSWORD
 arch=$(docker version --format '{{.Server.Os}}/{{.Server.Arch}}')
@@ -64,8 +71,8 @@ identity="nextid.$domain"
 issuer="https://$identity/realms/nextlife-local"
 
 for ((attempt=0;attempt<30;attempt++)); do
-  if curl -fsS --noproxy '*' --max-time 4 ${extra_curl[@]+"${extra_curl[@]}"}" --resolve "$portal:443:$bind" "https://$portal/health" 2>/dev/null | grep -qx ok &&
-     curl -fsS --noproxy '*' --max-time 4 ${extra_curl[@]+"${extra_curl[@]}"}" --resolve "$identity:443:$bind" "$issuer/.well-known/openid-configuration" 2>/dev/null |
+  if curl_https -fsS --noproxy '*' --max-time 4 --resolve "$portal:443:$bind" "https://$portal/health" 2>/dev/null | grep -qx ok &&
+     curl_https -fsS --noproxy '*' --max-time 4 --resolve "$identity:443:$bind" "$issuer/.well-known/openid-configuration" 2>/dev/null |
          python3 -c 'import json,sys
 try: sys.exit(json.load(sys.stdin).get("issuer") != sys.argv[1])
 except (ValueError, AttributeError): sys.exit(1)' "$issuer"; then
