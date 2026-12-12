@@ -103,7 +103,7 @@ Başarılı olduğunda bu Docker motorunu çalıştıran cihazda `http://127.0.0
 
 ## Varsayılan kurulumda kendi alan adınızı kullanma
 
-Yerel Docker pilotu yalnızca `127.0.0.1` adresini kullanır; DNS veya HTTPS kurulumu yapmaz. **Alan adıyla çalışan varsayılan pilot, örnek alan adlarında HTTPS giriş ve çıkış testini geçti.** Ortak profil seçicisi ve gerçek DNS üzerinden kurulum doğrulaması henüz tamamlanmadı. Bu profilde tek bir temel alan adı ayarlanır; boş bırakılırsa `muratdelen.com` kullanılacak. Örneğin:
+Yerel Docker pilotu yalnızca `127.0.0.1` adresini kullanır; DNS veya HTTPS kurulumu yapmaz. **Alan adıyla çalışan varsayılan pilot, örnek alan adlarında HTTPS giriş ve çıkış testini geçti.** Ortak profil seçicisinin Default yolu yerel HTTPS testinde doğrulandı; gerçek DNS üzerinden kurulum henüz sınanmadı. Bu profilde tek bir temel alan adı ayarlanır; boş bırakılırsa `muratdelen.com` kullanılacak. Örneğin:
 
 | Temel alan adı | NextLife | NextID |
 | --- | --- | --- |
@@ -111,6 +111,29 @@ Yerel Docker pilotu yalnızca `127.0.0.1` adresini kullanır; DNS veya HTTPS kur
 | Özel: `ornek.example` | `https://nextlife.ornek.example` | `https://nextid.ornek.example` |
 
 Kendi alan adınızda çalıştırmak için iki alt alan adının DNS kayıtlarını yetkili olduğunuz sunucuya yönlendirin ve HTTPS sertifikalarını hazırlayın. Alan adını seçmek, bu kayıtları oluşturmaz ve bir sunucuya dağıtım yapmaz. Kurulumun aynı alan adından NextID giriş adresini, NextLife'a dönüş adresini ve tarayıcı erişim izinlerini birlikte üretmesi gerekir. Bu yol doğrulanmadan mevcut bir alan adını veya çalışan kurulumu değiştirmeyin.
+
+### Tek giriş komutu: örnek alan adıyla yerel test
+
+Bu komutun **Default** seçimi Linux/amd64 Docker motorunda, test sertifikası ve örnek alan adlarıyla doğrulandı: NextLife açıldı, NextID girişi ve çıkışı çalıştı, çıkıştan sonra yeniden giriş istendi. TEST projesi yalnız bu cihaza açıktır. Canlı DNS'i, başka projeleri veya var olan veri birimlerini değiştirmez. Seçilen profil tam platform değil, NextLife + NextID + PostgreSQL çekirdeğidir.
+
+443 numaralı yerel port boş olmalı. Docker erişimi, `python3`, `openssl` ve yukarıdaki GHCR erişimi hazır olduktan sonra yeni bir çalışma klasöründe aşağıdaki bloğu kopyalayın:
+
+```sh
+git clone --no-checkout https://github.com/human-centered-computing/nextlife.git test-nextlife-setup &&
+  cd test-nextlife-setup &&
+  git checkout --detach b7c95b448088df7af1e47896769c978a30b12f60 &&
+  test_dir="$(mktemp -d)" &&
+  (umask 077; openssl req -x509 -newkey rsa:2048 -nodes -days 1 \
+    -keyout "$test_dir/key.pem" -out "$test_dir/cert.pem" \
+    -subj /CN=nextlife.example.test \
+    -addext subjectAltName=DNS:nextlife.example.test,DNS:nextid.example.test) &&
+  bash scripts/setup.sh --test --state "$test_dir/state" \
+    --ca-file "$test_dir/cert.pem" --cert "$test_dir/cert.pem" --key "$test_dir/key.pem"
+```
+
+Profil sorusunda **1** seçin ve alan adı için Enter'a basarak `example.test` bırakın. Kurucu imajları çeker ve iki HTTPS adresini yerelde doğrular. Bu örnek alan adları genel DNS'te kayıtlı değildir; normal tarayıcıda otomatik çözülmez. Test için sistemin DNS ya da sertifika deposunu değiştirmek gerekmez. Aynı kuruluma dönmek için oluşturulan özel test dizinini saklayın ve dosyalar içindeki parolaları paylaşmayın. Daha fazla ayrıntı: [sabit sürümün alan adı kılavuzu](https://github.com/human-centered-computing/nextlife/tree/b7c95b448088df7af1e47896769c978a30b12f60/examples/default/domain).
+
+Gerçek alan adı kullanırken `--test` yerine normal profili seçin; DNS ve iki sunucu adını kapsayan geçerli TLS sertifikası önce hazır olmalı. Canlı bir alan adında kurulum bu yerel testin kapsamı dışındadır. Harran’ın tek komutla tam kurulumuna ilişkin durum aşağıdadır.
 
 ## Yetkili kurum profiliyle tek komut
 
