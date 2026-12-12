@@ -1,0 +1,25 @@
+{
+  "institution": "Local / no institution",
+  "identity": "NextID",
+  "routing": {
+    "portalBaseUrl": "http://127.0.0.1:18780",
+    "homePath": "/home",
+    "identityIssuer": "http://127.0.0.1:18781/realms/nextlife-local"
+  },
+  "modules": [
+    {
+      "module": "NextID",
+      "status": "local-default-pilot",
+      "productPath": "https://github.com/human-centered-computing/nextid",
+      "configurationPath": "examples/default/pilot",
+      "entryUrl": "http://127.0.0.1:18780/nextid",
+      "navigation": {
+        "id": "nextid",
+        "enabled": true,
+        "label": "NextID",
+        "section": "Kimlik ve Yetki",
+        "permission": "nextid.view"
+      }
+    }
+  ]
+}

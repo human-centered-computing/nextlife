@@ -1,0 +1,25 @@
+{
+  "appName": "NextLife Default",
+  "production": true,
+  "portalHomeUrl": "http://127.0.0.1:18780",
+  "apiBaseUrl": "/api",
+  "auth": {
+    "url": "http://127.0.0.1:18781",
+    "realm": "nextlife-local",
+    "clientId": "nextlife-local-shell"
+  },
+  "features": {
+    "localUser": false,
+    "globalSearch": false,
+    "nextRoleMock": false
+  },
+  "theme": {
+    "provider": "nextdesign",
+    "manifestUrl": "/api/nextdesign/theme",
+    "fallbackManifestUrl": "/assets/nextdesign/theme-manifest.json"
+  },
+  "serviceLinks": {
+    "nextidAdmin": "http://127.0.0.1:18781/admin/"
+  },
+  "deploymentMode": "local-default"
+}

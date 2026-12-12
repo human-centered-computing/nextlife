@@ -1,0 +1,67 @@
+services:
+  postgres:
+    image: docker.io/library/postgres@sha256:081f1bc7bd5e143dbb6e487b710bbc27712cdcfaced4c071b8e47349aa1b4171
+    platform: linux/amd64
+    environment:
+      POSTGRES_DB: nextid
+      POSTGRES_USER: nextid
+      POSTGRES_PASSWORD: ${NEXTLIFE_DB_PASSWORD:?Use install.sh}
+    volumes:
+      - identity_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nextid -d nextid"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  nextid:
+    image: ghcr.io/human-centered-computing/nextid@sha256:c5a46d47dc27b00d83bc063317ad8150f60831197d9a3a76462db81a1b6d0454
+    platform: linux/amd64
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/nextid
+      KC_DB_USERNAME: nextid
+      KC_DB_PASSWORD: ${NEXTLIFE_DB_PASSWORD:?Use install.sh}
+      KC_HOSTNAME: http://127.0.0.1:18781
+      KC_HTTP_ENABLED: "true"
+      KC_BOOTSTRAP_ADMIN_USERNAME: nextlife-local-admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${NEXTLIFE_ADMIN_PASSWORD:?Use install.sh}
+      NEXTLIFE_VIEWER_PASSWORD: ${NEXTLIFE_VIEWER_PASSWORD:?Use install.sh}
+    ports:
+      - "127.0.0.1:18781:8080"
+    volumes:
+      - type: bind
+        source: ./realm.json
+        target: /opt/keycloak/data/import/nextlife-local-realm.json
+        read_only: true
+        bind:
+          create_host_path: false
+    command: ["start", "--optimized", "--import-realm"]
+  nextlife:
+    image: ghcr.io/human-centered-computing/nextdesign-frontend@sha256:df9c942bcee02a24c314f589da0413d03958449a6263bc8a819e7691fd1e8cc4
+    platform: linux/amd64
+    ports:
+      - "127.0.0.1:18780:80"
+    volumes:
+      - type: bind
+        source: ./runtime-config.json
+        target: /usr/share/nginx/html/assets/runtime-config.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./module-catalog.json
+        target: /usr/share/nginx/html/assets/module-catalog.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./nginx.conf.template
+        target: /etc/nginx/templates/default.conf.template
+        read_only: true
+        bind:
+          create_host_path: false
+volumes:
+  identity_data:
