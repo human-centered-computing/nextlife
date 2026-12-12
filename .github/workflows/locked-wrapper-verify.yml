@@ -1,0 +1,67 @@
+name: NextLife exact wrapper verification (no publish)
+on:
+  push:
+    branches: [verify/harran-nextlife-8bb80312]
+    paths: [.github/workflows/locked-wrapper-verify.yml]
+permissions:
+  contents: read
+  packages: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SOURCE: 8bb803125322ad5518c8f52aabf1358e34a2c603
+      BASE: ghcr.io/human-centered-computing/nextdesign-frontend@sha256:393cbfdf1bf221febb990fae0468fc0bf0f06a3febed127a5dac2f71bd896358
+      BASE_REVISION: a3bad2e5351adafad3adf28ad98bef9f678e1e98
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check locked source and attest published base availability
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "$SOURCE"
+          test "$(git diff --name-only "$SOURCE" HEAD)" = ".github/workflows/locked-wrapper-verify.yml"
+          git show "$SOURCE":LICENSE | grep 'GNU AFFERO GENERAL PUBLIC LICENSE' >/dev/null
+          git cat-file -e "$SOURCE":source-provenance.json
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          if ! docker pull --platform linux/amd64 "$BASE"; then
+            printf 'NextLife repository GITHUB_TOKEN could not pull the exact NextDesign package. If access is denied, grant this repository Actions Read access to the existing nextdesign-frontend package; no access settings were changed.\n' >&2
+            exit 1
+          fi
+          docker image inspect "$BASE" | jq -e --arg rev "$BASE_REVISION" '.[0] | .Os=="linux" and .Architecture=="amd64" and .Config.Labels["org.opencontainers.image.revision"]==$rev and .Config.Labels["org.opencontainers.image.source"]=="https://github.com/human-centered-computing/nextdesign"' >/dev/null
+      - name: Build exact public wrapper and check isolated startup
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=$(mktemp -d)
+          cleanup() {
+            if [[ -n "${cid:-}" ]]; then docker rm -f "$cid" >/dev/null; fi
+            rm -r -- "$dir"
+            docker logout ghcr.io >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+          git archive "$SOURCE" Dockerfile LICENSE source-provenance.json | tar -x -C "$dir"
+          docker build --platform linux/amd64 --build-arg "NEXTDESIGN_IMAGE=$BASE" \
+            --label "org.opencontainers.image.revision=$SOURCE" \
+            --label "org.opencontainers.image.licenses=AGPL-3.0-only" \
+            --label "org.opencontainers.image.url=https://github.com/human-centered-computing/nextlife/tree/$SOURCE" \
+            --label "org.nextlife.frontend.revision=$BASE_REVISION" --tag nextlife-locked:verify "$dir"
+          docker image inspect nextlife-locked:verify | jq -e --arg rev "$SOURCE" --arg base "$BASE_REVISION" '.[0] | .Os=="linux" and .Architecture=="amd64" and .Config.Labels["org.opencontainers.image.revision"]==$rev and .Config.Labels["org.opencontainers.image.source"]=="https://github.com/human-centered-computing/nextlife" and .Config.Labels["org.nextlife.frontend.revision"]==$base' >/dev/null
+          docker image inspect "$BASE" --format '{{json .RootFS.Layers}}' > "$dir/base-layers"
+          docker image inspect nextlife-locked:verify --format '{{json .RootFS.Layers}}' > "$dir/product-layers"
+          cmp "$dir/base-layers" "$dir/product-layers"
+          cid=$(docker run -d --network none nextlife-locked:verify)
+          for attempt in $(seq 1 20); do
+            if docker exec "$cid" wget -qO- http://127.0.0.1/health > "$dir/health"; then break; fi
+            sleep 1
+          done
+          grep -Fxq ok "$dir/health"
+          docker exec "$cid" wget -qO- http://127.0.0.1/assets/frontend-version.json |
+            jq -e --arg rev "$BASE_REVISION" '.provider=="nextdesign" and .revision==$rev' >/dev/null
+          printf 'Exact product source: https://github.com/human-centered-computing/nextlife/tree/%s\nExact frontend source: https://github.com/human-centered-computing/nextdesign/tree/%s\nBase digest: %s\nIdentical runtime layers; isolated health and exact frontend revision passed. No publication or deployment.\n' "$SOURCE" "$BASE_REVISION" "$BASE" | tee -a "$GITHUB_STEP_SUMMARY"
