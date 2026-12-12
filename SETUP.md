@@ -103,7 +103,7 @@ Başarılı olduğunda bu Docker motorunu çalıştıran cihazda `http://127.0.0
 
 ## Varsayılan kurulumda kendi alan adınızı kullanma
 
-Yerel Docker pilotu yalnızca `127.0.0.1` adresini kullanır; DNS veya HTTPS kurulumu yapmaz. **Alan adıyla çalışacak sürüm hazırlanıyor.** Bu sürümde tek bir temel alan adı ayarlanacak; boş bırakılırsa `muratdelen.com` kullanılacak. Örneğin:
+Yerel Docker pilotu yalnızca `127.0.0.1` adresini kullanır; DNS veya HTTPS kurulumu yapmaz. **Alan adıyla çalışan varsayılan pilot, örnek alan adlarında HTTPS giriş ve çıkış testini geçti.** Ortak profil seçicisi ve gerçek DNS üzerinden kurulum doğrulaması henüz tamamlanmadı. Bu profilde tek bir temel alan adı ayarlanır; boş bırakılırsa `muratdelen.com` kullanılacak. Örneğin:
 
 | Temel alan adı | NextLife | NextID |
 | --- | --- | --- |
