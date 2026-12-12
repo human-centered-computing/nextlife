@@ -63,6 +63,15 @@ Mac'teki yerel pilot yalnızca `127.0.0.1` adresini kullanır; DNS veya HTTPS ku
 
 Kendi alan adınızda çalıştırmak için iki alt alan adının DNS kayıtlarını yetkili olduğunuz sunucuya yönlendirin ve HTTPS sertifikalarını hazırlayın. Alan adını seçmek, bu kayıtları oluşturmaz ve bir sunucuya dağıtım yapmaz. Kurulumun aynı alan adından NextID giriş adresini, NextLife'a dönüş adresini ve tarayıcı erişim izinlerini birlikte üretmesi gerekir. Bu yol doğrulanmadan mevcut bir alan adını veya çalışan kurulumu değiştirmeyin.
 
+## Yetkili kurum profiliyle tek komut
+
+**Bu yol tasarım aşamasındadır, mevcut bir kurulum komutu değildir.** Kurucu, kullanıcının seçtiği yetkili `NextConfig` profilinden kurum alan adını, hizmet adreslerini, etkin modül listesini ve bunların sabit imaj sürümlerini birlikte okuyacak. Alan adını yeniden sormayacak ve varsayılan profildeki `muratdelen.com` örneğini kurum ayarlarına uygulamayacak. Alan adı, profil yetkisi, yayımlanmış imaj erişimi veya DNS/HTTPS ön koşulları eksikse duracak; başka bir profille devam etmeyecek.
+
+- **Harran:** Yetkili profil var. Hazır imajlarla tek komutluk kurulum henüz doğrulanmadı.
+- **Şanlıurfa Belediyesi:** Profil bir şablon. Etkinleştirilmeden kurucu hiçbir servis başlatmamalı.
+
+Tek komut, ön koşullar tamamlandıktan sonra geçerlidir. Kurucu DNS'i değiştirmez; kurum verisi ve erişim anahtarları herkese açık kurulum paketinde yer almaz.
+
 ## İsteğe bağlı: Paket indirme tanısı
 
 Bu bölüm tam kurulum değildir ve sağlıklı indirme/çalıştırma testini daha önce yaptıysanız tekrar etmeniz gerekmez. NextDesign arayüz imajı, [GitHub Actions derleme ve yayın kaydı](https://github.com/human-centered-computing/nextdesign/actions/runs/48877326091) bulunan bir **indirme kontrolü örneğidir**. Aşağıdaki komutlar imajı indirir ve kaynak sürümü etiketini gösterir; servis çalıştırmaz.
