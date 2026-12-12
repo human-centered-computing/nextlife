@@ -11,6 +11,20 @@ for cmd in docker curl python3; do command -v "$cmd" >/dev/null || { echo "Missi
 here=$(cd -- "$(dirname -- "$0")" && pwd -P)
 state=$1
 shift
+project=${NEXTLIFE_SETUP_PROJECT:-hc-nextlife-domain}
+case "$project" in
+  hc-nextlife|hc-nextlife-domain|test-nextlife-setup) ;;
+  *) echo "Unsupported NextLife Compose project name." >&2; exit 2 ;;
+esac
+if [[ "$project" == test-nextlife-setup ]]; then
+  if [[ ( -e "$state" || -L "$state" ) && ! -f "$state/test-nextlife.bundle" ]]; then
+    echo "Test mode refuses existing state not created by test-nextlife-setup." >&2
+    exit 1
+  fi
+elif [[ -e "$state/test-nextlife.bundle" ]]; then
+  echo "Normal setup cannot reuse the test-nextlife-setup bundle." >&2
+  exit 1
+fi
 ca_file=
 if [[ ${1:-} == "--ca-file" ]]; then
   [[ $# -ge 2 && -f "$2" ]] || usage
@@ -21,7 +35,7 @@ recover_cidr=
 if [[ -f "$state/compose.env" && $# -eq 2 && "$1" == --network-cidr ]]; then
   recover_cidr=$2
 elif [[ $# -gt 0 ]]; then
-  python3 "$here/prepare.py" --state "$state" "$@"
+  python3 "$here/prepare.py" --state "$state" --project "$project" "$@"
 elif [[ ! -f "$state/compose.env" ]]; then
   usage
 fi
@@ -38,17 +52,16 @@ unset NEXTLIFE_ADMIN_PASSWORD NEXTLIFE_VIEWER_PASSWORD
 arch=$(docker version --format '{{.Server.Os}}/{{.Server.Arch}}')
 case "$arch" in linux/amd64|linux/x86_64) ;; *) echo "Requires a linux/amd64 Docker server." >&2; exit 1;; esac
 docker compose version >/dev/null
-project=${NEXTLIFE_SETUP_PROJECT:-hc-nextlife-domain}
-case "$project" in
-  hc-nextlife|hc-nextlife-domain) ;;
-  *) echo "Unsupported NextLife Compose project name." >&2; exit 2 ;;
-esac
 config="$state/compose.env"
 state_id=$(sed -n 's/^NEXTLIFE_STATE_ID=//p' "$config")
 domain=$(sed -n 's/^NEXTLIFE_DOMAIN=//p' "$config")
 bind=$(sed -n 's/^NEXTLIFE_LISTEN_IP=//p' "$config")
 [[ "$state_id" =~ ^[0-9a-f]{32}$ ]] || { echo "Invalid private Compose bundle." >&2; exit 1; }
 [[ "$domain" =~ ^[a-z0-9.-]+$ && "$bind" =~ ^[0-9.]+$ ]] || { echo "Invalid generated host settings." >&2; exit 1; }
+if [[ "$project" == test-nextlife-setup && ( "$bind" != 127.0.0.1 || "$domain" != *.test ) ]]; then
+  echo "Test mode requires 127.0.0.1 and a reserved .test domain." >&2
+  exit 2
+fi
 if [[ "$bind" != "127.0.0.1" ]]; then
   python3 - "$domain" <<'PY'
 import socket
@@ -64,7 +77,7 @@ for prefix in ("nextlife", "nextid"):
         raise SystemExit(f"DNS prerequisite not met: {host} has no IPv4 address.")
 PY
 fi
-volumes=$(docker volume ls --format '{{.Name}}')
+volumes=$(docker volume ls --filter "name=${project}_identity_data" --format '{{.Name}}')
 containers=$(docker ps -aq --filter "label=com.docker.compose.project=$project")
 networks=$(docker network ls --filter "label=com.docker.compose.project=$project" --format '{{.Name}}')
 owned_volume=false
