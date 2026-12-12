@@ -88,6 +88,19 @@ class BundleTests(unittest.TestCase):
                                      env=recovery_env, capture_output=True, text=True)
             self.assertNotEqual(changed.returncode, 0)
             self.assertIn("It was not changed", changed.stderr)
+            log.write_text("")
+            (state / "test-nextlife.bundle").touch()
+            qa = subprocess.run(["bash", str(SCRIPT.with_name("install.sh")), str(state)],
+                                env={**os.environ, "PATH": f"{bins}:" + os.environ["PATH"],
+                                     "DOCKER_TEST_LOG": str(log),
+                                     "NEXTLIFE_SETUP_PROJECT": "test-nextlife-setup"},
+                                capture_output=True, text=True)
+            self.assertEqual(qa.returncode, 0, qa.stderr)
+            qa_commands = log.read_text()
+            self.assertIn("compose -p test-nextlife-setup", qa_commands)
+            self.assertIn("name=test-nextlife-setup_identity_data", qa_commands)
+            self.assertNotIn("hc-nextlife-domain", qa_commands)
+            self.assertNotIn(" down ", qa_commands)
 
     def test_https_bundle_uses_one_domain_and_never_overwrites(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -130,6 +143,21 @@ class BundleTests(unittest.TestCase):
             self.assertFalse((root / "wrong").exists())
             self.assertNotEqual(subprocess.run(command, capture_output=True).returncode, 0)
             self.assertEqual(env, (state / "compose.env").read_text())
+            test_state = root / "synthetic state"
+            test_args = [str(test_state) if x == str(state) else x for x in command]
+            create_test = subprocess.run(test_args + ["--project", "test-nextlife-setup"],
+                                         capture_output=True, text=True)
+            self.assertEqual(create_test.returncode, 0, create_test.stderr)
+            self.assertTrue((test_state / "test-nextlife.bundle").is_file())
+            rejected_bind = subprocess.run(
+                test_args + ["--project", "test-nextlife-setup", "--listen-ip", "0.0.0.0"],
+                capture_output=True, text=True,
+            )
+            self.assertNotEqual(rejected_bind.returncode, 0)
+            self.assertIn("Test mode requires 127.0.0.1", rejected_bind.stderr)
+            source = (test_state / "compose.yaml").read_text()
+            self.assertNotIn("container_name:", source)
+            self.assertNotIn("external: true", source)
             for bad in ("fc00::/24", "8.8.8.0/24", "10.1.0.0/25", "10.1.0.1/24"):
                 rejected = subprocess.run(command[:-1] + [bad], capture_output=True, text=True)
                 self.assertEqual(rejected.returncode, 2)
