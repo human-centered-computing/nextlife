@@ -12,7 +12,14 @@ describe('ModuleRegistryService', () => {
     vi.useFakeTimers();
     TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(), { provide: APP_CONFIG, useValue: {} }] });
   });
-  afterEach(() => { TestBed.inject(HttpTestingController).verify(); TestBed.resetTestingModule(); vi.useRealTimers(); });
+  afterEach(() => {
+    try {
+      TestBed.inject(HttpTestingController).verify();
+    } finally {
+      TestBed.resetTestingModule();
+      vi.useRealTimers();
+    }
+  });
 
   it('uses live modules and removes a stopped module on the next poll', async () => {
     const registry = TestBed.inject(ModuleRegistryService);
@@ -33,6 +40,17 @@ describe('ModuleRegistryService', () => {
     await vi.advanceTimersByTimeAsync(15000);
     TestBed.inject(HttpTestingController).expectOne('/api/modules').flush('unavailable', { status: 503, statusText: 'Unavailable' });
     expect(registry.applications()).toEqual([]);
+  });
+
+  it('recovers on a later poll after an empty or partially invalid registry response', async () => {
+    const registry = TestBed.inject(ModuleRegistryService);
+    const http = TestBed.inject(HttpTestingController);
+    await vi.advanceTimersByTimeAsync(0);
+    http.expectOne('/api/modules').flush(null, { status: 200, statusText: 'OK' });
+    expect(registry.applications()).toEqual([]);
+    await vi.advanceTimersByTimeAsync(15000);
+    http.expectOne('/api/modules').flush({ modules: [null, { id: 'nextincomplete' }, role] });
+    expect(registry.applications().map((a) => a.label)).toEqual(['NextRole']);
   });
 
   it('rejects unsafe URLs and accepts configured future modules without a frontend catalog edit', async () => {

@@ -154,3 +154,21 @@ use the shared language selector and Arabic RTL. The existing response-assistanc
 widget remains available. See [NextAI architecture](https://github.com/human-centered-computing/nextai/blob/main/docs/ARCHITECTURE.md) for deployment and gateway contracts.
 
 **[Localization standard](docs/LOCALIZATION.md)**
+
+## How module navigation works
+
+This diagram describes the Angular menu in this repository. It does not start services or replace server-side authorization.
+
+```mermaid
+flowchart TD
+    A["Open NextLife"] --> B["Fetch the module registry"]
+    B --> C{"Usable response?"}
+    C -->|Yes| D["Keep valid records"]
+    D --> E["Show module links"]
+    C -->|No| F["Hide module links"]
+    E --> G["Check again after 15 seconds"]
+    F --> G
+    G --> B
+```
+
+[Source regression tests](frontend/src/app/core/navigation/module-registry.service.spec.ts)
