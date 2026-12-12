@@ -41,9 +41,20 @@ Bir commit kimliği ve `refs/heads/main` görülürse depo erişimi doğrulanmı
 
 ## 4. Kuruluma geçiş ve kabul ölçütü
 
-### Varsayılan profil: pilot durum
+### Varsayılan profil: doğrulanan yerel pilot
 
-[Varsayılan kurulum adayı (NextLife #16)](https://github.com/human-centered-computing/nextlife/pull/16), Intel Mac'te yayımlanmış imajlarla NextLife arayüzünü, NextID'yi ve PostgreSQL'i ayrı bir Docker projesinde başlatmayı hedefler. Pilot, tam kurulum komutu değildir ve hazır sürüm olarak kullanılmamalı. Varsayılan profil dosyaları herkese açıktır; pilotun kullandığı NextID ve NextDesign imajlarının indirilmesi ise şu an yetkili GHCR hesabı gerektirir. Bu yol Harran yapılandırmasını veya eski verileri kullanmaz.
+Intel Mac üzerinde ayrı Docker projesinden NextLife, NextID ve PostgreSQL doğrulandı. Gerçek giriş, çıkış, tekrar giriş istemi ve yerel NextID hesabı sınandı; Harran ayarı, eski veri, dış istek ya da yerel derleme kullanılmadı. Bu pilotun üç hizmeti vardır; tüm NextLife modüllerini kurmaz. Profil dosyaları açıktır ancak NextID ve NextDesign imajları için yetkili GHCR oturumu gerekir.
+
+Yeni ve boş bir çalışma klasöründe şu adımı çalıştırın. Docker'da `hc-nextlife-clean` adı zaten kullanılıyorsa o projeyi yeniden kullanmayın; [pilot notlarındaki ayrı proje seçeneğini](https://github.com/human-centered-computing/nextlife/tree/0c63d580b3e26bf0d9925e777d50b371ea884ca8/examples/default/pilot) kullanın.
+
+```sh
+git clone --no-checkout https://github.com/human-centered-computing/nextlife.git nextlife-default-pilot &&
+  cd nextlife-default-pilot &&
+  git checkout --detach 0c63d580b3e26bf0d9925e777d50b371ea884ca8 &&
+  bash examples/default/pilot/install.sh
+```
+
+Başarılı olduğunda Mac'te `http://127.0.0.1:18780/home` adresini açın. Kurucu test hesabını ve parola dosyasının yerini Terminal'de belirtir; dosyayı paylaşmayın. Herhangi bir indirme veya giriş hatasında durun; eski projeyi silmeyin ya da yerel derlemeye dönmeyin.
 
 1. Açık varsayılan örneği veya yetkili kurum klasörünü seçin; gerçek veritabanı yedeği içe aktarmayın.
 2. Seçili sürüm için onaylanmış tüm modül imajlarını değişmez `sha256` özetiyle doğrulayın. Çekilemeyen imajla devam etmeyin. Bu test kaynak kod derlemez.
