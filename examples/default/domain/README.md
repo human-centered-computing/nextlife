@@ -118,3 +118,18 @@ listener. For the browser test, use a **disposable Chromium process** mapped to
 `127.0.0.1` for only `nextlife.example.test` and `nextid.example.test`. Trust
 only the test certificate public-key pin in that process, not all TLS errors.
 This local test does not validate live DNS, operational TLS or a public rollout.
+
+### Optional private Docker subnet
+
+If Docker reports “all predefined address pools have been fully subnetted,”
+the host operator can choose a **non-overlapping RFC 1918 IPv4 /24** and append
+`--network-cidr SAFE_PRIVATE_IPV4_24` to the same Setup command. The installer
+uses three separate /26 networks inside that block. It does not change Docker's
+global address pools or remove existing resources. Check the block against
+existing Docker networks and host routes first.
+
+If the first startup stopped after creating its identity volume, rerun with
+the **same private state directory** and append the CIDR. Recovery is allowed
+only when the volume matches that bundle and this project has neither
+containers nor networks. The additional network settings are persisted once;
+the original identity settings, certificate and secrets are left in place.
