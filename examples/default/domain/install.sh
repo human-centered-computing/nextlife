@@ -13,10 +13,19 @@ state=$1
 shift
 project=${NEXTLIFE_SETUP_PROJECT:-hc-nextlife-domain}
 case "$project" in
-  hc-nextlife|hc-nextlife-domain|test-nextlife-setup) ;;
+  hc-nextlife|hc-nextlife-domain|test-nextlife-setup|test-nextlife-support) ;;
   *) echo "Unsupported NextLife Compose project name." >&2; exit 2 ;;
 esac
-if [[ "$project" == test-nextlife-setup ]]; then
+if [[ "$project" == test-nextlife-support ]]; then
+  if [[ ! -f "$state/test-nextlife.bundle" || ! -f "$state/support-fixture.bundle" || ! -f "$state/compose.env" ]]; then
+    echo "NextSupport test requires its own newly prepared support fixture bundle." >&2
+    exit 1
+  fi
+elif [[ "$project" == test-nextlife-setup ]]; then
+  if [[ -f "$state/support-fixture.bundle" ]]; then
+    echo "Use the dedicated NextSupport fixture launcher for this bundle." >&2
+    exit 1
+  fi
   if [[ ( -e "$state" || -L "$state" ) && ! -f "$state/test-nextlife.bundle" ]]; then
     echo "Test mode refuses existing state not created by test-nextlife-setup." >&2
     exit 1
@@ -58,7 +67,7 @@ domain=$(sed -n 's/^NEXTLIFE_DOMAIN=//p' "$config")
 bind=$(sed -n 's/^NEXTLIFE_LISTEN_IP=//p' "$config")
 [[ "$state_id" =~ ^[0-9a-f]{32}$ ]] || { echo "Invalid private Compose bundle." >&2; exit 1; }
 [[ "$domain" =~ ^[a-z0-9.-]+$ && "$bind" =~ ^[0-9.]+$ ]] || { echo "Invalid generated host settings." >&2; exit 1; }
-if [[ "$project" == test-nextlife-setup && ( "$bind" != 127.0.0.1 || "$domain" != *.test ) ]]; then
+if [[ ( "$project" == test-nextlife-setup || "$project" == test-nextlife-support ) && ( "$bind" != 127.0.0.1 || "$domain" != *.test ) ]]; then
   echo "Test mode requires 127.0.0.1 and a reserved .test domain." >&2
   exit 2
 fi
@@ -133,15 +142,21 @@ if [[ -f "$override" ]]; then compose+=(-f "$override"); fi
 if [[ "$bind" == "0.0.0.0" ]]; then bind=127.0.0.1; fi
 portal="nextlife.$domain"
 identity="nextid.$domain"
-issuer="https://$identity/realms/nextlife-local"
+https_port=443
+port_suffix=
+if [[ "$project" == test-nextlife-support ]]; then
+  https_port=19443
+  port_suffix=":$https_port"
+fi
+issuer="https://$identity$port_suffix/realms/nextlife-local"
 
 for ((attempt=0;attempt<30;attempt++)); do
-  if curl_https -fsS --noproxy '*' --max-time 4 --resolve "$portal:443:$bind" "https://$portal/health" 2>/dev/null | grep -qx ok &&
-     curl_https -fsS --noproxy '*' --max-time 4 --resolve "$identity:443:$bind" "$issuer/.well-known/openid-configuration" 2>/dev/null |
+  if curl_https -fsS --noproxy '*' --max-time 4 --resolve "$portal:$https_port:$bind" "https://$portal$port_suffix/health" 2>/dev/null | grep -qx ok &&
+     curl_https -fsS --noproxy '*' --max-time 4 --resolve "$identity:$https_port:$bind" "$issuer/.well-known/openid-configuration" 2>/dev/null |
          python3 -c 'import json,sys
 try: sys.exit(json.load(sys.stdin).get("issuer") != sys.argv[1])
 except (ValueError, AttributeError): sys.exit(1)' "$issuer"; then
-    printf '%s\n' "HTTPS portal and NextID issuer verified locally: https://$portal"
+    printf '%s\n' "HTTPS portal and NextID issuer verified locally: https://$portal$port_suffix"
     printf '%s\n' "Next: verify browser sign-in and sign-out; DNS is not verified by this check."
     exit 0
   fi
