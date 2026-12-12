@@ -2,7 +2,7 @@
 
 **Durum:** Temiz kurulum kabul kılavuzu. Docker'ın çalışması ilk adımdır. GitHub Container Registry (GHCR) imajını indirebilmek ayrı bir adımdır. Bu kılavuz, Harran profilinin hazır imajlarla tek komutta uçtan uca kurulduğunu henüz doğrulamaz.
 
-**Profil kapsamı:** Default ve Harran aynı NextLife modül setini hedefler. Default kendi alan adı ve kurumdan bağımsız boş yapılandırmayla başlar; Harran yetkili NextConfig profiline göre yapılandırılır. Harran’a ait kullanıcılar, veriler ve erişim bilgileri Default’a alınmaz. Bu kılavuzda doğrulanmış çekirdek pilot, hedeflenen tam Default kurulumu değildir.
+**Profil kapsamı:** Default ve Harran [aynı 16 NextLife modülünü](examples/default/modules.target.json) hedefler. Default kendi alan adı ve kurumdan bağımsız boş yapılandırmayla başlar; Harran yetkili NextConfig profiline göre yapılandırılır. Harran’a ait kullanıcılar, veriler ve erişim bilgileri Default’a alınmaz. Bu kılavuzda doğrulanmış çekirdek pilot, hedeflenen tam Default kurulumu değildir.
 
 ## NextLife Kurulum Gereksinimleri
 
