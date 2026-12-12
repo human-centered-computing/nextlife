@@ -8,9 +8,8 @@ From a reviewed checkout, run:
 bash examples/default/pilot/install.sh
 ```
 
-The script creates a separate `hc-nextlife-clean` project and identity volume, binds only to the loopback interface, pulls immutable published image digests, and never rebuilds or deletes old resources. Ports 18780 and 18781 must be free. It writes generated local test credentials only to `.runtime/hc-nextlife-clean/local.env` inside this directory; never commit or share that file. Continue the same test with the same checkout and credential file. HTTP probes are **not** proof of browser login.
+The script creates the **HC NextLife** (`hc-nextlife`) project and identity volume, binds only to the loopback interface, pulls immutable published image digests, and never rebuilds or deletes old resources. Ports 18780 and 18781 must be free. It writes generated local test credentials only to `.runtime/hc-nextlife/local.env` inside this directory; never commit or share that file. Continue the same test with the same checkout and credential file. HTTP probes are **not** proof of browser login.
 
-To retest with a new database without deleting a previous pilot, stop the first project's containers (see below). Then run `bash examples/default/pilot/install.sh --project hc-nextlife-clean-r2` from the repository root. The second project gets its own Docker network, identity volume and `.runtime/hc-nextlife-clean-r2/local.env`. Both runs use the same localhost ports, so only one may run at a time. To stop r2 use its project name and matching environment file.
 
 ## Acceptance
 
@@ -21,7 +20,7 @@ To retest with a new database without deleting a previous pilot, stop the first 
 
 ```sh
 cd examples/default/pilot
-docker compose -p hc-nextlife-clean --env-file .runtime/hc-nextlife-clean/local.env -f compose.yaml stop
+docker compose -p hc-nextlife --env-file .runtime/hc-nextlife/local.env -f compose.yaml stop
 ```
 
 ## Sources
