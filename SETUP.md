@@ -45,12 +45,12 @@ Bir commit kimliği ve `refs/heads/main` görülürse depo erişimi doğrulanmı
 
 Intel Mac üzerinde ayrı Docker projesinden NextLife, NextID ve PostgreSQL doğrulandı. Gerçek giriş, çıkış, tekrar giriş istemi ve yerel NextID hesabı sınandı; Harran ayarı, eski veri, dış istek ya da yerel derleme kullanılmadı. Bu pilotun üç hizmeti vardır; tüm NextLife modüllerini kurmaz. Profil dosyaları açıktır ancak NextID ve NextDesign imajları için yetkili GHCR oturumu gerekir.
 
-Yeni ve boş bir çalışma klasöründe şu adımı çalıştırın. Docker'da `hc-nextlife-clean` adı zaten kullanılıyorsa o projeyi yeniden kullanmayın; [pilot notlarındaki ayrı proje seçeneğini](https://github.com/human-centered-computing/nextlife/tree/0c63d580b3e26bf0d9925e777d50b371ea884ca8/examples/default/pilot) kullanın.
+Docker projesinin adı **HC NextLife** (`hc-nextlife`). Yeni ve boş bir çalışma klasöründe aşağıdaki adımı çalıştırın. `hc-nextlife` adı başka bir projeye aitse kurucu durur; mevcut kurulumu silmeyin veya yeniden adlandırmayın.
 
 ```sh
-git clone --no-checkout https://github.com/human-centered-computing/nextlife.git nextlife-default-pilot &&
-  cd nextlife-default-pilot &&
-  git checkout --detach 0c63d580b3e26bf0d9925e777d50b371ea884ca8 &&
+git clone --no-checkout https://github.com/human-centered-computing/nextlife.git hc-nextlife &&
+  cd hc-nextlife &&
+  git checkout --detach 5c53e9e462ddac4dd85368122b7e5f0c22994594 &&
   bash examples/default/pilot/install.sh
 ```
 
@@ -58,7 +58,7 @@ Başarılı olduğunda Mac'te `http://127.0.0.1:18780/home` adresini açın. Kur
 
 1. Açık varsayılan örneği veya yetkili kurum klasörünü seçin; gerçek veritabanı yedeği içe aktarmayın.
 2. Seçili sürüm için onaylanmış tüm modül imajlarını değişmez `sha256` özetiyle doğrulayın. Çekilemeyen imajla devam etmeyin. Bu test kaynak kod derlemez.
-3. Temiz test ortamına `hc-nextlife-clean` gibi ayrı bir proje adı ve **yeni** veri birimleri verin. Açıkça adlandırılmış veya harici hacimleri, ağları, bağlı dizinleri, sabit konteyner adlarını ve portları da ayrı kontrol edin. Bunun için eski Docker konteynerlerini veya verileri silmek gerekmez.
+3. **HC NextLife** (`hc-nextlife`) için **yeni** veri birimleri kullanın. Açıkça adlandırılmış veya harici hacimleri, ağları, bağlı dizinleri, sabit konteyner adlarını ve portları da ayrı kontrol edin. Bunun için eski Docker konteynerlerini veya verileri silmek gerekmez.
 4. Modülün bağımsız açılışını, yetkili giriş ve gerçek NextLife menüsünden işlevini, komşu bir modül durduğunda beklenen davranışı ve tekrar başlatıldığında yeni test verisinin korunmasını ayrı sınayın.
 
 **Tam kurulum komutu henüz doğrulanmadı.** Bu sayfada şu an uygulanabilir adımlar Docker ön kontrolü, örnek yayımlanmış imajı çekme ve profil seçimidir. Tam sürümün hazır imajlarla kurulumu, seçili profil için ayrı ortamda doğrulandıktan sonra kuruluma ait tek komut burada yayımlanacak.
