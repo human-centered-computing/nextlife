@@ -50,10 +50,16 @@ services:
       - ./privkey.pem:/run/nextlife-tls/privkey.pem:ro
 networks:
   edge:
+    labels:
+      org.nextlife.state: ${NEXTLIFE_STATE_ID:?Run prepare.py first}
   identity:
     internal: true
+    labels:
+      org.nextlife.state: ${NEXTLIFE_STATE_ID:?Run prepare.py first}
   database:
     internal: true
+    labels:
+      org.nextlife.state: ${NEXTLIFE_STATE_ID:?Run prepare.py first}
 volumes:
   identity_data:
     labels:
