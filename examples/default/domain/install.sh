@@ -35,7 +35,11 @@ unset NEXTLIFE_ADMIN_PASSWORD NEXTLIFE_VIEWER_PASSWORD
 arch=$(docker version --format '{{.Server.Os}}/{{.Server.Arch}}')
 case "$arch" in linux/amd64|linux/x86_64) ;; *) echo "Requires a linux/amd64 Docker server." >&2; exit 1;; esac
 docker compose version >/dev/null
-project=hc-nextlife-domain
+project=${NEXTLIFE_SETUP_PROJECT:-hc-nextlife-domain}
+case "$project" in
+  hc-nextlife|hc-nextlife-domain) ;;
+  *) echo "Unsupported NextLife Compose project name." >&2; exit 2 ;;
+esac
 config="$state/compose.env"
 state_id=$(sed -n 's/^NEXTLIFE_STATE_ID=//p' "$config")
 domain=$(sed -n 's/^NEXTLIFE_DOMAIN=//p' "$config")
