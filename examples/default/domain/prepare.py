@@ -68,7 +68,9 @@ def network_override(state, subnet):
         out.write("\n".join(lines) + "\n")
 
 
-def prepare(state, domain, certificate, key, listen_ip, subnet):
+def prepare(state, domain, certificate, key, listen_ip, subnet, project):
+    if project == "test-nextlife-setup" and (str(listen_ip) != "127.0.0.1" or not domain.endswith(".test")):
+        raise ValueError("Test mode requires 127.0.0.1 and a reserved .test domain.")
     plan = render(domain)
     check_certificate(certificate, key, plan["proxy"]["tlsHostnames"])
     compose = (HERE / "compose.yaml").read_text(encoding="utf-8")
@@ -145,6 +147,8 @@ def prepare(state, domain, certificate, key, listen_ip, subnet):
     (state / "compose.env").chmod(0o600)
     if subnet is not None:
         network_override(state, subnet)
+    if project == "test-nextlife-setup":
+        (state / "test-nextlife.bundle").touch(mode=0o600, exist_ok=False)
 
 
 def main():
@@ -156,9 +160,11 @@ def main():
     parser.add_argument("--listen-ip", type=ipaddress.IPv4Address, default="127.0.0.1",
                         help="host interface; default 127.0.0.1")
     parser.add_argument("--network-cidr", type=private_network, metavar="PRIVATE_IPV4_24")
+    parser.add_argument("--project", default="hc-nextlife-domain",
+                        choices=("hc-nextlife", "hc-nextlife-domain", "test-nextlife-setup"))
     args = parser.parse_args()
     try:
-        prepare(args.state, args.domain, args.cert, args.key, args.listen_ip, args.network_cidr)
+        prepare(args.state, args.domain, args.cert, args.key, args.listen_ip, args.network_cidr, args.project)
     except subprocess.CalledProcessError:
         parser.exit(1, "OpenSSL could not validate the supplied TLS files. See README.\n")
     except (ValueError, OSError) as err:
