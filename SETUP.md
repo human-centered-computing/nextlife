@@ -2,7 +2,45 @@
 
 **Durum:** Temiz kurulum kabul kılavuzu. Docker'ın çalışması ilk adımdır. GitHub Container Registry (GHCR) imajını indirebilmek ayrı bir adımdır. Bu kılavuz, Harran profilinin hazır imajlarla tek komutta uçtan uca kurulduğunu henüz doğrulamaz.
 
-## 1. Docker hazırsa: önce yerel ön kontrol
+## NextLife Kurulum Gereksinimleri
+
+NextLife'ı kurmadan önce cihazınızda veya sunucunuzda **Docker motoru**, **Docker CLI** ve **Docker Compose v2** hazır olmalı. Linux konteynerlerini çalıştırabilmeli ve seçili NextLife sürümünün imaj mimarisini desteklemeli. Docker hazırsa işletim sisteminize ait aşağıdaki adımları atlayıp ortak kurulum bölümüne geçin.
+
+### Docker Gereksinimleri
+
+#### macOS
+
+- İşlemcinize uygun **Docker Desktop** paketini indirin: Apple silicon veya Intel.
+- Docker'ın desteklediği bir macOS sürümü ve en az **4 GB toplam RAM** gerekir. Desteklenen macOS sürümleri için güncel kurulum sayfasına bakın.
+- Docker Desktop'ı açın ve motorun çalışmasını bekleyin. Apple silicon için Docker Desktop'ın bulunması, bu kılavuzdaki `amd64` pilotunun o mimaride doğrulandığı anlamına gelmez.
+- Resmî kaynak: [macOS için Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/).
+
+#### Windows
+
+- Microsoft desteği süren ve Docker'ın desteklediği **Windows 10/11 64 bit** sürümünü, işlemciye uygun **Docker Desktop** paketini ve **Linux containers** modunu kullanın.
+- Önerilen yol **WSL 2**: kurulumdan önce donanım sanallaştırmasını BIOS/UEFI'de etkinleştirin; 64 bit SLAT desteği, en az **8 GB RAM** ve **WSL 2.1.5 veya daha yeni sürüm** gerekir. Docker Desktop'ın WSL 2 motorunu kullanmasını sağlayın.
+- Bu kılavuzdaki Bash komutu için bir WSL Linux dağıtımında terminal açın; Docker Desktop'ta o dağıtımla entegrasyonu etkinleştirin. NextLife Bash kurucusunu doğrudan PowerShell'e yapıştırmayın. Docker Desktop, Windows Server için desteklenmez; bu Linux konteynerleri için desteklenen bir Linux sunucu veya VM kullanın.
+- Resmî kaynaklar: [Windows için Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/), [Docker ve WSL 2](https://docs.docker.com/desktop/features/wsl/), [WSL sürüm önerileri](https://docs.docker.com/desktop/features/wsl/best-practices/).
+
+#### Linux bilgisayar veya sunucu
+
+- Docker'ın desteklediği dağıtım ve sürüme uygun olarak **Docker Engine**, **Docker CLI** ve **Docker Compose eklentisini** kurun. Sunucuda Docker Desktop gerekmez.
+- Docker servisi çalışmalı ve komutu çalıştıran kullanıcı Docker motoruna erişebilmeli. Docker'ı kullanmak için uygulama verilerinin izinlerini gevşetmeyin.
+- Linux masaüstünde Docker Desktop isteğe bağlıdır. Bu yolu seçerseniz kendi dağıtım desteğini, sanallaştırma/KVM ve en az **4 GB RAM** gereksinimlerini kontrol edin.
+- Resmî kaynaklar: [Docker Engine](https://docs.docker.com/engine/install/), [Linux Compose eklentisi](https://docs.docker.com/compose/install/linux/), [Linux için Docker Desktop](https://docs.docker.com/desktop/setup/install/linux/).
+
+#### Tüm ortamlar için
+
+- **Mimari:** Bu yerel pilot `linux/amd64` üzerinde doğrulandı; diğer mimariler için seçili imajlar ayrı sınanmalı. Docker Engine'in başka bir mimaride kurulabilmesi, NextLife imajının da desteklendiği anlamına gelmez.
+- **Araçlar ve ağ:** Mevcut kurulum paketi için terminalde Git, Bash, curl ve OpenSSL bulunsun. GitHub, GHCR ve Docker Hub'a ağ erişimi, imajları ve yeni veri birimlerini saklayacak boş disk alanı gerekir. Özel imajlar için yetkili GHCR oturumu gerekir.
+- **Yerel portlar:** Yerel pilot için 18780 ve 18781 boş olmalı. Alan adıyla kurulumun DNS ve HTTPS koşulları ayrı bölümde yer alır.
+- **Kaynak sınırı:** Yukarıdaki RAM rakamları Docker Desktop gereksinimidir; tüm NextLife modüllerinin kapasite gereksinimi değildir. Kullanılacak modüllerin disk ve bellek ihtiyacı ayrıca ölçülmelidir.
+
+---
+
+## NextLife Kurulumu (Docker hazırsa)
+
+### 1. Docker hazırsa: önce yerel ön kontrol
 
 Terminalde Docker motorunun çalıştığını ve Docker Compose'un kullanılabildiğini kontrol edin. Kurulum adımları işletim sistemine göre ayrılmaz.
 
@@ -13,7 +51,7 @@ docker compose version
 
 İlk komut Docker sunucusunun türünü ve mimarisini gösterir. Bu pilot Linux konteynerleriyle `linux/amd64` (veya `linux/x86_64`) için doğrulandı; diğer mimariler için imaj uyumluluğu ayrıca doğrulanmalı. İkinci komut Compose sürümünü göstermeli. Bu adım konteyner açmaz, kod derlemez ve veri değiştirmez.
 
-## 2. Kurum profilinizi seçin
+### 2. Kurum profilinizi seçin
 
 Docker ön kontrolü geçince aşağıdaki **üç yoldan yalnızca birini** seçin. Kullanacağınız profil dışında başka kurum ayarını almayın. NextDesign tanı testini çalıştırmak veya tekrar etmek gerekmez. Bir profilin okunabilmesi, o profile ait hizmetlerin kurulduğunu veya imajları indirme izniniz olduğunu göstermez.
 
@@ -25,7 +63,7 @@ Docker ön kontrolü geçince aşağıdaki **üç yoldan yalnızca birini** seç
 
 Özel profilleri kullanacak kişi, önce ilgili kuruma yetkili olmalı. Bir kurumun profilini okuyabilmek başka kurumun verisine erişim izni olarak değerlendirilmemeli. Bu kılavuz erişim hakkı vermez, canlı alan adları veya gizli bilgiler istemez.
 
-## 3. Seçili profilin erişimini doğrulayın
+### 3. Seçili profilin erişimini doğrulayın
 
 **Varsayılan:** Yukarıdaki açık örneği tarayıcıdan açın. Bu adım GitHub hesabı veya GHCR anahtarı istemez ve kurulum yapmaz.
 
@@ -39,7 +77,7 @@ Bir commit kimliği ve `refs/heads/main` görülürse depo erişimi doğrulanmı
 
 **Şanlıurfa:** Şablonu inceleyebilirsiniz; aktif kurulum olmadığı için buradan konteyner başlatmayın.
 
-## 4. Kuruluma geçiş ve kabul ölçütü
+### 4. Kuruluma geçiş ve kabul ölçütü
 
 ### Varsayılan profil: doğrulanan yerel pilot
 
