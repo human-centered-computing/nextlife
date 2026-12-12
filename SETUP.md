@@ -29,6 +29,8 @@ Beklenen kaynak sürümü: `6bb39618991989f13b772aa7386ba03bc075bb44`. Bu yalnı
 
 ## 3. NextLife modüllerini temiz ortamda kurma: kabul koşulları
 
+Kurum hesabınız yoksa [herkese açık varsayılan profil](https://github.com/human-centered-computing/nextlife/tree/main/examples/default) ile başlayın. Bu dosyalar boş ve pasif yapılandırma örneğidir; özel NextConfig erişimi gerektirmez ve kurulum başlatmaz.
+
 - Kurum kurulumu için yetkili **özel NextConfig / Harran profili** ve onun onaylı imaj listesi gerekir. Kurum ayarları, veritabanı yedekleri ve sırlar herkese açık depoya konmaz.
 - Her seçili modülün yayımlanmış imajını sabit `sha256` özetiyle alın; çekilemeyen imajla kuruluma başlamayın. Kurulum testi kaynak kod derlemez.
 - Test ortamı ayrı bir proje adıyla (örneğin `hc-nextlife-clean`) ve **yeni** veri birimleriyle çalışır. Proje adını değiştirmek tek başına yeterli değildir: açıkça adlandırılmış veya harici veri birimleri, ağlar, bağlı dosyalar, sabit konteyner adları ve portlar da çakışmamalı. Eski ortamın kayıt ve veri birimlerini silmeyin.
