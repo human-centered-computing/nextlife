@@ -41,6 +41,10 @@ Bir commit kimliği ve `refs/heads/main` görülürse depo erişimi doğrulanmı
 
 ## 4. Kuruluma geçiş ve kabul ölçütü
 
+### Varsayılan profil: pilot durum
+
+[Varsayılan kurulum adayı (NextLife #16)](https://github.com/human-centered-computing/nextlife/pull/16), Intel Mac'te yayımlanmış imajlarla NextLife arayüzünü, NextID'yi ve PostgreSQL'i ayrı bir Docker projesinde başlatmayı hedefler. Pilot, tam kurulum komutu değildir ve hazır sürüm olarak kullanılmamalı. Varsayılan profil dosyaları herkese açıktır; pilotun kullandığı NextID ve NextDesign imajlarının indirilmesi ise şu an yetkili GHCR hesabı gerektirir. Bu yol Harran yapılandırmasını veya eski verileri kullanmaz.
+
 1. Açık varsayılan örneği veya yetkili kurum klasörünü seçin; gerçek veritabanı yedeği içe aktarmayın.
 2. Seçili sürüm için onaylanmış tüm modül imajlarını değişmez `sha256` özetiyle doğrulayın. Çekilemeyen imajla devam etmeyin. Bu test kaynak kod derlemez.
 3. Temiz test ortamına `hc-nextlife-clean` gibi ayrı bir proje adı ve **yeni** veri birimleri verin. Açıkça adlandırılmış veya harici hacimleri, ağları, bağlı dizinleri, sabit konteyner adlarını ve portları da ayrı kontrol edin. Bunun için eski Docker konteynerlerini veya verileri silmek gerekmez.
