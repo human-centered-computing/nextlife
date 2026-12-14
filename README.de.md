@@ -2,6 +2,8 @@
 
 # NextLife
 
+<img src="docs/brand/nextlife-mark.svg" width="88" height="88" alt="NextLife">
+
 [Bildergalerie](docs/IMAGES.md)
 
 ![Gemeinsam für Menschen im Zeitalter der KI.](docs/images/cover-de.webp)

@@ -2,6 +2,8 @@
 
 # NextLife
 
+<img src="docs/brand/nextlife-mark.svg" width="88" height="88" alt="NextLife">
+
 > 此链接保留供旧引用使用。[阅读最新版简体中文 README](README.zh-CN.md)。
 
 ![在人工智能时代，携手为人。](docs/images/cover-zh.webp)

@@ -2,6 +2,8 @@
 
 # NextLife
 
+<img src="docs/brand/nextlife-mark.svg" width="88" height="88" alt="NextLife">
+
 [Galerîya wêneyan](docs/IMAGES.md)
 
 ![Di serdema AI de, bi hev re ji bo mirovan.](docs/images/cover-ku.webp)

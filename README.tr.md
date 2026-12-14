@@ -2,6 +2,8 @@
 
 # NextLife
 
+<img src="docs/brand/nextlife-mark.svg" width="88" height="88" alt="NextLife">
+
 [Görsel galerisi](docs/IMAGES.md)
 
 ![Yapay zekâ çağında, insan için birlikte.](docs/images/cover-tr.webp)

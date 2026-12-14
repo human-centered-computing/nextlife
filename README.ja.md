@@ -2,6 +2,8 @@
 
 # NextLife
 
+<img src="docs/brand/nextlife-mark.svg" width="88" height="88" alt="NextLife">
+
 [画像ギャラリー](docs/IMAGES.md)
 
 ![AI時代に、人のために、ともに。](docs/images/cover-ja.webp)

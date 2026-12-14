@@ -2,6 +2,8 @@
 
 # NextLife
 
+<img src="docs/brand/nextlife-mark.svg" width="88" height="88" alt="NextLife">
+
 [معرض الصور](docs/IMAGES.md)
 
 ![معًا من أجل الإنسان في عصر الذكاء الاصطناعي.](docs/images/cover-ar.webp)

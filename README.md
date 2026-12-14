@@ -2,6 +2,8 @@
 
 # NextLife
 
+<img src="docs/brand/nextlife-mark.svg" width="88" height="88" alt="NextLife">
+
 [Image gallery](docs/IMAGES.md)
 
 ![Together for people in the age of AI.](docs/images/cover-en.webp)
