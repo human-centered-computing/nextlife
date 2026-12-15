@@ -26,7 +26,7 @@ jobs:
           docker run -d --name nextlife-ci --network none -e NEXTLIFE_DOMAIN nextlife-ci
           trap 'docker rm -f nextlife-ci >/dev/null' EXIT
           for i in $(seq 1 15); do
-            if docker exec nextlife-ci wget -qO- http://127.0.0.1:8080/api/nextlife/health | grep -q '"status":"ok"'; then exit 0; fi
+            if docker exec nextlife-ci java --add-modules jdk.httpserver -cp /app NextLife --health-check; then exit 0; fi
             sleep 2
           done
           exit 1
