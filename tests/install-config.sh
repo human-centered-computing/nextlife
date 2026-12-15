@@ -37,4 +37,12 @@ test "$(check)" = '127.0.0.1 valid.test'
 write valid.test 18088
 printf 'NEXTLIFE_TLS_CERT=cert.pem\nNEXTLIFE_TLS_KEY=key.pem\nNEXTLIFE_TLS_PORT=18088\n' >> "$tmp/config"
 if check >/dev/null 2>&1; then echo "Overlapping HTTP and HTTPS ports were accepted" >&2; exit 1; fi
-echo '14 install validation checks passed'
+write portal.example.test 18088
+printf 'NEXTLIFE_BACKEND_IMAGE=ghcr.io/human-centered-computing/nextlife-java@sha256:%064d\n' 0 >> "$tmp/config"
+if check >/dev/null 2>&1; then echo "An incomplete registry image pair was accepted" >&2; exit 1; fi
+printf 'NEXTDESIGN_FRONTEND_IMAGE=ghcr.io/human-centered-computing/nextdesign-frontend@sha256:%064d\n' 1 >> "$tmp/config"
+test "$(check)" = '127.0.0.1 portal.example.test'
+write portal.example.test 18088
+printf 'NEXTLIFE_BACKEND_IMAGE=ghcr.io/human-centered-computing/nextlife-java:latest\nNEXTDESIGN_FRONTEND_IMAGE=ghcr.io/human-centered-computing/nextdesign-frontend:latest\n' >> "$tmp/config"
+if check >/dev/null 2>&1; then echo "Mutable image tags were accepted" >&2; exit 1; fi
+echo '17 install validation checks passed'

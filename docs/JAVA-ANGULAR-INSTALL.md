@@ -53,3 +53,15 @@ curl --resolve nextlife.harran.edu.tr:18088:127.0.0.1 \
   /auth/callback redirect URI and web origin in NextID for nextlife-web.
   Bootstrap health covers Java and browser delivery; it does not prove
   successful login or institutional module readiness.
+
+### Install published GitHub images
+
+Obtain the image digests from the successful NextLife and NextDesign release
+workflows. Set NEXTLIFE_BACKEND_IMAGE and NEXTDESIGN_FRONTEND_IMAGE to the
+documented GHCR repository names with their exact sha256 digests. The same
+installer then pulls the immutable images instead of building local code;
+a sibling NextDesign checkout is not needed for this mode. If a package is
+private, authenticate Docker to GHCR outside install.env using a package-read
+credential. Run the same check and up commands and record both image digests
+with the installation result. Neither release workflow deploys the Java
+image to a server.

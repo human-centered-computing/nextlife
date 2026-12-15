@@ -1,0 +1,15 @@
+services:
+  nextlife:
+    image: ${NEXTLIFE_BACKEND_IMAGE:?Set NextLife GHCR digest}
+  nextdesign:
+    image: ${NEXTDESIGN_FRONTEND_IMAGE:?Set NextDesign GHCR digest}
+    environment:
+      NEXTROLE_API_URL: http://127.0.0.1:9
+      NEXTSUPPORT_API_URL: http://127.0.0.1:9
+      NEXTLOG_API_URL: http://127.0.0.1:9
+      NEXTVOICE_API_URL: http://127.0.0.1:9
+      NEXTORG_API_URL: http://127.0.0.1:9
+      NEXTNOTIFY_API_URL: http://127.0.0.1:9
+    expose: ["80"]
+    networks: [stack]
+    restart: unless-stopped
