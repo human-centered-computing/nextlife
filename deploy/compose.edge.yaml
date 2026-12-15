@@ -11,4 +11,9 @@ services:
     networks:
       stack:
         aliases: ["${NEXTLIFE_DOMAIN}"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null --header \"Host: $$NEXTLIFE_DOMAIN\" http://127.0.0.1/ && wget -qO /dev/null --header \"Host: $$NEXTLIFE_DOMAIN\" http://127.0.0.1/api/nextlife/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
     restart: unless-stopped

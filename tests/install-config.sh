@@ -2,7 +2,7 @@
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 tmp="$(mktemp -d)"
-trap 'rm -f "$tmp/config"; rmdir "$tmp"' EXIT
+trap 'rm -f "$tmp/config" "$tmp/cert.pem" "$tmp/key.pem"; rmdir "$tmp"' EXIT
 write() {
   printf 'NEXTLIFE_DOMAIN=%s\nNEXTLIFE_HTTP_PORT=%s\nNEXTDESIGN_BRANDING=harran\n' "$1" "$2" > "$tmp/config"
 }
@@ -18,4 +18,23 @@ if check >/dev/null 2>&1; then echo "Invalid port accepted" >&2; exit 1; fi
 write valid.test 18088
 printf 'NEXTLIFE_DOMAIN=duplicate.test\n' >> "$tmp/config"
 if check >/dev/null 2>&1; then echo "Duplicate key accepted" >&2; exit 1; fi
-echo '8 install validation checks passed'
+write valid.test 18088
+printf 'NEXTLIFE_NEXTID_DOMAIN=https://identity.test\n' >> "$tmp/config"
+if check >/dev/null 2>&1; then echo "Invalid NextID host accepted" >&2; exit 1; fi
+write portal.example.test 18088
+printf 'NEXTLIFE_NEXTID_DOMAIN=identity.example.test\n' >> "$tmp/config"
+test "$(check)" = '127.0.0.1 portal.example.test'
+printf 'NEXTLIFE_NEXTID_DOMAIN=another.example.test\n' >> "$tmp/config"
+if check >/dev/null 2>&1; then echo "Duplicate NextID host accepted" >&2; exit 1; fi
+
+write valid.test 18088
+printf 'NEXTLIFE_TLS_CERT=cert.pem\n' >> "$tmp/config"
+if check >/dev/null 2>&1; then echo "An incomplete TLS pair was accepted" >&2; exit 1; fi
+touch "$tmp/cert.pem" "$tmp/key.pem"
+write valid.test 18088
+printf 'NEXTLIFE_TLS_CERT=cert.pem\nNEXTLIFE_TLS_KEY=key.pem\nNEXTLIFE_TLS_BIND=127.0.0.1\nNEXTLIFE_TLS_PORT=18443\n' >> "$tmp/config"
+test "$(check)" = '127.0.0.1 valid.test'
+write valid.test 18088
+printf 'NEXTLIFE_TLS_CERT=cert.pem\nNEXTLIFE_TLS_KEY=key.pem\nNEXTLIFE_TLS_PORT=18088\n' >> "$tmp/config"
+if check >/dev/null 2>&1; then echo "Overlapping HTTP and HTTPS ports were accepted" >&2; exit 1; fi
+echo '14 install validation checks passed'
