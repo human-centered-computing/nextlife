@@ -46,3 +46,17 @@ write portal.example.test 18088
 printf 'NEXTLIFE_BACKEND_IMAGE=ghcr.io/human-centered-computing/nextlife-java:latest\nNEXTDESIGN_FRONTEND_IMAGE=ghcr.io/human-centered-computing/nextdesign-frontend:latest\n' >> "$tmp/config"
 if check >/dev/null 2>&1; then echo "Mutable image tags were accepted" >&2; exit 1; fi
 echo '17 install validation checks passed'
+write preview.example.test 19080
+printf 'NEXTLIFE_PROJECT_NAME=nextlife-isolated-demo\nNEXTLIFE_HTTP_BIND=127.0.0.2\n' >> "$tmp/config"
+test "$(check)" = '127.0.0.2 preview.example.test'
+for bad in '0.0.0.0' '127.4.0.256' '127.00.0.1' '127.0.0.1:1234'; do
+  write preview.example.test 19080
+  printf 'NEXTLIFE_HTTP_BIND=%s\n' "$bad" >> "$tmp/config"
+  if check >/dev/null 2>&1; then echo "Invalid bind accepted: $bad" >&2; exit 1; fi
+done
+for bad in 'a/b' 'Other' '-prefix' 'test;false'; do
+  write preview.example.test 19080
+  printf 'NEXTLIFE_PROJECT_NAME=%s\n' "$bad" >> "$tmp/config"
+  if check >/dev/null 2>&1; then echo "Invalid project accepted: $bad" >&2; exit 1; fi
+done
+echo 'Additional isolated port and project validation checks passed'
