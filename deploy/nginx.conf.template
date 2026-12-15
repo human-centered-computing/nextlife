@@ -1,0 +1,25 @@
+server {
+    listen 80 default_server;
+    server_name _;
+    return 421;
+}
+server {
+    listen 80;
+    server_name ${NEXTLIFE_DOMAIN};
+    resolver 127.0.0.11 valid=10s ipv6=off;
+
+    location ^~ /api/nextlife/ {
+        set $backend http://nextlife:8080;
+        proxy_pass $backend;
+        proxy_set_header Host $host;
+    }
+    location ^~ /api/ {
+        add_header Content-Type application/json;
+        return 503 '{"error":"service_not_configured"}';
+    }
+    location / {
+        set $frontend http://nextdesign:80;
+        proxy_pass $frontend;
+        proxy_set_header Host $host;
+    }
+}

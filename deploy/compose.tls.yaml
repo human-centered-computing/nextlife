@@ -1,0 +1,27 @@
+services:
+  tls:
+    image: nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+    depends_on:
+      gateway:
+        condition: service_healthy
+    ports:
+      - "${NEXTLIFE_TLS_BIND:?Set HTTPS bind address}:${NEXTLIFE_TLS_PORT:?Set HTTPS port}:443"
+    environment:
+      NEXTLIFE_DOMAIN: ${NEXTLIFE_DOMAIN:?Set portal domain}
+      NGINX_ENVSUBST_FILTER: "^NEXTLIFE_DOMAIN$"
+    volumes:
+      - ./deploy/nginx.tls.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - type: bind
+        source: ${NEXTLIFE_TLS_CERT:?Set HTTPS certificate}
+        target: /etc/nextlife-tls/certificate.pem
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${NEXTLIFE_TLS_KEY:?Set HTTPS private key}
+        target: /etc/nextlife-tls/key.pem
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [stack]
+    restart: unless-stopped

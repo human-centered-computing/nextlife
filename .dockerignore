@@ -7,3 +7,6 @@
 **/.angular
 **/target
 **/__pycache__
+
+# Java image: do not send the legacy front end to the builder.
+frontend

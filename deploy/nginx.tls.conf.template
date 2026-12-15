@@ -1,0 +1,22 @@
+server {
+  listen 443 ssl default_server;
+  ssl_reject_handshake on;
+}
+server {
+  listen 443 ssl;
+  server_name ${NEXTLIFE_DOMAIN};
+  ssl_certificate /etc/nextlife-tls/certificate.pem;
+  ssl_certificate_key /etc/nextlife-tls/key.pem;
+  ssl_protocols TLSv1.2 TLSv1.3;
+  if ($host != "${NEXTLIFE_DOMAIN}") { return 421; }
+  resolver 127.0.0.11 valid=10s ipv6=off;
+  location / {
+    set $nextlife_gateway http://gateway:80;
+    proxy_pass $nextlife_gateway;
+    proxy_set_header Host ${NEXTLIFE_DOMAIN};
+    proxy_set_header X-Forwarded-Host ${NEXTLIFE_DOMAIN};
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header X-Forwarded-Port $server_port;
+    proxy_set_header X-Forwarded-For $remote_addr;
+  }
+}

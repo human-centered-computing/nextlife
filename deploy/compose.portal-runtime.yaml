@@ -1,0 +1,9 @@
+services:
+  nextdesign:
+    volumes:
+      - type: bind
+        source: ${NEXTLIFE_RUNTIME_FILE:?Run the NextLife installer}
+        target: /usr/share/nginx/html/assets/runtime-config.json
+        read_only: true
+        bind:
+          create_host_path: false

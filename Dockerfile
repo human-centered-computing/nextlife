@@ -1,6 +1,11 @@
-# syntax=docker/dockerfile:1
-# Build the central image in nextdesign first, or supply an immutable published digest.
-ARG NEXTDESIGN_IMAGE=hcc/nextdesign-ui:local
-FROM ${NEXTDESIGN_IMAGE}
-LABEL org.opencontainers.image.source="https://github.com/human-centered-computing/nextlife" \
-      org.nextlife.frontend.source="human-centered-computing/nextdesign"
+FROM eclipse-temurin:17-jdk-alpine AS build
+WORKDIR /src
+COPY backend/NextLife.java .
+RUN javac --release 17 -d /out NextLife.java
+
+FROM eclipse-temurin:17-jre-alpine
+WORKDIR /app
+COPY --from=build /out/ ./
+USER 65534:65534
+EXPOSE 8080
+ENTRYPOINT ["java", "--add-modules", "jdk.httpserver", "-cp", "/app", "NextLife"]
