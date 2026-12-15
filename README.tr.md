@@ -162,4 +162,4 @@ flowchart TD
     G --> B
 ```
 
-[Kaynak ve regresyon testi](frontend/src/app/core/navigation/module-registry.service.spec.ts)
+[Kaynak ve regresyon testi](https://github.com/human-centered-computing/nextdesign/blob/0db7692afc90e8ea0baf35ca229f6a9a348ff08e/platform/src/app/core/navigation/module-registry.service.spec.ts)

@@ -3,8 +3,15 @@
 NextLife owns the Java API and installation configuration. NextDesign is the
 canonical Angular application and presentation layer, including the adapters
 that present approved open-source services. The Java image never builds or
-serves an Angular bundle. The historical `frontend/` tree is not used by
-this installation; retain it until remaining legacy consumers are migrated.
+serves an Angular bundle. This repository no longer includes the legacy
+Angular frontend or its dedicated build workflow. Current frontend checks
+belong to [NextDesign](https://github.com/human-centered-computing/nextdesign/actions/workflows/frontend.yml).
+
+For reference or recovery, the last tracked legacy tree is available at
+[the archived NextLife revision](https://github.com/human-centered-computing/nextlife/tree/e31b859458fb11606462c4b75d83e4d22e8fc6b0/frontend).
+Use a separate checkout at that revision to inspect or rebuild the archived
+frontend. Do not use this repository's Java Dockerfile as a frontend build.
+Do not switch an institutional deployment to a legacy profile as part of this cleanup.
 
 ## Start from adjacent checkouts
 
