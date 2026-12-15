@@ -62,4 +62,5 @@ jobs:
       - name: Record published digest
         env:
           IMAGE_DIGEST: ${{ steps.image.outputs.digest }}
-        run: printf '* Java image: ghcr.io/human-centered-computing/nextlife-java@%s\n' "$IMAGE_DIGEST" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          printf '* Java image: ghcr.io/human-centered-computing/nextlife-java@%s\n' "$IMAGE_DIGEST" >> "$GITHUB_STEP_SUMMARY"
