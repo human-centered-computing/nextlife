@@ -1,7 +1,7 @@
 import { HttpBackend, HttpClient } from '@angular/common/http';
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { catchError, exhaustMap, of, timer } from 'rxjs';
+import { catchError, exhaustMap, map, of, timer } from 'rxjs';
 import { APP_CONFIG } from '../config/app-config';
 import { NextLifeApplication } from './navigation.config';
 
@@ -14,7 +14,16 @@ interface ActiveModule {
   permission: string;
   description: string;
 }
-interface RegistrySnapshot { modules: ActiveModule[]; }
+function activeModulesFrom(snapshot: unknown): ActiveModule[] {
+  if (typeof snapshot !== 'object' || snapshot === null || !('modules' in snapshot)) return [];
+  if (!Array.isArray(snapshot.modules)) return [];
+  return snapshot.modules.filter((entry: unknown): entry is ActiveModule => {
+    if (typeof entry !== 'object' || entry === null) return false;
+    const module = entry as Partial<ActiveModule>;
+    return [module.id, module.label, module.url, module.section, module.icon,
+      module.permission, module.description].every((value) => typeof value === 'string');
+  });
+}
 
 @Injectable({ providedIn: 'root' })
 export class ModuleRegistryService {
@@ -36,8 +45,11 @@ export class ModuleRegistryService {
 
   constructor() {
     timer(0, 15000).pipe(
-      exhaustMap(() => this.http.get<RegistrySnapshot>('/api/modules').pipe(catchError(() => of({ modules: [] })))),
+      exhaustMap(() => this.http.get<unknown>('/api/modules').pipe(
+        map(activeModulesFrom),
+        catchError(() => of([]))
+      )),
       takeUntilDestroyed(inject(DestroyRef))
-    ).subscribe((snapshot) => this.snapshot.set(Array.isArray(snapshot.modules) ? snapshot.modules : []));
+    ).subscribe((modules) => this.snapshot.set(modules));
   }
 }
