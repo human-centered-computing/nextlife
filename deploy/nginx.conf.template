@@ -13,6 +13,59 @@ server {
         proxy_pass $backend;
         proxy_set_header Host $host;
     }
+    # Only configured runtime services can answer these paths.
+    location = /api/modules {
+        set $backend http://nextlife:8080;
+        proxy_pass $backend;
+        proxy_set_header Host $host;
+    }
+    location ^~ /api/nextlog/ {
+        set $module http://hcc-nextlog-api:8095;
+        rewrite ^/api/nextlog/(.*)$ /api/$1 break;
+        proxy_pass $module;
+        proxy_set_header Host $host;
+    }
+    location ^~ /api/nextsupport/ {
+        set $module http://hcc-nextsupport-api:8197;
+        proxy_pass $module;
+        proxy_set_header Host $host;
+    }
+    location ^~ /api/nextorg/ {
+        set $module http://hcc-nextorg-api:8101;
+        proxy_pass $module;
+        proxy_set_header Host $host;
+    }
+    location ^~ /api/nextvoice/ {
+        set $module http://hcc-nextvoice-api:8099;
+        proxy_pass $module;
+        proxy_set_header Host $host;
+    }
+    location ^~ /api/nextproject/ {
+        set $module http://hcc-nextproject-api:8103;
+        proxy_pass $module;
+        proxy_set_header Host $host;
+    }
+    location ^~ /api/nextresult/ {
+        set $module http://hcc-nextresult-api:8105;
+        proxy_pass $module;
+        proxy_set_header Host $host;
+    }
+    location ^~ /api/nextnotify/ {
+        set $module http://hcc-nextnotify-api:8098;
+        proxy_pass $module;
+        proxy_set_header Host $host;
+    }
+    location ^~ /api/nextai/ {
+        set $module http://hcc-nextai-api:8107;
+        proxy_pass $module;
+        proxy_set_header Host $host;
+    }
+    location ^~ /api/nextcontribution/ {
+        set $module http://hcc-nextcontribution-api:8211;
+        rewrite ^/api/nextcontribution/(.*)$ /api/v1/$1 break;
+        proxy_pass $module;
+        proxy_set_header Host $host;
+    }
     location ^~ /api/ {
         add_header Content-Type application/json;
         return 503 '{"error":"service_not_configured"}';
